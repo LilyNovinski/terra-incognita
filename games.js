@@ -5544,9 +5544,11 @@ const epCode=t=>String(t||'').split('~')[0].trim();
 const epTx=(g,q)=>String(GC('epi'+q[0]+g.tn,[0,q[1]])||'').replace(/^\s*\w+\s*~\s*/,'');
 GAMES.epi={icon:'🌶️',min:2,max:8,dur:8,tags:['social'],tone:true,adult:1,ties:true,EPI,
  init(s){const g=s.game,n=s.order.length;g.tn=gTn(s);g.gd={};s.order.forEach(x=>g.gd[x]=epGd(s,x));g.key=epKey(g.gd);const R=EPI.R(n);
-  const ok=v=>!!epRole(epCode(v),g.gd,s.order)&&(n>2||epCode(v)=='v'),tx=v=>String(v||'').replace(/^\s*\w+\s*~\s*/,'').trim(),seen=new Set(),A=[];
+  const ok=v=>!!epRole(epCode(v),g.gd,s.order)&&(n>2||epCode(v)=='v'),tx=v=>String(v||'').replace(/^\s*\w+\s*~\s*/,'').trim(),seen=new Set(),A=[],TW=[];
+  /* jumelles : même situation posée aux filles et aux garçons (« le meilleur strip-tease ») → jamais deux fois dans une partie */
+  const kw=x=>new Set(x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(lequel|laquelle|des|garcons?|filles?|quel(le)?|par|qui|d'entre|nous|une?|les?|la|plus|serait|aurait|ferait|deja|chances|d'avoir|choisirais|tu|pour|meilleure?|avec|ton|te)\b/g,' ').split(/[^a-z0-9]+/).filter(w=>w.length>2).map(w=>w.slice(0,5))),twin=x=>{const a=kw(x);return TW.some(b=>{let c=0;a.forEach(w=>b.has(w)&&c++);return c&&c/Math.min(a.size,b.size)>=.6})};
   /* sans doublon de texte entre réserves ; m = combien de questions on veut en tout après cette réserve */
-  const add=(k,m,c)=>{gPoolT(s,'epi'+k,m-A.length,v=>ok(v)&&(!c||epCode(v)==c)&&!seen.has(tx(v))).forEach(i=>{const x=tx(GL('epi'+k+g.tn,'fr')[i]);if(!seen.has(x)&&A.length<m){seen.add(x);A.push([k,i])}})};
+  const add=(k,m,c)=>{gPoolT(s,'epi'+k,m-A.length,v=>ok(v)&&(!c||epCode(v)==c)&&!seen.has(tx(v))).forEach(i=>{const x=tx(GL('epi'+k+g.tn,'fr')[i]);if(!seen.has(x)&&!twin(x)&&A.length<m){seen.add(x);TW.push(kw(x));A.push([k,i])}})};
   const[cu,xu]=g.key=='ne'?[0,0]:'ff hh'.includes(g.key)||n<3?[.5,.5]:[.4,.75];
   if(cu)add(g.key,Math.round(R*cu));if(xu>cu){/* autant de choix pour les filles que pour les garçons */const m=Math.round(R*xu),C=Math.random()<.5?['xfh','xhf']:['xhf','xfh'];add('xx',Math.ceil((A.length+m)/2),C[0]);add('xx',m,C[1]);add('xx',m)}add('ne',R);if(A.length<R&&cu)add(g.key,R);
   g.q=A;for(let i=g.q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[g.q[i],g.q[j]]=[g.q[j],g.q[i]]}

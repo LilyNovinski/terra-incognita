@@ -484,11 +484,13 @@ const RN={2:[2,12],3:[3,9],4:[2,12],5:[2,10],6:[2,12],7:[2,14],8:[2,16]},RTC=16,
 /* images compactes : seulement ce qui bouge */
 function rPack(F){const L=[];return F.map(f=>{const o=[];f.forEach((p,i)=>{const t=String(p);if(L[i]!==t){L[i]=t;o.push(p?[i,...p]:[i])}});return o})}
 const rUn=(P,n)=>{let c=Array(n).fill(0);return P.map(f=>{c=c.slice();f.forEach(([i,...p])=>c[i]=p.length?p:0);return c})};
+/* absente depuis plus que le délai de grâce : on saute son tour au lieu de lâcher un objet à sa place */
+const here=s=>{const L=X.gWt(s);return L.length?L:s.order};
 GAMES.rdx={icon:'🛟',min:2,max:8,dur:9,tags:['skill','coop'].slice(0,1),core:{RX,rDrop,rTop,RO,GV},
  init(s){const g=s.game,[r,l]=RN[s.order.length]||[2,16];g.n=r;g.r=0;g.L=l;g.so=s.order.slice();for(let i=g.so.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[g.so[i],g.so[j]]=[g.so[j],g.so[i]]}g.x={};s.order.forEach(n=>g.x[n]={f:0,k:0,g:0,c:0,b:0});this.round(s)},
  round(s){const g=s.game;g.K=[];g.rf=null;g.F=null;g.i=0;g.res=null;/* une traversée sur deux dans l'autre sens : personne ne pose toujours au calme */const o=g.r%2?g.so.slice().reverse():g.so.slice(g.r%g.so.length).concat(g.so.slice(0,g.r%g.so.length));g.tu=o.filter(n=>s.order.includes(n));this.ask(s)},
- cur(s){const g=s.game;for(let t=0;t<g.tu.length;t++){const n=g.tu[(g.i+t)%g.tu.length];if(s.order.includes(n))return n}return s.order[0]},
- ask(s){const g=s.game,w=this.cur(s),T=g.tu.filter(n=>s.order.includes(n)),by=T[(T.indexOf(w)-1+T.length)%T.length];g.w=w;g.by=by;const pk=(a,b)=>{const L=RK.filter(k=>RO[k].v>=a&&RO[k].v<=b&&!(g.of||[]).includes(k));return L[Math.floor(Math.random()*L.length)]};
+ cur(s){const g=s.game,on=here(s);for(let t=0;t<g.tu.length;t++){const n=g.tu[(g.i+t)%g.tu.length];if(on.includes(n))return n}return s.order[0]},
+ ask(s){const g=s.game,w=this.cur(s),T=g.tu.filter(n=>here(s).includes(n)||n==w),by=T[(T.indexOf(w)-1+T.length)%T.length];g.w=w;g.by=by;const pk=(a,b)=>{const L=RK.filter(k=>RO[k].v>=a&&RO[k].v<=b&&!(g.of||[]).includes(k));return L[Math.floor(Math.random()*L.length)]};
   g.of=[pk(1,2),pk(3,3),pk(4,5)];g.ch=null;g.am=null;gWait(g,RTC+(g.F?g.F.length/25:0),'c');g.need=[by]},
  act(s,from,a){const g=s.game;
   if(g.st=='c'){if(from!=g.by||!g.of.includes(a.c))return false;g.ch=a.c;g.done[from]=1;return true}
