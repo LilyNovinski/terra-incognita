@@ -57,7 +57,7 @@ function gPlayAdd(s,id){const k=id||'exp',L=gPlays(),m={...L,...(s.gplay||{})};f
  try{localStorage.setItem(GPLK,JSON.stringify(m))}catch(e){}}
 /* jeux jouables au nombre actuel (spectateurs exclus) ; 🔞 jeux 18+ (G.adult) seulement au ton coquin / trash */
 const gAd=(s,G)=>!!(G&&G.adult)&&!((+s.tone||0)>0);
-function gFit(s){const on=gPl(s).length;return['exp',...Object.keys(GAMES)].filter(k=>k=='exp'?on>=2:on>=GAMES[k].min&&on<=GAMES[k].max&&!gAd(s,GAMES[k]))}
+function gFit(s){const on=gPl(s).length;return['exp',...Object.keys(GAMES)].filter(k=>k=='exp'?on>=2&&on<=8:on>=GAMES[k].min&&on<=GAMES[k].max&&!gAd(s,GAMES[k]))}
 const GLOGK='terra:logG';
 function gLog(){try{const a=JSON.parse(localStorage.getItem(GLOGK)||'[]');return Array.isArray(a)?a.filter(e=>e&&GAMES[e.g]&&e.k&&Array.isArray(e.n)&&e.n.length):[]}catch(e){return[]}}
 function gLogAdd(L){if(!L.length)return;try{localStorage.setItem(GLOGK,JSON.stringify(gLog().concat(L).slice(-150)))}catch(e){}}
@@ -109,6 +109,7 @@ W.GAct=function(s,from,a){const t=a&&a.t;
    const w=L.map(k=>1/(1+(+pl[k]||0))**1.3),cur=s.gsel||'exp';let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<L.length-1&&(r-=w[i])>0)i++;
    if(L[i]==cur&&L.length>2&&Math.random()<.7)i=(i+1+Math.floor(Math.random()*(L.length-1)))%L.length;/* éviter de retomber sur la même */
    s.gsel=L[i]=='exp'?null:L[i];s.groll={L,c:L[i],n:((s.groll&&s.groll.n)||0)+1,at:Date.now()};bump()}}return true}
+ if(t=='start'&&!s.gsel&&s.phase=='lobby'&&s.players.filter(p=>p.online).length>8)return true;/* l'Expédition se joue à 8 au plus */
  if(t=='start'&&!s.gsel&&s.phase=='lobby'&&from==s.host&&gPl(s).length>=2)gPlayAdd(s,'');/* l'Expédition elle-même démarre dans index.html */
  if(t=='start'&&s.gsel&&s.phase=='lobby'){const G=GAMES[s.gsel],on=gPl(s);
   if(from==s.host&&G&&on.length>=G.min&&on.length<=G.max&&!gAd(s,G)){s.order=on;gStart(s);bump()}return true}
@@ -128,17 +129,17 @@ W.GAct=function(s,from,a){const t=a&&a.t;
   bump();return true}
  if(t=='g'){const g=s.game;if(s.phase!='game'||!g||!P(from))return true;if(a.k!=null&&a.k!==g.k)return true;
   /* 👀 spectateurs : pas d'action de jeu (leurs réactions passent par la barre commune) */if(!s.order.includes(from))return true;
-  let ch=false;if(a.ok&&g.rv){if(!g.done[from]){g.done[from]=1;ch=true}}
+  let ch=false,to=null;/* to : seules ces personnes ont besoin du nouvel état (jeux à plusieurs tables) */const k0=g.k;if(a.ok&&g.rv){if(!g.done[from]){g.done[from]=1;ch=true}}
   /* ✏️ Modifier : la personne n'est plus prête tant qu'elle n'a pas renvoyé (jamais pendant un dévoilement) */
   else if(a.undo){if(!g.rv&&g.done[from]){delete g.done[from];(g.edt=g.edt||{})[from]=1;ch=true}}
   else{/* on peut changer d'avis tant que l'étape n'est pas finie (les autres jouent encore, sablier en cours) */
-   const was=g.done[from];if(was&&!g.rv)delete g.done[from];ch=!!GAMES[g.id].act(s,from,a);if(!ch&&was)g.done[from]=was;if(ch&&g.edt)delete g.edt[from]}
-  if(ch){gCheck(s);bump()}return true}
+   const was=g.done[from];if(was&&!g.rv)delete g.done[from];const r=GAMES[g.id].act(s,from,a);ch=!!r;if(Array.isArray(r)&&!was)to=r;if(!ch&&was)g.done[from]=was;if(ch&&g.edt)delete g.edt[from]}
+  if(ch){gCheck(s);bump(to&&s.phase=='game'&&g.k===k0?to:null)}return true}
  return false};
 W.GHide=function(name,s){if(!s||s.phase!='game'||!s.game)return s;const G=GAMES[s.game.id];let gm=G&&G.hide?G.hide(s.game,name,s):s.game;
  if(gm.xs)gm={...gm,xs:gm.xs[name]!=null?{[name]:gm.xs[name]}:{}};/* points figés : chacun ne voit que les siens (scores parfois secrets) */return gm===s.game?s:{...s,game:gm}};
 /* sortie de l'ordre de jeu (exclusion, ou passage spectateur) : sous le minimum du jeu, la partie se termine proprement */
-W.GKick=function(s,name){s.order=s.order.filter(x=>x!=name);s.gjoin=(s.gjoin||[]).filter(x=>x!=name);if(s.phase!='game'||!s.game)return;if(s.order.length<Math.max(2,GAMES[s.game.id].min||2))gFin(s);else gCheck(s)};
+W.GKick=function(s,name){s.order=s.order.filter(x=>x!=name);s.gjoin=(s.gjoin||[]).filter(x=>x!=name);if(s.phase!='game'||!s.game)return;if(s.order.length<Math.max(2,GAMES[s.game.id].min||2))gFin(s);else{const G=GAMES[s.game.id];G.out&&G.out(s,name);gCheck(s)}};
 /* 👀 bouton « Regarder / Revenir jouer » (barre du haut, ligne spectateur) : état de la personne et confirmation */
 W.GWatchSt=()=>{try{if(!st||!me)return null;const n=me.name,ex=GEXA.includes(st.phase),gm=(st.phase=='game'||st.phase=='gend')&&st.game&&GAMES[st.game.id];if(!ex&&!gm)return null;
  if(st.order.includes(n)&&!(gm&&st.phase=='gend'&&(st.gspec||[]).includes(n)))return 'on';if(ex)return 'off';return (st.gspec||[]).includes(n)?'off':'q'}catch(e){return null}};
@@ -166,10 +167,11 @@ const DT=n=>n=='~'?'<span class="dot" style="background:#7aa6b8"></span>':DOT(n)
 const dl=(i,b=0)=>`style="animation-delay:${(b+i*.07).toFixed(2)}s"`;
 function gHint(s){const g=s.game,m=meN(),need=gNeed(s);
  if(!s.order.includes(m))return{hint:'👀 '+GT('specH')};
- if(g.rv){const w=need.filter(n=>!g.done[n]);return g.done[m]?{hint:w.length?GT('waitN',{n:w.map(B).join(', ')}):'…'}:{hint:GT('ready'),hintBtn:`<button class="pri gokb" id="gok">${GT('ok')}</button>`,mine:true}}
+ if(g.rv){const w=need.filter(n=>!g.done[n]);return g.done[m]?{hint:w.length?GT('waitN',{n:gNms(w)}):'…'}:{hint:GT('ready'),hintBtn:`<button class="pri gokb" id="gok">${GT('ok')}</button>`,mine:true}}
  if(!need.includes(m))return{hint:GT('watch')};
  if(!g.done[m])return{hint:GT('yourMove'),mine:true};
- const w=need.filter(n=>!g.done[n]);return{hint:GT('waitN',{n:w.map(n=>(g.edt||{})[n]?B(n)+' ✏️ '+GT('gEdg'):B(n)).join(', ')})}}
+ const w=need.filter(n=>!g.done[n]);return{hint:GT('waitN',{n:gNms(w,n=>(g.edt||{})[n]?B(n)+' ✏️ '+GT('gEdg'):B(n))})}}
+const gNms=(L,f)=>{f=f||B;return L.length>6?L.slice(0,4).map(f).join(', ')+' +'+(L.length-4):L.map(f).join(', ')};/* à 25, on ne liste pas tout le monde */
 const pick=(names,cur,attr,ex)=>`<div class="gpk">${names.filter(n=>n!=ex).map((n,i)=>`<button class="ga ${cur==n?'sel':''}" ${dl(i)} ${attr}="${esc(n)}">${DT(n)}<span>${n==meN()?GT('me'):esc(n)}</span></button>`).join('')}</div>`;
 const norm=w=>String(w||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'').replace(/^(.{4,})[sx]$/,'$1');
 /* nombres lisibles : pluriel par langue, points signés (« +3 points », « −8 pts »), temps restant d'une étape */
@@ -192,6 +194,7 @@ function gMedal(r){const n=r+1;if(r>2)return`<svg class="gmdl gmdp" viewBox="0 0
   <path d="M10 2h5l3 9h-5z" fill="#3b82c4"/><path d="M22 2h-5l-3 9h5z" fill="#e2603e"/>
   <circle cx="16" cy="19.5" r="10.5" fill="url(#${id})" stroke="${d}" stroke-width="1.3"/><circle cx="16" cy="19.5" r="7.6" fill="none" stroke="${a}" stroke-opacity=".75" stroke-width="1"/>
   <text x="16" y="23.6" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Nunito,sans-serif" fill="${d}">${n}</text><path d="M11.5 14.5a6 6 0 0 1 4-2.4" stroke="#fff" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`}
+W.GKit={gWait,gWt,gJn,gs,meN,DT,dl,GV,gMedal};/* jeux rangés dans leur propre fichier (games-mta.js) */
 const hideOwn=(o,n)=>{const r={};for(const k in o||{})r[k]=k==n?o[k]:null;return r};
 
 /* animations d'entrée : une seule fois par étape (clé jeu + g.k). Un nouveau rendu dans la même étape (offre, réaction,
@@ -258,9 +261,9 @@ W.GLobby=function(host,on,E){const sel=st.gsel&&GAMES[st.gsel]?st.gsel:'',on0=on
   if(n==pmax&&n>=3&&n>=2*Math.max(1,pmed))return`<span class="gfq gfqh">🔥 ${GT('plH')}</span>`;
   return`<span class="gfq">${GT('plN',{n})}</span>`};
  gRollShow();
- const tile=id=>{const G=GAMES[id],ok=!id||on<=G.max,miss=id?Math.max(0,G.min-on):Math.max(0,2-on),tag=host?'button':'div',a18=id&&gAd(st,G);
-  return `<${tag} class="gtile ggt ${id?'grw':'ghero'} ${sel==id?'sel':''} ${miss||!ok?'gfew':''} ${a18?'g18':''}" ${host?`data-gsel="${id}" ${ok?'':'disabled'}`:''}>${id?'':`<span class="gmain">★ ${GT('gmain')}</span>`}<span class="gi">${id?G.icon:'⛵'}</span><span class="gt"><b>${id?GT('n_'+id):GT('exp')}${id&&G.adult?'<span class="g2_18">18+</span>':''}</b><span class="mut">${id?GT('d_'+id):GT('expD')}</span></span><span class="gmeta"><span class="gmin">≈ ${id?G.dur:(E||'?')} min · ${id?G.min:2}–${id?G.max:8} 👤</span>${freq(id)}</span>${a18?`<span class="gmiss g18m">🔞 ${GT('a18')}</span>`:miss?`<span class="gmiss">${GT(miss>1?'missN':'miss1',{n:miss})}</span>`:!ok?`<span class="gmiss">${GT('needP',{a:G.min,b:G.max})}</span>`:''}</${tag}>`};
- let h=`<div class="card"><div class="grh"><h3>🎲 ${GT('room')}</h3>${host&&fit.length>1?`<button class="ghost groll" id="groll" title="${esc(GT('rollD'))}"><span class="grd6" aria-hidden="true">🗼</span>${GT('rollB')}</button>`:''}</div>${tile('')}${(()=>{const C=[['d',['bot','pha','rad','vag']],['s',['arc','msk','coq']],['h',['chn','mim','prl']],['c',['tmp','sau','aby','pec']],['a',['avd','bal','apn']]],seen=new Set(C.flatMap(c=>c[1]));
+ const tile=id=>{const G=GAMES[id],ok=on<=(id?G.max:8),miss=id?Math.max(0,G.min-on):Math.max(0,2-on),tag=host?'button':'div',a18=id&&gAd(st,G);
+  return `<${tag} class="gtile ggt ${id?'grw':'ghero'} ${sel==id?'sel':''} ${miss||!ok?'gfew':''} ${a18?'g18':''}" ${host?`data-gsel="${id}" ${ok?'':'disabled'}`:''}>${id?'':`<span class="gmain">★ ${GT('gmain')}</span>`}<span class="gi">${id?G.icon:'⛵'}</span><span class="gt"><b>${id?GT('n_'+id):GT('exp')}${id&&G.adult?'<span class="g2_18">18+</span>':''}</b><span class="mut">${id?GT('d_'+id):GT('expD')}</span></span><span class="gmeta"><span class="gmin">≈ ${id?G.dur:(E||'?')} min · ${id?G.min:2}–${id?G.max:8} 👤</span>${freq(id)}</span>${a18?`<span class="gmiss g18m">🔞 ${GT('a18')}</span>`:miss?`<span class="gmiss">${GT(miss>1?'missN':'miss1',{n:miss})}</span>`:!ok?`<span class="gmiss">${GT('needP',{a:id?G.min:2,b:id?G.max:8})}</span>`:''}</${tag}>`};
+ let h=`<div class="card"><div class="grh"><h3>🎲 ${GT('room')}</h3>${host&&fit.length>1?`<button class="ghost groll" id="groll" title="${esc(GT('rollD'))}"><span class="grd6" aria-hidden="true">🗼</span>${GT('rollB')}</button>`:''}</div>${tile('')}${(()=>{const C=[['d',['bot','pha','rad','vag']],['s',['mta','arc','msk','coq']],['h',['chn','mim','prl']],['c',['tmp','sau','aby','pec']],['a',['avd','bal','apn']]],seen=new Set(C.flatMap(c=>c[1]));
   const sec=(k,ids)=>{ids=ids.filter(i=>GAMES[i]);return ids.length?`<h4 class="gsec">${GT('gcat_'+k)}</h4><div class="glist">${ids.map(tile).join('')}</div>`:''};
   return C.map(([k,ids])=>sec(k,ids)).join('')+sec('o',Object.keys(GAMES).filter(i=>!seen.has(i)))})()}${host?'':`<p class="gby">${T('chosenBy',{n:B(st.host)})}</p>`}</div>`;
  /* 📜 livre de bord : l'hôte le recalcule pour les personnes présentes (envoyé au prochain bump) */
@@ -1509,6 +1512,7 @@ const TU={c:['#ef8354','#2fa894','#9b7be8','#d9a520'],
 const TUH=[[150,90],[195,90],[172.5,51],[127.5,51],[105,90],[127.5,129],[172.5,129]];
 const tuHex=(dead,hl)=>`<svg class="tub" viewBox="0 0 300 180">${TUH.map(([x,y],i)=>{const p=[0,1,2,3,4,5].map(k=>{const a=Math.PI/180*(60*k-30);return (x+25*Math.cos(a)).toFixed(1)+','+(y+25*Math.sin(a)).toFixed(1)}).join(' ');
  return `<polygon points="${p}" class="${i?'r1':'c0'}${dead&&i?' tdead':''}${hl===i?' thl':''}"/>`}).join('')}</svg>`;
+W.GKit.TU=TU;W.GKit.TUH=TUH;W.GKit.tuHex=tuHex;
 const TUS={
  bot:[
   {k:'tu_bot1',s:()=>[0,1,2].map(i=>TU.e(60+90*i,150,TU.av(i))+TU.e(60+90*i,104,'✉️',.3+.25*i,'p')+TU.mv(60+90*i,104,150,40,'✉️',1.3+.2*i,'o','--op0:0;--o:'+(1.9+.2*i)+'s')).join('')+TU.e(150,40,'🍾',1,'p big')},
