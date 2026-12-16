@@ -96,15 +96,15 @@ function gWait(g,sec,st,rv){const f=gTF();sec=Math.round(sec*(f||1));g.st=st;g.k
 const gLate=g=>g.dl>0&&Date.now()>g.dl;
 const gNeed=s=>{const g=s.game;return gWt(s).filter(n=>!g.need||g.need.includes(n))};
 const gAll=s=>gNeed(s).every(n=>s.game.done[n]);
-function gFin(s){const g=s.game;gScl(s);const r=GAMES[g.id].fin(s)||{},rp=r.pts||g.sc,pts={};s.order.forEach(n=>pts[n]=gNum(rp[n]));const xs={};for(const n in g.xs||{})if(P(n)&&!s.order.includes(n))xs[n]=gNum(g.xs[n]);s.gres={pts,xs,coop:r.coop?{...r.coop,v:gNum(r.coop.v),max:gNum(r.coop.max)}:null};g.dl=0;s.phase='gend';if(g.over)try{gLogGame(s,r)}catch(e){}}
+function gFin(s){const g=s.game;gScl(s);const r=GAMES[g.id].fin(s)||{},rp=r.pts||g.sc,pts={};s.order.forEach(n=>pts[n]=gNum(rp[n]));const xs={};for(const n in g.xs||{})if(P(n)&&!s.order.includes(n))xs[n]=gNum(g.xs[n]);s.gres={pts,xs,coop:r.coop?{...r.coop,v:gNum(r.coop.v),max:gNum(r.coop.max)}:null};g.dl=0;s.phase='gend';if(g.over&&W.GCru)W.GCru.score(s);if(g.over)try{gLogGame(s,r)}catch(e){}}
 function gCheck(s){const g=s.game;let i=0;
- while(s.phase=='game'&&g.dl&&(gAll(s)||gLate(g))&&i++<6){g.dl=0;GAMES[g.id].next(s);gScl(s);if(g.over){gFin(s);break}}}
+ while(s.phase=='game'&&g.dl&&(gAll(s)||gLate(g))&&i++<6){g.dl=0;const r0=g.r,b0={...g.sc};GAMES[g.id].next(s);gScl(s);if(W.GTide)W.GTide(s,r0,b0);if(g.over){gFin(s);break}}}
 function gStart(s){const id=s.gsel;gPlayAdd(s,id);s.game={id,k:0,r:0,n:0,sc:{},done:{},rx:{}};s.gjoin=[];s.order.forEach(n=>s.game.sc[n]=0);s.gres=null;s.phase='game';s.gid=Date.now().toString(36);GAMES[id].init(s);
  /* 📜 clin d'œil : le dernier temps fort de CE jeu entre ces personnes, en tête de la 1re étape (sauf si Le Phare en pose déjà un) */
  try{const g=s.game,e=!g.lq&&typeof localStorage!='undefined'&&gLogFor(s.order).find(e=>e.g==id);if(e)g.nod={k:e.k,n:e.n}}catch(e){}gCheck(s)}
 /* @games : appelé en tête de act() ; true = géré ici */
 W.GAct=function(s,from,a){const t=a&&a.t;
- if(t=='gsel'){if(from==s.host&&s.phase=='lobby'&&(!a.v||GAMES[a.v])){s.gsel=a.v||null;bump()}return true}
+ if(t=='gsel'){if(from==s.host&&s.phase=='lobby'&&(!a.v||GAMES[a.v])){s.gsel=a.v||null;s.cru=null;bump()}return true}
  if(t=='groll'){if(from==s.host&&s.phase=='lobby'){const L=gFit(s),pl=s.gplay||{};if(L.length>1){
    const w=L.map(k=>1/(1+(+pl[k]||0))**1.3),cur=s.gsel||'exp';let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<L.length-1&&(r-=w[i])>0)i++;
    if(L[i]==cur&&L.length>2&&Math.random()<.7)i=(i+1+Math.floor(Math.random()*(L.length-1)))%L.length;/* éviter de retomber sur la même */
@@ -119,13 +119,16 @@ W.GAct=function(s,from,a){const t=a&&a.t;
  if(t=='watch'&&(s.phase=='game'||s.phase=='gend')){if(s.game&&P(from)){const g=s.game,G=GAMES[g.id],L=(s.gspec||[]).filter(n=>n!=from&&P(n)),J=(s.gjoin||[]).filter(n=>n!=from);
    if(a.v){s.gspec=[...L,from];s.gjoin=J;if(s.phase=='game'&&s.order.includes(from)){(g.xs=g.xs||{})[from]=gNum(g.sc[from]);W.GKick(s,from)}}
    else{s.gspec=L;s.gjoin=s.phase=='game'&&!s.order.includes(from)&&G.join?[...J,from]:J}bump()}return true}
+ if(t=='gneed'){if(s.game&&s.game.got&&P(from)){delete s.game.got[from];bump([from])}return true}
+ if(t=='gwish'){if(s.phase=='lobby'&&P(from)){const w={...(s.gwish||{})};if(!GAMES[a.v]||w[from]==a.v)delete w[from];else w[from]=a.v;s.gwish=w;bump()}return true}
+ if(t=='gcru'){if(from==s.host&&s.phase=='lobby'&&W.GCru){W.GCru.set(s,a.v);bump()}return true}
  if(t=='gtie'){/* liens connus (couples…) : n'importe qui peut lier deux personnes ; seul·es les autres peuvent délier */
   if(s.phase=='lobby'&&s.players.some(p=>p.name==from)&&Array.isArray(a.v)&&a.v.length==2&&a.v[0]!==a.v[1]&&a.v.every(n=>typeof n=='string'&&s.players.some(p=>p.name==n))){
    const k=a.v[0]<a.v[1]?a.v[0]+'|'+a.v[1]:a.v[1]+'|'+a.v[0],L=s.gtie||[];if(L.includes(k)){if(a.v.includes(from))return true;s.gtie=L.filter(x=>x!=k)}else s.gtie=[...L,k].slice(-8);bump()}return true}
  if(t=='gx'&&a.v=='stop'){if(from==s.host&&s.phase=='game'&&s.game){gFin(s);bump()}return true}
  if(t=='gx'){if(from!=s.host||s.phase!='gend')return true;s.players.forEach(p=>{if(!p.online&&isLinked(p.name))p.online=true});s.players=s.players.filter(p=>p.online);
   const G=GAMES[s.game.id],on=gPl(s);s.gspec=(s.gspec||[]).filter(n=>P(n));
-  if(a.v=='again'&&on.length>=G.min&&on.length<=G.max&&!gAd(s,G)){s.gsel=s.game.id;s.order=on;gStart(s)}else{s.phase='lobby';s.game=null;s.gres=null}
+  if(a.v=='cru'&&W.GCru&&W.GCru.next(s)){s.order=gPl(s);gStart(s)}else if(a.v=='again'&&on.length>=G.min&&on.length<=G.max&&!gAd(s,G)){s.gsel=s.game.id;s.order=on;gStart(s)}else{s.phase='lobby';s.game=null;s.gres=null;s.cru=null}
   bump();return true}
  if(t=='g'){const g=s.game;if(s.phase!='game'||!g||!P(from))return true;if(a.k!=null&&a.k!==g.k)return true;
   /* 👀 spectateurs : pas d'action de jeu (leurs réactions passent par la barre commune) */if(!s.order.includes(from))return true;
@@ -136,7 +139,7 @@ W.GAct=function(s,from,a){const t=a&&a.t;
    const was=g.done[from];if(was&&!g.rv)delete g.done[from];const r=GAMES[g.id].act(s,from,a);ch=!!r;if(Array.isArray(r)&&!was)to=r;if(!ch&&was)g.done[from]=was;if(ch&&g.edt)delete g.edt[from]}
   if(ch){gCheck(s);bump(to&&s.phase=='game'&&g.k===k0?to:null)}return true}
  return false};
-W.GHide=function(name,s){if(!s||s.phase!='game'||!s.game)return s;const G=GAMES[s.game.id];let gm=G&&G.hide?G.hide(s.game,name,s):s.game;
+W.GHide=function(name,s){if(s&&s.phase=='gend'&&s.game&&GAMES[s.game.id]&&GAMES[s.game.id].hideE)return{...s,game:GAMES[s.game.id].hideE(s.game,name)};if(!s||s.phase!='game'||!s.game)return s;const G=GAMES[s.game.id];let gm=G&&G.hide?G.hide(s.game,name,s):s.game;
  if(gm.xs)gm={...gm,xs:gm.xs[name]!=null?{[name]:gm.xs[name]}:{}};/* points figés : chacun ne voit que les siens (scores parfois secrets) */return gm===s.game?s:{...s,game:gm}};
 /* sortie de l'ordre de jeu (exclusion, ou passage spectateur) : sous le minimum du jeu, la partie se termine proprement */
 W.GKick=function(s,name){s.order=s.order.filter(x=>x!=name);s.gjoin=(s.gjoin||[]).filter(x=>x!=name);if(s.phase!='game'||!s.game)return;if(s.order.length<Math.max(2,GAMES[s.game.id].min||2))gFin(s);else{const G=GAMES[s.game.id];G.out&&G.out(s,name);gCheck(s)}};
@@ -160,7 +163,7 @@ W.GRxOk=e=>{try{return st.phase=='game'&&!!st.game&&(GAMES[st.game.id].rx||[]).i
 /* bulle sur la puce du joueur dans le jeu (DOM seul : ne relance aucune autre animation) */
 W.GRxHit=(from,e)=>{if(typeof document=='undefined')return;document.querySelectorAll('section>.gw [data-rxp]').forEach(x=>{if(x.dataset.rxp!==from)return;
  x.querySelectorAll('.grxf').forEach(o=>o.remove());const b=document.createElement('span');b.className='grxf';b.setAttribute('aria-hidden','true');b.textContent=e;x.appendChild(b);setTimeout(()=>b.remove(),2600)})};
-const gs=a=>send({t:'g',k:st.game.k,...a});
+const gs=a=>{if(st&&st.game)send({t:'g',k:st.game.k,...a})};/* minuterie retardée après la fin d'un jeu : ignorée */
 const meN=()=>me.name;
 const NM=n=>n=='~'?`<b>🐟 ${esc(GT('ghost'))}</b>`:B(n);
 const DT=n=>n=='~'?'<span class="dot" style="background:#7aa6b8"></span>':DOT(n);
@@ -179,6 +182,8 @@ const gPlI=(v,l)=>{v=Math.abs(+v||0);l=l||(typeof LANG!='undefined'?LANG:'fr');i
 const GTn=W.GTn=(k,v,x)=>{const f=GT(k,{v,...(x||{})}).split('|');return f[Math.min(gPlI(parseFloat(String(v).replace('−','-'))),f.length-1)]};
 const gSg=v=>v>0?'+'+v:v<0?'−'+Math.abs(v):'0';
 const gP=v=>GTn('pts',gSg(+v||0)).replace(/^(\S+)/,'$1'),gPs=v=>GTn('ptsS',gSg(+v||0));
+/* partie arrêtée en route : un récapitulatif incomplet ne doit jamais casser l'écran de fin */
+const gSafe=f=>{try{return f()}catch(e){W.GERR=e.message;return''}};
 const gRem=s=>{const g=s.game;return g&&g.dl>0?Math.max(0,(g.dl-((s.updatedAt||Date.now())+(Date.now()-(typeof RCV!='undefined'&&RCV||Date.now()))))/1000):0};
 /* ⏳ fin du temps : ce qui est écrit mais pas encore envoyé part quand même (une fois par étape, jamais un champ vide) */
 if(typeof document!='undefined')setInterval(()=>{try{if(typeof st=='undefined'||!st||st.phase!='game'||!st.game||document.hidden&&!isHost)return;const g=st.game,id=g.id+':'+g.k+':'+g.r;
@@ -194,7 +199,7 @@ function gMedal(r){const n=r+1;if(r>2)return`<svg class="gmdl gmdp" viewBox="0 0
   <path d="M10 2h5l3 9h-5z" fill="#3b82c4"/><path d="M22 2h-5l-3 9h5z" fill="#e2603e"/>
   <circle cx="16" cy="19.5" r="10.5" fill="url(#${id})" stroke="${d}" stroke-width="1.3"/><circle cx="16" cy="19.5" r="7.6" fill="none" stroke="${a}" stroke-opacity=".75" stroke-width="1"/>
   <text x="16" y="23.6" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Nunito,sans-serif" fill="${d}">${n}</text><path d="M11.5 14.5a6 6 0 0 1 4-2.4" stroke="#fff" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`}
-W.GKit={gWait,gWt,gJn,gs,meN,DT,dl,GV,gMedal,gRem,gPool,GC};/* jeux rangés dans leur propre fichier (games-dmr.js) */
+W.GKit={gFit,gPl,gTF,gWait,gWt,gJn,gs,meN,DT,dl,GV,gMedal,gRem,gPool,GC};/* jeux rangés dans leur propre fichier (games-dmr.js) */
 const hideOwn=(o,n)=>{const r={};for(const k in o||{})r[k]=k==n?o[k]:null;return r};
 
 /* animations d'entrée : une seule fois par étape (clé jeu + g.k). Un nouveau rendu dans la même étape (offre, réaction,
@@ -228,7 +233,7 @@ W.GView=function(){const s=isHost?GHide(meN(),st):st,g=s.game;if(!g||!GAMES[g.id
  const rem=gRem(s);
  const rk='r_'+g.id+(two&&GI18N.fr.ui['r_'+g.id+'2']?'2':'');
  const head=`<div class="ghd"><span class="gic">${G.icon}</span><b>${GT('n_'+g.id)}</b>${g.n?`<span class="grd">${Math.min(g.r+1,g.n)} / ${g.n}</span>`:''}${meN()==s.host?`<button class="gstop" id="gstop" aria-label="${esc(GT('stopAsk'))}" data-tip="${esc(GT('stopAsk'))}">✕</button>`:''}</div>
- ${spc?(()=>{const n=meN(),q=(s.gjoin||[]).includes(n),w=(s.gspec||[]).includes(n),xv=(g.xs||{})[n];
+ ${W.GTideBar?W.GTideBar(s):''}${spc?(()=>{const n=meN(),q=(s.gjoin||[]).includes(n),w=(s.gspec||[]).includes(n),xv=(g.xs||{})[n];
   return `<p class="gspc0">👀 ${GT(q?'specJ':w?'specT2':'specT')}${xv!=null?` <span class="gxsv">· ${GT('specP',{v:`<b dir="ltr">${xv}</b>`})}</span>`:''} <button class="ghost gwb" data-watch="${w?0:1}">${w?'🎮 '+GT('wOff'):'👀 '+GT('wQ')}</button></p>`})():''}${g.dl>0&&!(G.clk&&G.clk(g))?`<div class="gsab" data-gan aria-hidden="true"><i style="animation-duration:${g.sec}s;animation-delay:-${Math.max(0,g.sec-rem).toFixed(2)}s"></i></div>`:''}
  ${g.k<=1?`<p class="grule">${GT(rk)}</p>${g.nod?`<p class="gnod ga" ${dl(2)}>📜 ${GT('lgLast',{t:gLogT({g:g.id,...g.nod})})}</p>`:''}`:''}`;
  const h={...gHint(s),...v};const ob=v.bind;
@@ -241,19 +246,19 @@ W.GView=function(){const s=isHost?GHide(meN(),st):st,g=s.game;if(!g||!GAMES[g.id
 function gEndView(s){const g=s.game,G=GAMES[g.id],R=s.gres||{pts:{}},host=meN()==s.host,two=s.order.length==2;
  const rows=Object.entries(R.pts).sort((a,b)=>b[1]-a[1]);let rank=0,prev=null;
  const XS=Object.entries(R.xs||{});
- const list=R.coop?'':`<div class="gsc">${rows.map(([n,p],i)=>{if(p!==prev){rank=i;prev=p}return `<div class="grow ga ${n==meN()?'me':''}" ${dl(i,.1)}><span class="gmd">${gMedal(rank)}</span>${DT(n)}<span class="gnm">${NM(n)}</span><b class="gpt">${p}</b></div>`}).join('')}${XS.map(([n,p],i)=>`<div class="grow ga gxo ${n==meN()?'me':''}" ${dl(rows.length+i,.1)} title="${esc(GT('specFz'))}"><span class="gmd" aria-label="${esc(GT('specFz'))}">👀</span>${DT(n)}<span class="gnm">${NM(n)}</span><b class="gpt">${p}</b></div>`).join('')}</div>`;
+ const list=R.coop?'':`<div class="gsc">${rows.map(([n,p],i)=>{if(p!==prev){rank=i;prev=p}return `<div class="grow ga ${n==meN()?'me':''}" ${dl(i,.1)}><span class="gmd">${gMedal(rank)}</span>${DT(n)}<span class="gnm">${NM(n)}</span><b class="gpt" data-cnt="${p}">${p}</b><i class="gbr0" style="--w:${Math.max(0,Math.min(100,100*p/Math.max(1,rows[0][1]))).toFixed(0)}%"></i></div>`}).join('')}${XS.map(([n,p],i)=>`<div class="grow ga gxo ${n==meN()?'me':''}" ${dl(rows.length+i,.1)} title="${esc(GT('specFz'))}"><span class="gmd" aria-label="${esc(GT('specFz'))}">👀</span>${DT(n)}<span class="gnm">${NM(n)}</span><b class="gpt">${p}</b></div>`).join('')}</div>`;
  const html=`<div class="gw g-${g.id}"><div class="ghd"><span class="gic">${G.icon}</span><b>${GT('n_'+g.id)}</b></div>
- <div class="card"><h3>${GT(R.coop?(GI18N.fr.ui['coop_'+g.id]?'coop_'+g.id:'coopT'):'scores')}</h3>${list}${G.endView?G.endView(s):''}</div>
- ${host?`<div class="gbtns"><button class="pri wide" data-gend="again">${GT('again')}</button><button class="ghost wide" data-gend="lobby">${GT('lobby')}</button></div>`:''}${gRxBar()}</div>`;
+ <div class="card"><h3>${GT(R.coop?(GI18N.fr.ui['coop_'+g.id]?'coop_'+g.id:'coopT'):'scores')}</h3>${list}${G.endView?gSafe(()=>G.endView(s)):''}</div>${W.GCru?W.GCru.end(s):''}
+ ${host&&W.GCru&&W.GCru.more(s)?`<div class="gbtns"><button class="pri wide" data-gend="cru">${W.GCru.lab(s)}</button><button class="ghost wide" data-gend="lobby">${GT('lobby')}</button></div>`:host?`<div class="gbtns"><button class="pri wide" data-gend="again">${GT('again')}</button><button class="ghost wide" data-gend="lobby">${GT('lobby')}</button></div>`:''}${gRxBar()}</div>`;
  return{html,mine:host,hint:host?GT('hostNext'):GT('waitHostN',{n:B(s.host)}),bind(){
   $$('[data-gend]').forEach(b=>b.onclick=()=>send({t:'gx',v:b.dataset.gend}));
   gAnim($('section>.gw'),'e'+s.gid);
   /* G.lost(s) : défaite commune d'un jeu coopératif (ex. Le Sauvetage emporté par la tempête) → pas de confettis */
   const lost=!!(G.lost&&G.lost(s));
-  if(GV.fx!=='end'+s.gid){GV.fx='end'+s.gid;if(!RM()&&!lost)setTimeout(()=>{try{confetti(rows[0]&&rows[0][0]==meN()||R.coop?50:24)}catch(e){}},350)}}}}
+  if(GV.fx!=='end'+s.gid){GV.fx='end'+s.gid;if(W.GCount)W.GCount();if(!RM()&&!lost)setTimeout(()=>{try{confetti(rows[0]&&rows[0][0]==meN()||R.coop?50:24)}catch(e){}},350)}}}}
 
 /* @games : carte « Salle de jeux » du salon */
-W.GLobby=function(host,on,E){const sel=st.gsel&&GAMES[st.gsel]?st.gsel:'',on0=on;on=gPl(st).length;/* 👀 les spectateurs ne comptent pas */
+W.GLobby=function(host,on,E){const s0=st;let top='';const sel=st.gsel&&GAMES[st.gsel]?st.gsel:'',on0=on;on=gPl(st).length;/* 👀 les spectateurs ne comptent pas */
  if(host&&!st.gplay&&typeof localStorage!='undefined'){const p=gPlays();if(Object.keys(p).length){st.gplay=p;setTimeout(()=>{try{bump()}catch(e){}},0)}}
  const PL=st.gplay||{},fit=gFit(st),pv=fit.map(k=>+PL[k]||0),pmax=Math.max(0,...pv),pmed=pv.slice().sort((a,b)=>a-b)[pv.length>>1]||0;
  const freq=id=>{const k=id||'exp',n=+PL[k]||0;if(!pmax)return'';
@@ -262,9 +267,9 @@ W.GLobby=function(host,on,E){const sel=st.gsel&&GAMES[st.gsel]?st.gsel:'',on0=on
   return`<span class="gfq">${GT('plN',{n})}</span>`};
  gRollShow();
  const tile=id=>{const G=GAMES[id],ok=on<=(id?G.max:8),miss=id?Math.max(0,G.min-on):Math.max(0,2-on),tag=host?'button':'div',a18=id&&gAd(st,G);
-  return `<${tag} class="gtile ggt ${id?'grw':'ghero'} ${sel==id?'sel':''} ${miss||!ok?'gfew':''} ${a18?'g18':''}" ${host?`data-gsel="${id}" ${ok?'':'disabled'}`:''}>${id?'':`<span class="gmain">★ ${GT('gmain')}</span>`}<span class="gi">${id?G.icon:'⛵'}</span><span class="gt"><b>${id?GT('n_'+id):GT('exp')}${id&&G.adult?'<span class="g2_18">18+</span>':''}</b><span class="mut">${id?GT('d_'+id):GT('expD')}</span></span><span class="gmeta"><span class="gmin">≈ ${id?G.dur:(E||'?')} min · ${id?G.min:2}–${id?G.max:8} 👤</span>${freq(id)}</span>${a18?`<span class="gmiss g18m">🔞 ${GT('a18')}</span>`:miss?`<span class="gmiss">${GT(miss>1?'missN':'miss1',{n:miss})}</span>`:!ok?`<span class="gmiss">${GT('needP',{a:id?G.min:2,b:id?G.max:8})}</span>`:''}</${tag}>`};
- let h=`<div class="card"><div class="grh"><h3>🎲 ${GT('room')}</h3>${host&&fit.length>1?`<button class="ghost groll" id="groll" title="${esc(GT('rollD'))}"><span class="grd6" aria-hidden="true">🗼</span>${GT('rollB')}</button>`:''}</div>${tile('')}${(()=>{const C=[['d',['bot','pha','rad','vag','fil']],['s',['dmr','arc','msk','coq']],['h',['drv','chn','mim','prl']],['c',['tmp','sau','aby','pec']],['a',['avd','bal','apn','epi']]],seen=new Set(C.flatMap(c=>c[1]));
-  const sec=(k,ids)=>{ids=ids.filter(i=>GAMES[i]);return ids.length?`<h4 class="gsec">${GT('gcat_'+k)}</h4><div class="glist">${ids.map(tile).join('')}</div>`:''};
+  return `<${tag} class="gtile ggt ${id?'grw':'ghero'} ${sel==id?'sel':''} ${miss||!ok?'gfew':''} ${a18?'g18':''}" ${host?`data-gsel="${id}" ${ok?'':'disabled'}`:id?`data-gwish="${id}" role="button" tabindex="0"`:''}>${id?'':`<span class="gmain">★ ${GT('gmain')}</span>`}<span class="gi">${id?G.icon:'⛵'}</span><span class="gt"><b>${id?GT('n_'+id):GT('exp')}${id&&G.adult?'<span class="g2_18">18+</span>':''}</b><span class="mut">${id?GT('d_'+id):GT('expD')}</span></span>${W.GWish?W.GWish(id):''}<span class="gmeta"><span class="gmin">${id?G.dur:(E||'?')} min · ${id?G.min:2}–${id?G.max:8}</span>${freq(id)}</span>${a18?`<span class="gmiss g18m">🔞 ${GT('a18')}</span>`:miss?`<span class="gmiss">${GT(miss>1?'missN':'miss1',{n:miss})}</span>`:!ok?`<span class="gmiss">${GT('needP',{a:id?G.min:2,b:id?G.max:8})}</span>`:''}</${tag}>`};
+ let h=`<div class="card"><div class="grh"><h3>🎲 ${GT('room')}</h3>${host&&fit.length>1?`<button class="ghost groll" id="groll" title="${esc(GT('rollD'))}"><span class="grd6" aria-hidden="true">🗼</span>${GT('rollB')}</button>`:''}</div>${host?'':`<p class="gsub gwih">💭 ${GT('wiD')}</p>`}${W.GCru&&host?W.GCru.btn(s0):''}${tile('')}${(()=>{const C=[['r',['drv','bot','vag']],['d',['fil','pha','rad']],['s',['dmr','arc','msk','coq']],['h',['chn','mim','prl']],['c',['tmp','sau','aby','pec']],['a',['avd','bal','apn','epi']]],seen=new Set(C.flatMap(c=>c[1]));
+  const sec=(k,ids)=>{ids=ids.filter(i=>GAMES[i]);return ids.length?`<h4 class="gsec">${GT('gcat_'+k)}</h4><div class="glist gcar" data-cat="${k}">${ids.map(tile).join('')}</div>`:''};
   return C.map(([k,ids])=>sec(k,ids)).join('')+sec('o',Object.keys(GAMES).filter(i=>!seen.has(i)))})()}${host?'':`<p class="gby">${T('chosenBy',{n:B(st.host)})}</p>`}</div>`;
  /* 📜 livre de bord : l'hôte le recalcule pour les personnes présentes (envoyé au prochain bump) */
  if(host&&typeof localStorage!='undefined')try{const c=gClog(st);if(JSON.stringify(c)!==JSON.stringify(st.clog||[])){st.clog=c;setTimeout(()=>{try{bump()}catch(e){}},0)}}catch(e){}
@@ -277,9 +282,8 @@ W.GLobby=function(host,on,E){const sel=st.gsel&&GAMES[st.gsel]?st.gsel:'',on0=on
    ${ps.length>1?`<p class="gsub">${GT('mtieH')} ${GT('mtieA')}</p><div class="gtiep">${ps.map(p=>`<button class="ghost ${GV.tie==p?'sel':''}" data-gtp="${esc(p)}">${esc(p)}</button>`).join('')}</div>`:''}`}
   const sp=(st.gspec||[]).includes(meN()),SL=(st.gspec||[]).filter(n=>st.players.some(p=>p.name==n&&p.online));
   const spc=on0>1||sp?`<div class="gspw"><button class="ghost gspt ${sp?'sel':''}" id="gspec" aria-pressed="${sp}">👀 ${GT('specB')}</button><p class="gsub">${GT('specD')}</p>${SL.length?`<p class="gval gspl">${GT('specL',{n:SL.map(B).join(', ')})}</p>`:''}</div>`:'';
-  h+=(G.tone?g2ToneCard(host):'')+`<div class="card"><p class="grule">${GT(rk)}</p>${G.tut?`<button class="ghost gtutb" data-gtut="${sel}">📖 ${GT('tuB')}</button>`:''}${ad?`<p class="err">🔞 ${GT('a18')}</p>`:ok?'':`<p class="err">${GT('needP',{a:G.min,b:G.max})}</p>`}${tm}${(G.opts||[]).map(k=>{const v=!!(st.gopt||{})[k];return `<h3 class="gh">${GT(k+'T')}</h3>${host?`<button class="gsw ${v?'on':''}" data-gopt="${k}" role="switch" aria-checked="${v}"><i></i><span>${GT(k)}</span></button>`:`<p class="gval">${v?'✓ '+GT(k):GT(k+'0')}</p>`}<p class="gsub">${GT(k+'D')}</p>`}).join('')}${ti}${spc}
-  ${host?`<button class="pri wide" id="start" ${ok?'':'disabled'}>${GT('play',{g:GT('n_'+sel)})}</button>`:`<p class="gby">${GT('waitHost')}</p>`}</div>`}
- return h};
+  const cru=W.GCru?W.GCru.card(st,host):'';top=`<div class="card gvit"><div class="gvh"><span class="gvi" aria-hidden="true">${G.icon}</span><div><h2>${GT('n_'+sel)}</h2><p class="gvm"><span>⏱ ${G.dur} min</span><span>👥 ${G.min}–${G.max}</span></p></div></div>${cru}<p class="grule">${GT(rk)}</p>${host?`<button class="pri wide" id="start" ${ok?'':'disabled'}>${GT('play',{g:GT('n_'+sel)})}</button>`:`<p class="gby">${GT('waitHost')}</p>`}${G.tut?`<button class="ghost gtutb" data-gtut="${sel}">📖 ${GT('tuB')}</button>`:''}${ad?`<p class="err">🔞 ${GT('a18')}</p>`:ok?'':`<p class="err">${GT('needP',{a:G.min,b:G.max})}</p>`}</div>${G.tone?g2ToneCard(host):''}<details class="card gset" ${GV.gso?'open':''}><summary>⚙️ ${GT('setB')}</summary>${tm}${(G.opts||[]).map(k=>{const v=!!(st.gopt||{})[k];return `<h3 class="gh">${GT(k+'T')}</h3>${host?`<button class="gsw ${v?'on':''}" data-gopt="${k}" role="switch" aria-checked="${v}"><i></i><span>${GT(k)}</span></button>`:`<p class="gval">${v?'✓ '+GT(k):GT(k+'0')}</p>`}<p class="gsub">${GT(k+'D')}</p>`}).join('')}${ti}${spc}</details>`}
+ return top+h};
 /* 🗼 tirage au sort : rejoué une seule fois par tirage, seulement s'il vient d'avoir lieu (pas pour qui arrive après) */
 function gRollShow(){const r=st.groll;if(!r||!Array.isArray(r.L)||GV.roll==r.n)return;const first=GV.roll===undefined;GV.roll=r.n;
  if(first&&!(st.updatedAt-r.at<2500))return;if(Date.now()-(isHost?r.at:RCV)>3000)return;
@@ -877,7 +881,7 @@ GAMES.chn={icon:'🧭',min:4,max:8,dur:20,tags:['social'],CHI,NF:n=>n<=5?1:2,RL:
     $('#gsend').onclick=()=>gs({v:R.ac})}}},
  lvote(g){const e=Object.entries(g.lv.c||{}).sort((a,b)=>b[1]-a[1]);if(!e.length)return '';
   return `<p class="mut chlv ga" ${dl(3)}>🗳️ ${e.map(([p,v])=>`${p?B(p):esc(GT('chNoneS'))} ×${v}`).join(' · ')}</p>`},
- endView(s){const g=s.game,R=this,nw=g.win=='n';
+ endView(s){const g=s.game,R=this,nw=g.win=='n';if(!g.win)return'';/* arrêtée en route */
   return `<div class="chend"><p class="gbig2 ga ok">${GT(nw?'chWinN':'chWinC',{v:g.sk})}</p><p class="ga" ${dl(1)}>🏴‍☠️ ${GT('chWere')} ${g.nf.map(B).join(', ')}</p>
    ${s.order.filter(p=>!g.nf.includes(p)).map((p,i)=>`<p class="mut ga" ${dl(i+2)}>${B(p)} 🕵🏻 ${(g.acc[p]||[]).length?(g.acc[p]).map(x=>esc(x)+(g.nf.includes(x)?' ✅':' ❌')).join(', '):'—'}</p>`).join('')}
    <h3 class="gh3">📜 ${GT('chLog')}</h3>${g.h.map((w,i)=>`<div class="chlr ga" ${dl(i,.4)}><b>${w.ok?'⛵':'💥'} ${i+1}</b> ${R.ch(w.tr)} : ${w.route.map((p,j)=>{const a=w.all&&w.all[j]||[];return `${esc(p)} ${R.ch(a[1],a[0]!=a[1]?'x':'')}`}).join(' <i class="charr">➜</i> ')}</div>`).join('')}</div>`},
@@ -2136,7 +2140,7 @@ button.prch{cursor:pointer;width:auto}button.prch:hover{border-color:var(--edge2
    ===================================================================== */
 const GI18N=W.GI18N={};
 GI18N.fr={ui:{rollB:`Au hasard`,rollD:`Le phare choisit parmi les jeux possibles, en préférant ceux qu'on a peu joués.`,rollT:`Le phare a choisi`,pl0:`jamais joué`,plH:`souvent joué`,plN:`joué {n}×`,gmain:`Le jeu principal`,gcat_d:`Se découvrir`,gcat_s:`Stratégie et bluff`,gcat_h:`Rôles cachés`,gcat_c:`Ensemble et adresse`,gcat_o:`Autres jeux`,miss1:`Il manque {n} joueur`,missN:`Il manque {n} joueurs`,mtieA:`Tout le monde peut déclarer un lien ; seuls les autres peuvent le retirer.`,edit:`Modifier`,stopAsk:`Arrêter ce jeu et voir les scores ?`,stop:`Arrêter`,room:`Salle de jeux`,exp:`Expédition`,expD:`Le voyage d'île en île`,play:`Jouer à {g}`,waitHost:`L'hôte lance la partie`,needP:`De {a} à {b} joueurs`,
-t_skill:`skill`,t_chance:`chance`,t_social:`social`,send:`Envoyer`,ok:`Continuer`,me:`moi`,or:`ou`,waitN:`On attend {n}`,yourMove:`À toi !`,watch:`Regarde les autres jouer`,ready:`{g:Prêt|Prête} ? On continue quand tout le monde l'est`,
+t_skill:`skill`,t_chance:`chance`,t_social:`social`,send:`Envoyer`,ok:`Continuer`,me:`moi`,or:`ou`,waitN:`On attend {n}`,yourMove:`À toi !`,watch:`Regarde les autres jouer`,ready:`{g:Prêt|Prête} ?`,
 scores:`Scores`,coopT:`Score de connexion`,again:`Rejouer`,lobby:`Retour au salon`,hostNext:`Rejouer, ou retour au salon ?`,waitHostN:`{n} choisit la suite`,
 n_bot:`Bouteilles à la mer`,d_bot:`Des anecdotes vraies et anonymes : qui les a écrites ?`,
 r_bot:`Écris 2 ou 3 choses vraies sur toi. Elles arrivent anonymes : trouve l'auteur (+2). Personne ne te trouve ? +3. Une partie seulement ? +1.`,
@@ -2166,7 +2170,7 @@ rad1:`Un premier baiser sous la pluie~Un premier baiser au coucher du soleil|Un 
 rad2:`Le sexe dans la mer~Le sexe sur la plage|Ta sextape publiée~Ton historique internet publié|Un plan à trois~Un club échangiste|Des menottes~Un bandeau sur les yeux|Coucher avec ton ex~Coucher avec quelqu'un du boulot|Un an sans sexe~Un an sans internet|Faire l'amour en silence à vie~Faire l'amour bruyamment à vie|Tes parents lisent tes fantasmes~Tu lis ceux de tes parents|Toujours dessus~Toujours dessous|Le sexe dans un avion~Le sexe dans un ascenseur|Ne plus jamais jouir~Jouir à chaque éternuement|Un nude qui fuite~Un vocal gênant qui fuite|Coucher le premier soir~Attendre trois mois|Une nuit avec une star~Une nuit avec ton crush secret|Des jouets~Que les mains`};
 
 GI18N.en={ui:{rollB:`Surprise me`,rollD:`The lighthouse picks among the playable games, favouring the ones you've played least.`,rollT:`The lighthouse chose`,pl0:`never played`,plH:`played a lot`,plN:`played {n}×`,gmain:`The main game`,gcat_d:`Get to know each other`,gcat_s:`Strategy & bluff`,gcat_h:`Hidden roles`,gcat_c:`Together & skill`,gcat_o:`More games`,miss1:`{n} more player needed`,missN:`{n} more players needed`,mtieA:`Anyone can declare a bond; only the others can remove it.`,edit:`Edit`,stopAsk:`Stop this game and see the scores?`,stop:`Stop`,room:`Game room`,exp:`Expedition`,expD:`The island-hopping voyage`,play:`Play {g}`,waitHost:`The host starts the game`,needP:`{a} to {b} players`,
-t_skill:`skill`,t_chance:`luck`,t_social:`social`,send:`Send`,ok:`Continue`,me:`me`,or:`or`,waitN:`Waiting for {n}`,yourMove:`Your move!`,watch:`Watch the others play`,ready:`Ready? We go on when everyone is`,
+t_skill:`skill`,t_chance:`luck`,t_social:`social`,send:`Send`,ok:`Continue`,me:`me`,or:`or`,waitN:`Waiting for {n}`,yourMove:`Your move!`,watch:`Watch the others play`,ready:`Ready?`,
 scores:`Scores`,coopT:`Connection score`,again:`Play again`,lobby:`Back to lobby`,hostNext:`Play again, or back to the lobby?`,waitHostN:`{n} picks what's next`,
 n_bot:`Messages in a Bottle`,d_bot:`True, anonymous stories: who wrote them?`,r_bot:`Write 2 or 3 true things about you. They arrive anonymously: find the author (+2). Nobody finds you? +3. Only some? +1.`,
 r_bot2:`Write 3 stories, true or made up (at least one of each). Guess the other's (+2); each successful bluff earns you +2.`,
@@ -2194,7 +2198,7 @@ rad1:`A first kiss in the rain~A first kiss at sunset|A massage~A bath for two|L
 rad2:`Sex in the sea~Sex on the beach|Your sex tape leaked~Your browser history leaked|A threesome~A swingers' club|Handcuffs~A blindfold|Sleep with your ex~Sleep with a coworker|A year without sex~A year without internet|Silent sex for life~Loud sex for life|Your parents read your fantasies~You read your parents'|Always on top~Always on the bottom|Sex on a plane~Sex in an elevator|Never climax again~Climax at every sneeze|A leaked nude~A leaked awkward voice note|Sleep together the first night~Wait three months|A night with a celebrity~A night with your secret crush|Toys~Hands only`};
 
 GI18N.es={ui:{rollB:`Al azar`,rollD:`El faro elige entre los juegos posibles, prefiriendo los menos jugados.`,rollT:`El faro ha elegido`,pl0:`nunca jugado`,plH:`muy jugado`,plN:`jugado {n}×`,gmain:`El juego principal`,gcat_d:`Conocerse`,gcat_s:`Estrategia y farol`,gcat_h:`Roles ocultos`,gcat_c:`Juntos y habilidad`,gcat_o:`Más juegos`,miss1:`Falta {n} jugador`,missN:`Faltan {n} jugadores`,mtieA:`Cualquiera puede declarar un vínculo; solo los demás pueden quitarlo.`,edit:`Cambiar`,stopAsk:`¿Parar este juego y ver los puntos?`,stop:`Parar`,room:`Sala de juegos`,exp:`Expedición`,expD:`El viaje de isla en isla`,play:`Jugar a {g}`,waitHost:`El anfitrión inicia la partida`,needP:`De {a} a {b} jugadores`,
-t_skill:`habilidad`,t_chance:`azar`,t_social:`social`,send:`Enviar`,ok:`Continuar`,me:`yo`,or:`o`,waitN:`Esperando a {n}`,yourMove:`¡Te toca!`,watch:`Mira jugar a los demás`,ready:`¿{g:Listo|Lista}? Seguimos cuando todos lo estén`,
+t_skill:`habilidad`,t_chance:`azar`,t_social:`social`,send:`Enviar`,ok:`Continuar`,me:`yo`,or:`o`,waitN:`Esperando a {n}`,yourMove:`¡Te toca!`,watch:`Mira jugar a los demás`,ready:`¿{g:Listo|Lista}?`,
 scores:`Puntos`,coopT:`Puntuación de conexión`,again:`Otra vez`,lobby:`Volver a la sala`,hostNext:`¿Otra vez, o volver a la sala?`,waitHostN:`{n} elige qué sigue`,
 n_bot:`Mensajes en botellas`,d_bot:`Anécdotas verdaderas y anónimas: ¿quién las escribió?`,r_bot:`Escribe 2 o 3 cosas verdaderas sobre ti. Llegan anónimas: adivina quién las escribió (+2). ¿Nadie te descubre? +3. ¿Solo algunos? +1.`,
 r_bot2:`Escribe 3 anécdotas, verdaderas o inventadas (al menos una de cada). Adivina las del otro (+2); cada farol logrado te da +2.`,
@@ -2222,7 +2226,7 @@ rad1:`Un primer beso bajo la lluvia~Un primer beso al atardecer|Un masaje~Un ba�
 rad2:`Sexo en el mar~Sexo en la playa|Tu vídeo porno publicado~Tu historial de internet publicado|Un trío~Un club de intercambio|Esposas~Una venda en los ojos|Acostarte con tu ex~Acostarte con alguien del trabajo|Un año sin sexo~Un año sin internet|Sexo en silencio de por vida~Sexo ruidoso de por vida|Tus padres leen tus fantasías~Tú lees las de tus padres|Siempre arriba~Siempre abajo|Sexo en un avión~Sexo en un ascensor|No volver a tener un orgasmo~Tener uno con cada estornudo|Un desnudo filtrado~Un audio vergonzoso filtrado|Acostarse la primera noche~Esperar tres meses|Una noche con una estrella~Una noche con tu crush secreto|Juguetes~Solo manos`};
 
 GI18N.it={ui:{rollB:`A caso`,rollD:`Il faro sceglie tra i giochi possibili, preferendo quelli meno giocati.`,rollT:`Il faro ha scelto`,pl0:`mai giocato`,plH:`giocato spesso`,plN:`giocato {n}×`,gmain:`Il gioco principale`,gcat_d:`Conoscersi`,gcat_s:`Strategia e bluff`,gcat_h:`Ruoli nascosti`,gcat_c:`Insieme e abilità`,gcat_o:`Altri giochi`,miss1:`Manca {n} giocatore`,missN:`Mancano {n} giocatori`,mtieA:`Chiunque può dichiarare un legame; solo gli altri possono toglierlo.`,edit:`Modifica`,stopAsk:`Fermare il gioco e vedere i punteggi?`,stop:`Ferma`,room:`Sala giochi`,exp:`Spedizione`,expD:`Il viaggio di isola in isola`,play:`Gioca a {g}`,waitHost:`L'host avvia la partita`,needP:`Da {a} a {b} giocatori`,
-t_skill:`abilità`,t_chance:`fortuna`,t_social:`social`,send:`Invia`,ok:`Continua`,me:`io`,or:`o`,waitN:`Si aspetta {n}`,yourMove:`Tocca a te!`,watch:`Guarda gli altri giocare`,ready:`{g:Pronto|Pronta}? Si continua quando lo sono tutti`,
+t_skill:`abilità`,t_chance:`fortuna`,t_social:`social`,send:`Invia`,ok:`Continua`,me:`io`,or:`o`,waitN:`Si aspetta {n}`,yourMove:`Tocca a te!`,watch:`Guarda gli altri giocare`,ready:`{g:Pronto|Pronta}?`,
 scores:`Punteggi`,coopT:`Punteggio di connessione`,again:`Rigioca`,lobby:`Torna alla sala`,hostNext:`Rigiocare, o tornare alla sala?`,waitHostN:`{n} sceglie cosa fare`,
 n_bot:`Messaggi in bottiglia`,d_bot:`Aneddoti veri e anonimi: chi li ha scritti?`,r_bot:`Scrivi 2 o 3 cose vere su di te. Arrivano anonime: indovina chi le ha scritte (+2). Nessuno ti scopre? +3. Solo alcuni? +1.`,
 r_bot2:`Scrivi 3 aneddoti, veri o inventati (almeno uno per tipo). Indovina quelli dell'altro (+2); ogni bluff riuscito ti dà +2.`,
@@ -2250,7 +2254,7 @@ rad1:`Un primo bacio sotto la pioggia~Un primo bacio al tramonto|Un massaggio~Un
 rad2:`Sesso in mare~Sesso in spiaggia|Il tuo sex tape pubblicato~La tua cronologia internet pubblicata|Una cosa a tre~Un club di scambisti|Manette~Una benda sugli occhi|Andare a letto con il tuo ex~Andare a letto con un collega|Un anno senza sesso~Un anno senza internet|Sesso in silenzio a vita~Sesso rumoroso a vita|I tuoi genitori leggono le tue fantasie~Tu leggi le loro|Sempre sopra~Sempre sotto|Sesso in aereo~Sesso in ascensore|Mai più un orgasmo~Un orgasmo a ogni starnuto|Una foto nuda trapelata~Un vocale imbarazzante trapelato|Farlo la prima sera~Aspettare tre mesi|Una notte con una star~Una notte con la tua cotta segreta|Giocattoli~Solo mani`};
 
 GI18N.de={ui:{rollB:`Zufall`,rollD:`Der Leuchtturm wählt unter den möglichen Spielen, am liebsten die wenig gespielten.`,rollT:`Der Leuchtturm hat gewählt`,pl0:`noch nie gespielt`,plH:`oft gespielt`,plN:`{n}× gespielt`,gmain:`Das Hauptspiel`,gcat_d:`Sich kennenlernen`,gcat_s:`Strategie & Bluff`,gcat_h:`Versteckte Rollen`,gcat_c:`Gemeinsam & Geschick`,gcat_o:`Weitere Spiele`,miss1:`Es fehlt {n} Person`,missN:`Es fehlen {n} Personen`,mtieA:`Alle können eine Verbindung angeben; nur die anderen können sie entfernen.`,edit:`Ändern`,stopAsk:`Spiel beenden und Punkte zeigen?`,stop:`Beenden`,room:`Spielesaal`,exp:`Expedition`,expD:`Die Reise von Insel zu Insel`,play:`{g} spielen`,waitHost:`Der Host startet das Spiel`,needP:`{a} bis {b} Spieler`,
-t_skill:`Können`,t_chance:`Glück`,t_social:`sozial`,send:`Senden`,ok:`Weiter`,me:`ich`,or:`oder`,waitN:`Warten auf {n}`,yourMove:`Du bist dran!`,watch:`Schau den anderen zu`,ready:`Bereit? Weiter, sobald alle bereit sind`,
+t_skill:`Können`,t_chance:`Glück`,t_social:`sozial`,send:`Senden`,ok:`Weiter`,me:`ich`,or:`oder`,waitN:`Warten auf {n}`,yourMove:`Du bist dran!`,watch:`Schau den anderen zu`,ready:`Bereit?`,
 scores:`Punkte`,coopT:`Verbindungswert`,again:`Nochmal`,lobby:`Zurück zur Lobby`,hostNext:`Nochmal, oder zurück zur Lobby?`,waitHostN:`{n} wählt, wie es weitergeht`,
 n_bot:`Flaschenpost`,d_bot:`Wahre, anonyme Anekdoten: Wer hat sie geschrieben?`,r_bot:`Schreib 2 oder 3 wahre Dinge über dich. Sie kommen anonym an: Errate, wer sie schrieb (+2). Niemand errät dich? +3. Nur manche? +1.`,
 r_bot2:`Schreib 3 Anekdoten, wahr oder erfunden (mindestens eine von jeder Sorte). Errate die des anderen (+2); jeder gelungene Bluff bringt dir +2.`,
@@ -2278,7 +2282,7 @@ rad1:`Ein erster Kuss im Regen~Ein erster Kuss bei Sonnenuntergang|Eine Massage~
 rad2:`Sex im Meer~Sex am Strand|Dein Sextape veröffentlicht~Dein Browserverlauf veröffentlicht|Ein Dreier~Ein Swingerclub|Handschellen~Eine Augenbinde|Mit dem Ex schlafen~Mit jemandem von der Arbeit schlafen|Ein Jahr ohne Sex~Ein Jahr ohne Internet|Lebenslang leiser Sex~Lebenslang lauter Sex|Deine Eltern lesen deine Fantasien~Du liest die deiner Eltern|Immer oben~Immer unten|Sex im Flugzeug~Sex im Aufzug|Nie wieder kommen~Bei jedem Niesen kommen|Ein geleaktes Nacktfoto~Eine geleakte peinliche Sprachnachricht|In der ersten Nacht~Drei Monate warten|Eine Nacht mit einem Star~Eine Nacht mit deinem heimlichen Schwarm|Spielzeug~Nur Hände`};
 
 GI18N.ru={ui:{rollB:`Наугад`,rollD:`Маяк выбирает среди доступных игр, чаще те, в которые играли меньше.`,rollT:`Маяк выбрал`,pl0:`ещё не играли`,plH:`играли часто`,plN:`сыграно: {n}`,gmain:`Главная игра`,gcat_d:`Узнать друг друга`,gcat_s:`Стратегия и блеф`,gcat_h:`Тайные роли`,gcat_c:`Вместе и ловкость`,gcat_o:`Другие игры`,miss1:`Не хватает игроков: {n}`,missN:`Не хватает игроков: {n}`,mtieA:`Любой может отметить связь; убрать её могут только остальные.`,edit:`Изменить`,stopAsk:`Остановить игру и показать очки?`,stop:`Остановить`,room:`Игровой зал`,exp:`Экспедиция`,expD:`Путешествие с острова на остров`,play:`Играть: {g}`,waitHost:`Хост запускает игру`,needP:`От {a} до {b} игроков`,
-t_skill:`навык`,t_chance:`удача`,t_social:`общение`,send:`Отправить`,ok:`Дальше`,me:`я`,or:`или`,waitN:`Ждём: {n}`,yourMove:`Твой ход!`,watch:`Смотри, как играют другие`,ready:`{g:Готов|Готова}? Продолжим, когда все будут готовы`,
+t_skill:`навык`,t_chance:`удача`,t_social:`общение`,send:`Отправить`,ok:`Дальше`,me:`я`,or:`или`,waitN:`Ждём: {n}`,yourMove:`Твой ход!`,watch:`Смотри, как играют другие`,ready:`{g:Готов|Готова}?`,
 scores:`Очки`,coopT:`Счёт связи`,again:`Ещё раз`,lobby:`В лобби`,hostNext:`Ещё раз или в лобби?`,waitHostN:`{n} выбирает, что дальше`,
 n_bot:`Письма в бутылках`,d_bot:`Правдивые анонимные истории: кто их написал?`,r_bot:`Напиши 2–3 правдивых факта о себе. Они приходят анонимно: угадай автора (+2). Тебя никто не угадал? +3. Только некоторые? +1.`,
 r_bot2:`Напиши 3 истории, правдивые или выдуманные (хотя бы по одной). Угадывай истории другого (+2); каждый удачный блеф даёт тебе +2.`,
@@ -2306,7 +2310,7 @@ rad1:`Первый поцелуй под дождём~Первый поцелу�
 rad2:`Секс в море~Секс на пляже|Твоё секс-видео в сети~Твоя история браузера в сети|Секс втроём~Свинг-клуб|Наручники~Повязка на глаза|Переспать с бывшим~Переспать с коллегой|Год без секса~Год без интернета|Всю жизнь тихий секс~Всю жизнь громкий секс|Родители читают твои фантазии~Ты читаешь их фантазии|Всегда сверху~Всегда снизу|Секс в самолёте~Секс в лифте|Больше никогда не кончать~Кончать от каждого чиха|Утёкшее интимное фото~Утёкшее неловкое голосовое|Переспать в первую ночь~Ждать три месяца|Ночь со звездой~Ночь с тайной симпатией|Игрушки~Только руки`};
 
 GI18N.zh={ui:{rollB:`随机`,rollD:`灯塔会在可玩的游戏中挑选，优先玩得少的。`,rollT:`灯塔选中了`,pl0:`从未玩过`,plH:`常玩`,plN:`玩过 {n} 次`,gmain:`主游戏`,gcat_d:`彼此了解`,gcat_s:`策略与诈唬`,gcat_h:`隐藏身份`,gcat_c:`合作与技巧`,gcat_o:`更多游戏`,miss1:`还差 {n} 名玩家`,missN:`还差 {n} 名玩家`,mtieA:`任何人都可以标记关系；只有其他人才能取消。`,edit:`修改`,stopAsk:`结束本局并查看得分？`,stop:`结束`,room:`游戏厅`,exp:`远征`,expD:`一岛接一岛的旅程`,play:`开始：{g}`,waitHost:`房主开始游戏`,needP:`{a}–{b} 名玩家`,
-t_skill:`技巧`,t_chance:`运气`,t_social:`社交`,send:`发送`,ok:`继续`,me:`我`,or:`还是`,waitN:`等待 {n}`,yourMove:`轮到你了！`,watch:`看看大家怎么玩`,ready:`准备好了吗？大家都准备好就继续`,
+t_skill:`技巧`,t_chance:`运气`,t_social:`社交`,send:`发送`,ok:`继续`,me:`我`,or:`还是`,waitN:`等待 {n}`,yourMove:`轮到你了！`,watch:`看看大家怎么玩`,ready:`准备好了吗？`,
 scores:`得分`,coopT:`默契分`,again:`再来一局`,lobby:`回到大厅`,hostNext:`再来一局，还是回大厅？`,waitHostN:`{n} 正在决定下一步`,
 n_bot:`漂流瓶`,d_bot:`真实又匿名的小故事：是谁写的？`,r_bot:`写下 2–3 件关于你的真事。它们会匿名出现：猜出作者 +2。没人猜中你？+3。只有部分人猜中？+1。`,
 r_bot2:`写 3 个故事，可真可假（真假至少各一个）。猜对方的故事 +2；每次骗过对方你 +2。`,
@@ -2334,7 +2338,7 @@ rad1:`雨中的初吻~日落时的初吻|按摩~双人浴|性感内衣~什么都
 rad2:`在海里做爱~在沙滩上做爱|你的性爱视频曝光~你的浏览记录曝光|3P~换妻俱乐部|手铐~蒙眼布|和前任上床~和同事上床|一年没有性~一年没有网络|一辈子安静地做爱~一辈子大声地做爱|父母读你的性幻想~你读父母的|永远在上面~永远在下面|在飞机上做爱~在电梯里做爱|再也不能高潮~每打一个喷嚏就高潮|裸照外泄~尴尬语音外泄|第一晚就上床~等三个月|和明星共度一夜~和暗恋对象共度一夜|用玩具~只用手`};
 
 GI18N.he={ui:{rollB:`אקראי`,rollD:`המגדלור בוחר מבין המשחקים האפשריים, ומעדיף את אלה ששיחקנו פחות.`,rollT:`המגדלור בחר`,pl0:`עוד לא שיחקנו`,plH:`שיחקנו הרבה`,plN:`שיחקנו {n}×`,gmain:`המשחק הראשי`,gcat_d:`להכיר זה את זה`,gcat_s:`אסטרטגיה ובלוף`,gcat_h:`תפקידים סודיים`,gcat_c:`ביחד ומיומנות`,gcat_o:`עוד משחקים`,miss1:`חסר שחקן אחד`,missN:`חסרים {n} שחקנים`,mtieA:`כל אחד יכול לסמן קשר; רק האחרים יכולים להסיר אותו.`,edit:`לשנות`,stopAsk:`לעצור את המשחק ולראות ניקוד?`,stop:`לעצור`,room:`חדר משחקים`,exp:`מסע`,expD:`המסע מאי לאי`,play:`לשחק: {g}`,waitHost:`המארח מתחיל את המשחק`,needP:`{a} עד {b} שחקנים`,
-t_skill:`מיומנות`,t_chance:`מזל`,t_social:`חברתי`,send:`שליחה`,ok:`המשך`,me:`אני`,or:`או`,waitN:`מחכים ל{n}`,yourMove:`תורך!`,watch:`צפו באחרים משחקים`,ready:`{g:מוכן|מוכנה}? ממשיכים כשכולם מוכנים`,
+t_skill:`מיומנות`,t_chance:`מזל`,t_social:`חברתי`,send:`שליחה`,ok:`המשך`,me:`אני`,or:`או`,waitN:`מחכים ל{n}`,yourMove:`תורך!`,watch:`צפו באחרים משחקים`,ready:`{g:מוכן|מוכנה}?`,
 scores:`ניקוד`,coopT:`ניקוד חיבור`,again:`שוב`,lobby:`חזרה ללובי`,hostNext:`עוד סיבוב, או חזרה ללובי?`,waitHostN:`{n} בוחר מה הלאה`,
 n_bot:`מכתבים בבקבוק`,d_bot:`סיפורים אמיתיים ואנונימיים: מי כתב אותם?`,r_bot:`כתבו 2 או 3 דברים אמיתיים על עצמכם. הם מגיעים בעילום שם: נחשו מי כתב (+2). אף אחד לא זיהה אתכם? +3. רק חלק? +1.`,
 r_bot2:`כתבו 3 סיפורים, אמיתיים או מומצאים (לפחות אחד מכל סוג). נחשו את של השני (+2); כל בלוף מוצלח שווה +2.`,
@@ -2362,7 +2366,7 @@ rad1:`נשיקה ראשונה בגשם~נשיקה ראשונה בשקיעה|עי
 rad2:`סקס בים~סקס על החוף|סרטון הסקס שלך דלף~היסטוריית הגלישה שלך דלפה|שלישייה~מועדון חילופי זוגות|אזיקים~כיסוי עיניים|לשכב עם האקס~לשכב עם מישהו מהעבודה|שנה בלי סקס~שנה בלי אינטרנט|סקס שקט כל החיים~סקס רועש כל החיים|ההורים קוראים את הפנטזיות שלך~את קורא את שלהם|תמיד למעלה~תמיד למטה|סקס במטוס~סקס במעלית|לא לגמור לעולם~לגמור בכל עיטוש|תמונת עירום שדלפה~הודעה קולית מביכה שדלפה|כבר בלילה הראשון~לחכות שלושה חודשים|לילה עם כוכב~לילה עם הקראש הסודי|צעצועים~רק ידיים`};
 
 GI18N.pt={ui:{rollB:`Ao acaso`,rollD:`O farol escolhe entre os jogos possíveis, preferindo os menos jogados.`,rollT:`O farol escolheu`,pl0:`nunca jogado`,plH:`muito jogado`,plN:`jogado {n}×`,gmain:`O jogo principal`,gcat_d:`Conhecer-se`,gcat_s:`Estratégia e blefe`,gcat_h:`Papéis ocultos`,gcat_c:`Juntos e habilidade`,gcat_o:`Mais jogos`,miss1:`Falta {n} jogador`,missN:`Faltam {n} jogadores`,mtieA:`Qualquer pessoa pode declarar um laço; só os outros podem removê-lo.`,edit:`Alterar`,stopAsk:`Parar o jogo e ver os pontos?`,stop:`Parar`,room:`Sala de jogos`,exp:`Expedição`,expD:`A viagem de ilha em ilha`,play:`Jogar {g}`,waitHost:`O anfitrião inicia a partida`,needP:`De {a} a {b} jogadores`,
-t_skill:`habilidade`,t_chance:`sorte`,t_social:`social`,send:`Enviar`,ok:`Continuar`,me:`eu`,or:`ou`,waitN:`Esperando {n}`,yourMove:`Sua vez!`,watch:`Veja os outros jogarem`,ready:`{g:Pronto|Pronta}? Seguimos quando todos estiverem`,
+t_skill:`habilidade`,t_chance:`sorte`,t_social:`social`,send:`Enviar`,ok:`Continuar`,me:`eu`,or:`ou`,waitN:`Esperando {n}`,yourMove:`Sua vez!`,watch:`Veja os outros jogarem`,ready:`{g:Pronto|Pronta}?`,
 scores:`Pontos`,coopT:`Pontuação de conexão`,again:`Jogar de novo`,lobby:`Voltar ao salão`,hostNext:`Jogar de novo, ou voltar ao salão?`,waitHostN:`{n} escolhe o que vem agora`,
 n_bot:`Mensagens na garrafa`,d_bot:`Histórias verdadeiras e anônimas: quem escreveu?`,r_bot:`Escreva 2 ou 3 coisas verdadeiras sobre você. Elas chegam anônimas: descubra quem escreveu (+2). Ninguém te descobriu? +3. Só alguns? +1.`,
 r_bot2:`Escreva 3 histórias, verdadeiras ou inventadas (pelo menos uma de cada). Adivinhe as do outro (+2); cada blefe certeiro vale +2.`,
