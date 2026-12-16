@@ -5515,7 +5515,7 @@ GAMES.fil={icon:'🧶',min:2,max:8,dur:12,tags:['social'],tone:true,ties:true,FI
        pa parité (1+1, 2+2, 3+3, 4+4) · mx mixte déséquilibré (≥2 de chaque, nombres différents) ·
        ne neutre (au moins une personne au genre non précisé : on ne devine rien, questions sans genre).
      Que des H / que des F n'implique PAS hétéro : ces réserves parlent du groupe, jamais de « l'autre sexe ».
-     Chaque partie : ~¾ des questions de la situation, ~¼ de questions neutres (variété). Réserves epi<clé>1 / 2.
+     Chaque partie, groupe mixte : 40 % situation, 35 % « avec qui… » (xx, à deviner), 25 % neutres ; sinon moitié-moitié. Réserves epi<clé>1 / 2.
    Une question = un code (identique dans les 9 langues) + un texte : « code~texte ».
      v   : tout le monde vote pour quelqu'un (soi compris).        vf / vh : on vote parmi les femmes / les hommes.
      xfh : les femmes choisissent en secret parmi les hommes ; les hommes devinent leur choix (1F : « la seule fille »).
@@ -5532,7 +5532,7 @@ GAMES.fil={icon:'🧶',min:2,max:8,dur:12,tags:['social'],tone:true,ties:true,FI
    À deux : uniquement des « v » (« qui de nous deux ») ; on choisit chacun ; même choix = +1 chacun.
    Manches : 2-4 → 10, 5-8 → 8.
    ===================================================================== */
-const EPI={R:n=>n<=4?10:8,VT:35,RT:14,NE:.25,K:['ff','hh','fx','hx','pa','mx','ne']};
+const EPI={R:n=>n<=4?10:8,VT:35,RT:14,K:['ff','hh','fx','hx','pa','mx','ne']};
 const epGd=(s,n)=>{try{return GN((P(n)||{}).g)}catch(e){return'n'}};
 function epKey(G){const L=Object.values(G),f=L.filter(x=>x=='f').length,h=L.filter(x=>x=='m').length;
  if(f+h<L.length)return'ne';if(!h)return'ff';if(!f)return'hh';if(f==h)return'pa';if(f==1)return'fx';if(h==1)return'hx';return'mx'}
@@ -5544,9 +5544,12 @@ const epCode=t=>String(t||'').split('~')[0].trim();
 const epTx=(g,q)=>String(GC('epi'+q[0]+g.tn,[0,q[1]])||'').replace(/^\s*\w+\s*~\s*/,'');
 GAMES.epi={icon:'🌶️',min:2,max:8,dur:8,tags:['social'],tone:true,adult:1,ties:true,EPI,
  init(s){const g=s.game,n=s.order.length;g.tn=gTn(s);g.gd={};s.order.forEach(x=>g.gd[x]=epGd(s,x));g.key=epKey(g.gd);const R=EPI.R(n);
-  const ok=v=>!!epRole(epCode(v),g.gd,s.order)&&(n>2||epCode(v)=='v'),nNe=g.key=='ne'?0:Math.round(R*EPI.NE);
-  let A=gPoolT(s,'epi'+g.key,R-nNe,ok).map(i=>[g.key,i]);const tx=v=>String(v||'').replace(/^\s*\w+\s*~\s*/,'').trim(),seen=new Set(A.map(i=>tx(GL('epi'+g.key+g.tn,'fr')[i[1]]))),B2=gPoolT(s,'epine',R-A.length,v=>ok(v)&&!seen.has(tx(v))).map(i=>['ne',i]);
-  g.q=A.concat(B2);for(let i=g.q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[g.q[i],g.q[j]]=[g.q[j],g.q[i]]}
+  const ok=v=>!!epRole(epCode(v),g.gd,s.order)&&(n>2||epCode(v)=='v'),tx=v=>String(v||'').replace(/^\s*\w+\s*~\s*/,'').trim(),seen=new Set(),A=[];
+  /* sans doublon de texte entre réserves ; m = combien de questions on veut en tout après cette réserve */
+  const add=(k,m,c)=>{gPoolT(s,'epi'+k,m-A.length,v=>ok(v)&&(!c||epCode(v)==c)&&!seen.has(tx(v))).forEach(i=>{const x=tx(GL('epi'+k+g.tn,'fr')[i]);if(!seen.has(x)&&A.length<m){seen.add(x);A.push([k,i])}})};
+  const[cu,xu]=g.key=='ne'?[0,0]:'ff hh'.includes(g.key)||n<3?[.5,.5]:[.4,.75];
+  if(cu)add(g.key,Math.round(R*cu));if(xu>cu){/* autant de choix pour les filles que pour les garçons */const m=Math.round(R*xu),C=Math.random()<.5?['xfh','xhf']:['xhf','xfh'];add('xx',Math.ceil((A.length+m)/2),C[0]);add('xx',m,C[1]);add('xx',m)}add('ne',R);if(A.length<R&&cu)add(g.key,R);
+  g.q=A;for(let i=g.q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[g.q[i],g.q[j]]=[g.q[j],g.q[i]]}
   g.n=g.q.length;g.res=[];g.el={};g.gk={};if(!g.n){g.over=1;return}this.go(s)},
  go(s){const g=s.game;while(g.r<g.n&&!epRole(epCode(GC('epi'+g.q[g.r][0]+g.tn,[0,g.q[g.r][1]])),g.gd,s.order))g.r++;
   if(g.r>=g.n){g.over=1;return}const c=epCode(GC('epi'+g.q[g.r][0]+g.tn,[0,g.q[g.r][1]]));g.cr={c,...epRole(c,g.gd,s.order)};g.v={};gWait(g,EPI.VT,'v');g.need=[...new Set([...g.cr.V,...g.cr.G])]},
