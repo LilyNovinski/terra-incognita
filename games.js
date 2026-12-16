@@ -260,7 +260,7 @@ W.GLobby=function(host,on,E){const sel=st.gsel&&GAMES[st.gsel]?st.gsel:'',on0=on
  gRollShow();
  const tile=id=>{const G=GAMES[id],ok=!id||on<=G.max,miss=id?Math.max(0,G.min-on):Math.max(0,2-on),tag=host?'button':'div',a18=id&&gAd(st,G);
   return `<${tag} class="gtile ggt ${id?'grw':'ghero'} ${sel==id?'sel':''} ${miss||!ok?'gfew':''} ${a18?'g18':''}" ${host?`data-gsel="${id}" ${ok?'':'disabled'}`:''}>${id?'':`<span class="gmain">★ ${GT('gmain')}</span>`}<span class="gi">${id?G.icon:'⛵'}</span><span class="gt"><b>${id?GT('n_'+id):GT('exp')}${id&&G.adult?'<span class="g2_18">18+</span>':''}</b><span class="mut">${id?GT('d_'+id):GT('expD')}</span></span><span class="gmeta"><span class="gmin">≈ ${id?G.dur:(E||'?')} min · ${id?G.min:2}–${id?G.max:8} 👤</span>${freq(id)}</span>${a18?`<span class="gmiss g18m">🔞 ${GT('a18')}</span>`:miss?`<span class="gmiss">${GT(miss>1?'missN':'miss1',{n:miss})}</span>`:!ok?`<span class="gmiss">${GT('needP',{a:G.min,b:G.max})}</span>`:''}</${tag}>`};
- let h=`<div class="card"><div class="grh"><h3>🎲 ${GT('room')}</h3>${host&&fit.length>1?`<button class="ghost groll" id="groll" title="${esc(GT('rollD'))}"><span class="grd6" aria-hidden="true">🗼</span>${GT('rollB')}</button>`:''}</div>${tile('')}${(()=>{const C=[['d',['bot','pha','rad','vag']],['s',['arc','msk','coq']],['h',['chn','mim','prl']],['c',['tmp','sau','aby','pec']],['a',['avd','bal','apn']]],seen=new Set(C.flatMap(c=>c[1]));
+ let h=`<div class="card"><div class="grh"><h3>🎲 ${GT('room')}</h3>${host&&fit.length>1?`<button class="ghost groll" id="groll" title="${esc(GT('rollD'))}"><span class="grd6" aria-hidden="true">🗼</span>${GT('rollB')}</button>`:''}</div>${tile('')}${(()=>{const C=[['d',['bot','pha','rad','vag','fil']],['s',['arc','msk','coq']],['h',['chn','mim','prl']],['c',['tmp','sau','aby','pec']],['a',['avd','bal','apn','epi']]],seen=new Set(C.flatMap(c=>c[1]));
   const sec=(k,ids)=>{ids=ids.filter(i=>GAMES[i]);return ids.length?`<h4 class="gsec">${GT('gcat_'+k)}</h4><div class="glist">${ids.map(tile).join('')}</div>`:''};
   return C.map(([k,ids])=>sec(k,ids)).join('')+sec('o',Object.keys(GAMES).filter(i=>!seen.has(i)))})()}${host?'':`<p class="gby">${T('chosenBy',{n:B(st.host)})}</p>`}</div>`;
  /* 📜 livre de bord : l'hôte le recalcule pour les personnes présentes (envoyé au prochain bump) */
@@ -5380,4 +5380,526 @@ tu_apn5:`🤐 Curinga à vontade: sua resposta não conta, nem sua aposta nesta 
 tu_apn6:`A dois: adivinhe se a outra pessoa já fez. A dois o anonimato é impossível.`,
 lg_apnE:`{a} leu o grupo como ninguém em Eu nunca… em apneia`});
 /* /🔞 i18n */
+/* =====================================================================
+   🧶 LE FIL ROUGE — fiche (complicité, 2 à 8, ~10-12 min)
+   Légende du fil rouge : un fil invisible relie les personnes faites pour s'entendre. Ici, il devient visible.
+   Manche (tout le monde en même temps) : un « plutôt A ou B ? » (réserve fil / fil1 / fil2, « A~B » ou « contexte~A~B »).
+     1. En secret (25 s + 6 s par personne à lire) : je choisis POUR MOI, et je devine le choix de 1 à 3 personnes
+        (rotation : chacun lit chacun à tour de rôle, jamais deux fois de suite les mêmes ; on évite ses liens connus).
+        Modifiable jusqu'au bout (✏️ = plus prêt·e). Prêt quand j'ai choisi + deviné.
+     2. Révélation (prêt / 14 s) : les deux camps, mes lectures ✓/✗, qui m'a lu·e, et la constellation : un fil entre
+        chaque paire d'îles, d'autant plus épais que la paire est complice.
+   Complicité d'une paire (0-100 %) = ½ × taux de mêmes choix + ½ × taux de lectures justes entre eux (dans les deux
+     sens ; sans lecture encore : le taux de mêmes choix) + ½ × taux de « duos rares » (vous deux seuls d'un côté, à
+     partir de 4 réponses). Tout est en TAUX (rapporté aux manches où les deux ont répondu) : un·e absent·e ne pèse pas.
+     Hasard pur ≈ 50 %, une vraie complicité monte vers 80-100 %.
+   Points (médailles) : +1 par lecture juste (sauf sur son lien connu), +1 par duo rare (sauf avec son lien connu).
+     Aucun siège ne compte : tout est simultané, la rotation est tirée au sort.
+   Final : 💞 les âmes sœurs de la soirée (meilleure paire SANS lien connu), 🕯️ les autres « ont tenu la chandelle »
+     (avec élégance), 💫 le fil d'à côté (5+ : meilleure paire disjointe), 🔮 livre ouvert (le plus souvent lu juste),
+     🃏 grand mystère (le moins), 📡 radar (lit le mieux les autres). Taquin, jamais humiliant : aucun « pire ».
+   Liens connus (G.ties) : SIGNALÉS, pas pondérés. Leur fil est doré 🔗, hors concours pour les âmes sœurs ; une ligne
+     dit s'ils sont plus solides que tout le monde (« on s'en doutait ») ou doublés (« ça se discute à la maison ») :
+     un vrai couple s'amuse, le reste du groupe n'est pas écrasé. La rotation évite qu'ils se lisent (pas de points
+     faciles), leurs duos rares ne rapportent rien.
+   À deux : « à quel point on se connaît » : chacun choisit et devine l'autre, coopératif : même choix +1, chaque
+     lecture juste +1 (3 par manche), score de complicité sur 36 avec un palier final. 12 manches.
+   Manches : 2-4 → 12, 5-8 → 10. Livre de bord : âmes sœurs, radar.
+   ===================================================================== */
+const FIL={R:n=>n<=4?12:10,K:n=>Math.min(n-1,3),AT:k=>25+6*k,RT:14};
+const flQ=(g,i)=>{const t=String(GC('fil',g.q[i!=null?i:g.r])||'').split('~').map(x=>x.trim());return t.length>2?{c:t[0],o:[t[1],t[2]]}:{c:'',o:[t[0]||'',t[1]||'']}};
+/* complicité de chaque paire, d'après l'historique (manches révélées) */
+function flPairs(s,g){const N=s.order,R={};
+ for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const x=N[i],y=N[j];let S=0,same=0,rare=0,rn=0,ok=0;
+  (g.h||[]).forEach(h=>{const ax=h.a[x],ay=h.a[y];if(ax!=null&&ay!=null){S++;if(ax===ay){same++;if(h.n2&&h.n2[ax])rare++}}
+   [[x,y],[y,x]].forEach(([u,v])=>{const p=(h.p[u]||{})[v];if(p!=null&&h.a[v]!=null){rn++;if(p===h.a[v])ok++}})});
+  const sr=S?same/S:0,rr=rn?ok/rn:sr,br=S?rare/S:0;R[mkPair(x,y)]={a:x,b:y,c:S?Math.min(1,(sr+rr+br)/2):0,S,same,ok,rn,tie:gTie(s,x,y)}}
+ return R}
+/* lectures justes : sur soi (par les autres) et par soi (sur les autres) */
+function flReads(s,g){const by={},of={};s.order.forEach(n=>{by[n]=[0,0];of[n]=[0,0]});
+ (g.h||[]).forEach(h=>{for(const u in h.p)for(const v in h.p[u]){if(!by[u]||!of[v]||h.a[v]==null||gTie(s,u,v))continue;const k=h.p[u][v]===h.a[v]?1:0;by[u][0]+=k;by[u][1]++;of[v][0]+=k;of[v][1]++}});return{by,of}}
+function flTitles(s,g){const P=Object.values(flPairs(s,g)),F=P.filter(p=>!p.tie&&p.S).sort((a,b)=>b.c-a.c||b.ok-a.ok||(a.a+a.b).localeCompare(b.a+b.b)),T={soul:null,next:null,candle:[],ties:P.filter(p=>p.tie&&p.S)};
+ if(F.length&&F[0].c>0){T.soul=F[0];const u=[F[0].a,F[0].b];if(s.order.length>=5)T.next=F.find(p=>!u.includes(p.a)&&!u.includes(p.b)&&p.c>0)||null;
+  const nx=T.next?[T.next.a,T.next.b]:[];T.candle=s.order.filter(n=>!u.includes(n)&&!nx.includes(n))}
+ const{by,of}=flReads(s,g),pc=([a,b])=>b?Math.round(100*a/b):null,rk=(o,dir)=>{const L=s.order.filter(n=>o[n][1]>=2).map(n=>[n,pc(o[n])]);if(L.length<2)return null;
+  const v=dir>0?Math.max(...L.map(x=>x[1])):Math.min(...L.map(x=>x[1])),W=L.filter(x=>x[1]==v);if(W.length==L.length)return null;return{n:W.map(x=>x[0]),v}};
+ T.open=rk(of,1);T.myst=rk(of,-1);T.radar=rk(by,1);return T}
+const flCol=n=>{try{return(P(n)||{}).color||'#7aa6b8'}catch(e){return'#7aa6b8'}};
+/* 🌌 constellation : une île par personne, un fil par paire (épaisseur = complicité) */
+function flMap(s,g,o){o=o||{};const N=s.order,n=N.length,W=320,H=n<=3?190:n<=5?220:250,cx=W/2,cy=H/2+2,rx=W/2-52,ry=H/2-34,m=meN();
+ const XY={};N.forEach((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n+(n==2?Math.PI/2:0);XY[x]=[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
+ const PR=o.pairs||flPairs(s,g),soul=o.soul?mkPair(o.soul.a,o.soul.b):null,hl=new Set(o.hl||[]),cd=new Set(o.candle||[]);
+ const th=Object.entries(PR).filter(([,p])=>p.c>0).sort((a,b)=>a[1].c-b[1].c).map(([k,p],i)=>{const[x1,y1]=XY[p.a],[x2,y2]=XY[p.b],mx=(x1+x2)/2,my=(y1+y2)/2,qx=mx+(cx-mx)*.3,qy=my+(cy-my)*.3,c=p.c;
+  const w=(.6+7.4*c*c).toFixed(2),L=Math.hypot(x2-x1,y2-y1)+20;
+  return `<path class="flt${p.tie?' tie':''}${k==soul?' soul':''}${hl.has(k)?' hl':''}" d="M${x1.toFixed(1)} ${y1.toFixed(1)}Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" style="stroke-width:${w};opacity:${(.25+.75*c).toFixed(2)};--L:${L.toFixed(0)};animation-delay:${(.15+i*.04).toFixed(2)}s"/>${k==soul?`<text class="flh" x="${((mx+qx)/2).toFixed(1)}" y="${((my+qy)/2+6).toFixed(1)}" text-anchor="middle">💞</text>`:''}`}).join('');
+ const nd=N.map((x,i)=>{const[X,Y]=XY[x],nm=[...x].slice(0,11).join('')+([...x].length>11?'…':'');return `<g class="fln${x==m?' me':''}" style="animation-delay:${(i*.06).toFixed(2)}s"><circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="15" fill="${esc(flCol(x))}"/><text class="fli" x="${X.toFixed(1)}" y="${(Y+5).toFixed(1)}" text-anchor="middle">${esc([...x][0]||'?')}</text><text class="flnm" x="${X.toFixed(1)}" y="${(Y+29).toFixed(1)}" text-anchor="middle">${esc(nm)}</text>${cd.has(x)?`<text class="flcd" x="${(X+17).toFixed(1)}" y="${(Y-9).toFixed(1)}" text-anchor="middle">🕯️</text>`:''}</g>`}).join('');
+ return `<svg class="flmap ga" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(GT('flMapT'))}">${th}${nd}</svg>`}
+GAMES.fil={icon:'🧶',min:2,max:8,dur:12,tags:['social'],tone:true,ties:true,FIL,
+ init(s){const g=s.game,n=s.order.length;g.two=n==2?1:0;g.n=FIL.R(n);g.q=gPool(s,'fil',g.n);g.n=g.q.length;g.h=[];g.rd={};g.du={};
+  /* rotation : un cercle tiré au sort ; à chaque manche, chacun lit les K personnes situées à certains décalages ;
+     les décalages tournent (1..n-1) pour que chacun lise chacun ; on garde le cercle qui évite le mieux les liens connus */
+  const K=FIL.K(n),sh=[...Array(g.n).keys()].map(r=>[...Array(K).keys()].map(j=>((r*K+j)%Math.max(1,n-1))+1));let best=s.order,bc=1e9;
+  for(let t=0;t<300&&bc;t++){const p=shuf(s.order);let c=0;sh.forEach(L=>L.forEach(k=>p.forEach((a,j)=>{if(gTie(s,a,p[(j+k)%n]))c++})));if(c<bc){bc=c;best=p}}
+  g.pm=best;g.sh=sh;if(!g.n){g.over=1;return}this.go(s)},
+ go(s){const g=s.game,n=g.pm.length;g.a={};g.p={};g.tg={};
+  g.pm.forEach((a,j)=>{if(!s.order.includes(a))return;let L=[...new Set((g.sh[g.r]||[1]).map(k=>g.pm[(j+k)%n]))].filter(t=>t!=a&&s.order.includes(t));
+   if(!L.length)L=s.order.filter(t=>t!=a).slice(0,1);g.tg[a]=L});
+  gWait(g,FIL.AT(Math.max(1,...Object.values(g.tg).map(x=>x.length))),'a')},
+ act(s,from,a){const g=s.game;if(g.st!='a')return;let ch=false;const T=g.tg[from]||[];
+  if(a.c===0||a.c===1){g.a[from]=a.c;ch=true}
+  if(a.pt!=null&&(a.pv===0||a.pv===1)){const t=String(a.pt);if(!T.includes(t))return;g.p[from]={...(g.p[from]||{}),[t]:a.pv};ch=true}
+  if(a.rdy){if(g.a[from]==null||T.some(t=>(g.p[from]||{})[t]==null))return;g.done[from]=1;ch=true}return ch},
+ next(s){const g=s.game;
+  if(g.st=='a'){const a={},p={},pt={};s.order.forEach(x=>{pt[x]=0;if(g.a[x]!=null)a[x]=g.a[x];const P0=g.p[x]||{},L=g.tg[x]||[];if(L.length){p[x]={};L.forEach(t=>{if(P0[t]!=null)p[x][t]=P0[t]})}});
+   const cnt=[0,1].map(v=>Object.values(a).filter(x=>x===v).length),na=cnt[0]+cnt[1],n2=[0,1].map(v=>na>=4&&cnt[v]==2?1:0);
+   if(g.two){const[x,y]=s.order;let v=0;if(a[x]!=null&&a[x]===a[y])v++;[[x,y],[y,x]].forEach(([u,w])=>{if(p[u]&&p[u][w]!=null&&p[u][w]===a[w]){v++;g.rd[u]=(g.rd[u]||0)+1}});
+    s.order.forEach(z=>{g.sc[z]+=v;pt[z]=v})}
+   else{for(const u in p)for(const w in p[u])if(a[w]!=null&&p[u][w]===a[w]&&!gTie(s,u,w)){g.sc[u]++;pt[u]++;g.rd[u]=(g.rd[u]||0)+1}
+    [0,1].forEach(v=>{if(!n2[v])return;const L=s.order.filter(x=>a[x]===v);if(L.length==2&&!gTie(s,L[0],L[1]))L.forEach(x=>{g.sc[x]++;pt[x]++;g.du[x]=(g.du[x]||0)+1})})}
+   g.h[g.r]={q:g.q[g.r],a,p,n2:{0:n2[0],1:n2[1]},pt};g.a={};g.p={};gWait(g,FIL.RT,'r',1);return}
+  if(g.st=='r'){g.r++;if(g.r>=g.n){g.over=1;return}this.go(s)}},
+ hide(g,n){if(g.st!='a')return g;const o={...g,a:hideOwn(g.a,n),p:g.p[n]?{[n]:g.p[n]}:{},tg:g.tg[n]?{[n]:g.tg[n]}:{}};delete o.pm;delete o.sh;return o},
+ view(s){const g=s.game,m=meN(),pl=s.order.includes(m),Q=flQ(g),two=g.two,head=`<p class="gpre">${Q.c?esc(Q.c):GT('flQ')}</p>`;
+  if(g.st=='a'){const ab=(cl,cur,at,i0)=>`<div class="gab flab">${[0,1].map(i=>`<button class="gopt ga ${cur===i?'sel':''} " ${dl(i+(i0||0))} ${at}="${i}" ${cl} aria-pressed="${cur===i}">${esc(Q.o[i])}</button>`).join(`<span class="gor">${GT('or')}</span>`)}</div>`;
+   if(!pl)return{html:`<div class="card c flcard">${head}${ab('disabled','','data-x')}<p class="mut">👀 ${GT('flSp')}</p></div>`};
+   const T=g.tg[m]||[],my=g.p[m]||{},c=g.a[m];
+   if(g.done[m]&&!xEd(g))return xWait(g,'🧶',GT('flDone'),`<p class="gsub">${esc(Q.o[c]||'')}${T.length?' · 🔮 '+T.map(t=>esc(t)+' → '+esc(Q.o[my[t]]||'')).join(' · '):''}</p>`);
+   const rows=T.map((t,i)=>`<div class="flrw ga" ${dl(i,.25)} data-rxp="${esc(t)}"><span class="flwho">${DT(t)}<b>${esc(t)}</b></span><span class="flpp">${[0,1].map(v=>`<button class="flpv ${my[t]===v?'sel':''}" data-flt="${esc(t)}" data-flv="${v}" aria-pressed="${my[t]===v}">${esc(Q.o[v])}</button>`).join('')}</span></div>`).join('');
+   const ok=c!=null&&T.every(t=>my[t]!=null);
+   return{html:`<div class="card c flcard">${head}${ab('',c,'data-flc')}${c!=null?`<p class="gsub flme ga">${GT('flMe')}</p>`:''}
+    <p class="gq2 ga" ${dl(2)}>🔮 ${GT(two?'flP2':'flP')}</p>${rows}<p class="gsub">${GT('flPD')}</p>${xRdy('flok',!ok)}</div>`,
+    bind(){$$('[data-flc]').forEach(x=>{x.classList.toggle('sel',+x.dataset.flc===c);x.onclick=()=>gs({c:+x.dataset.flc})});
+     $$('[data-flt]').forEach(x=>x.onclick=()=>gs({pt:x.dataset.flt,pv:+x.dataset.flv}));$('#flok').onclick=()=>{GV.ed=null;gs({rdy:1})}}}}
+  /* révélation */
+  const h=g.h[g.r]||{a:{},p:{},n2:{},pt:{}},PR=flPairs(s,g),HL=[];
+  for(const k in PR){const p=PR[k];if(h.a[p.a]!=null&&h.a[p.a]===h.a[p.b]&&(h.p[p.a]||{})[p.b]===h.a[p.b]&&(h.p[p.b]||{})[p.a]===h.a[p.a])HL.push(k)}
+  const camps=`<div class="gcamps">${[0,1].map(v=>{const L=s.order.filter(x=>h.a[x]===v),r=h.n2&&h.n2[v]&&L.length==2;return `<div class="gcamp ga ${r?'maj':''}" ${dl(v)}><p class="gopt2">${esc(Q.o[v])}${r?` <span class="gtag ok">💞 ${GT('flDuo')}</span>`:''}</p>${L.map((x,j)=>`<span class="gchip ga" ${dl(j,.25+v*.2)} data-rxp="${esc(x)}">${DT(x)}${xNm(x)}</span>`).join('')}</div>`}).join('')}</div>`;
+  const nob=s.order.filter(x=>h.a[x]==null);
+  if(two){const o=s.order.find(x=>x!=m)||s.order[1],L=[[m,o],[o,m]].filter(([u])=>u);const v=h.pt[s.order[0]]||0;
+   return{html:`<div class="card flcard">${head}${camps}<div class="flrd">${L.map(([u,w],i)=>{const pv=(h.p[u]||{})[w];return `<p class="ga" ${dl(i,.5)}>🔮 ${GT('flRd2',{a:B(u),b:B(w)})} ${pv==null?'—':`<b>${esc(Q.o[pv])}</b> ${pv===h.a[w]?'✓':'✗'}`}</p>`}).join('')}</div>
+    <p class="gbig2 ga ${v?'ok':''}" ${dl(3)}>${h.a[s.order[0]]!=null&&h.a[s.order[0]]===h.a[s.order[1]]?GT('flSame'):GT('flDiff')} · ${gP(v)}</p></div>`,bind(){if(v>=2&&!RM())try{sparkles($('.gbig2'),v*6)}catch(e){}}}}
+  const mine=(h.p[m]&&Object.keys(h.p[m]).length)?`<div class="flrd"><p class="gsub">🔮 ${GT('flRd')}</p>${Object.entries(h.p[m]).map(([t,v],i)=>`<span class="gchip ga ${h.a[t]==null?'':v===h.a[t]?'ok':'no'}" ${dl(i,.4)}>${DT(t)}${esc(t)} ${h.a[t]==null?'—':v===h.a[t]?'✓':'✗'}</span>`).join('')}</div>`:'';
+  const rb=s.order.filter(u=>u!=m&&(h.p[u]||{})[m]!=null);
+  const me2=rb.length&&h.a[m]!=null?`<div class="flrd"><p class="gsub">👁️ ${GT('flRm')}</p>${rb.map((u,i)=>`<span class="gchip ga ${h.p[u][m]===h.a[m]?'ok':'no'}" ${dl(i,.5)} data-rxp="${esc(u)}">${DT(u)}${esc(u)} ${h.p[u][m]===h.a[m]?'✓':'✗'}</span>`).join('')}</div>`:'';
+  return{html:`<div class="card flcard">${head}${camps}${nob.length?`<p class="mut">… ${nob.map(esc).join(', ')}</p>`:''}${mine}${me2}
+   ${pl?`<p class="flpt ga" ${dl(5)}>${gPs(h.pt[m]||0)}</p>`:''}<h4 class="gsec">🌌 ${GT('flMapT')}</h4>${flMap(s,g,{pairs:PR,hl:HL})}${HL.length?`<p class="gsub">✨ ${GT('flTaut')}</p>`:''}</div>`,
+   bind(){if((h.pt[m]||0)>=2&&!RM())try{sparkles($('.flpt'),10)}catch(e){}}}},
+ endView(s){const g=s.game;
+  if(g.two){const R=s.gres||{},v=R.coop?R.coop.v:0,mx=R.coop?R.coop.max:1,f=v/Math.max(1,mx),lv=f>=.8?3:f>=.6?2:f>=.4?1:0,h=g.h||[],sm=h.filter(x=>x.a[s.order[0]]!=null&&x.a[s.order[0]]===x.a[s.order[1]]).length;
+   return `<div class="gconn ga flc2"><b class="gcv">${v} / ${mx}</b><div class="gbt"><i class="gbar" style="width:${(f*100).toFixed(0)}%"></i></div><p>🧶 ${GT('flc'+lv)}</p><p class="gsub">${GT('flSm',{v:sm,n:h.length})} · 🔮 ${s.order.map(x=>esc(x)+' '+(g.rd[x]||0)).join(' · ')}</p></div>`}
+  const T=flTitles(s,g),pc=c=>Math.round(c*100),L=[];
+  if(T.soul){L.push(`<div class="flsoul ga" ${dl(0,.3)}><p class="flst">💞 ${GT('flSoul')}</p><p class="flsn">${B(T.soul.a)} &amp; ${B(T.soul.b)}</p><p class="gsub" dir="ltr">🧶 ${pc(T.soul.c)} %</p></div>`);
+   if(T.candle.length)L.push(`<p class="flcl ga" ${dl(1,.3)}>🕯️ ${GT(T.candle.length>1?'flCaN':'flCa1',{n:T.candle.map(B).join(', ')})}</p>`);
+   if(T.next)L.push(`<p class="flcl ga" ${dl(2,.3)}>💫 ${GT('flNext',{a:B(T.next.a),b:B(T.next.b),v:pc(T.next.c)})}</p>`)}
+  else L.push(`<p class="gsub">${GT('flNone')}</p>`);
+  T.ties.forEach((p,i)=>L.push(`<p class="flcl fltie ga" ${dl(3+i,.3)}>🔗 ${GT('flTie',{a:B(p.a),b:B(p.b),v:pc(p.c)})} ${GT(T.soul&&p.c<T.soul.c?'flTieDn':'flTieUp')}</p>`));
+  const tl=(e,k,o)=>o?`<p class="fltt ga">${e} ${GT(k,{n:o.n.map(B).join(', '),v:o.v})}</p>`:'';
+  return `<h3 class="gh3">🌌 ${GT('flMapT')}</h3>${flMap(s,g,{soul:T.soul,candle:T.candle})}${L.join('')}<div class="fltts">${tl('🔮','flOpen',T.open)}${tl('🃏','flMyst',T.myst)}${tl('📡','flRadar',T.radar)}</div>
+   <p class="mut cqlg">${GT('flLg')}</p>`},
+ log(s){const g=s.game,L=[];if(g.two)return L;try{const T=flTitles(s,g);if(T.soul&&T.soul.c>=.6)L.push({k:'filS',n:[T.soul.a,T.soul.b]});if(T.radar&&T.radar.n.length==1&&T.radar.v>=70)L.push({k:'filR',n:T.radar.n})}catch(e){}return L},
+ fin(s){const g=s.game;delete g.pm;delete g.sh;if(g.two){const v=g.sc[s.order[0]]||0;return{pts:g.sc,coop:{v,max:g.h.length*3||1}}}return{pts:g.sc}}};
+
+/* =====================================================================
+   🌶️ ÉQUIPAGE ÉPICÉ — fiche (18+, 2 à 8, ~8 min) — des questions taillées pour la COMPOSITION du groupe
+   Activé seulement au ton coquin (1) ou trash (2) (G.adult). Le genre de chacun (champ g : 'f' / 'm', choisi à
+     l'accueil) est photographié au lancement. Situation (clé de réserve) :
+       ff que des femmes · hh que des hommes · fx 1 femme + 2 hommes ou plus · hx 1 homme + 2 femmes ou plus ·
+       pa parité (1+1, 2+2, 3+3, 4+4) · mx mixte déséquilibré (≥2 de chaque, nombres différents) ·
+       ne neutre (au moins une personne au genre non précisé : on ne devine rien, questions sans genre).
+     Que des H / que des F n'implique PAS hétéro : ces réserves parlent du groupe, jamais de « l'autre sexe ».
+     Chaque partie : ~¾ des questions de la situation, ~¼ de questions neutres (variété). Réserves epi<clé>1 / 2.
+   Une question = un code (identique dans les 9 langues) + un texte : « code~texte ».
+     v   : tout le monde vote pour quelqu'un (soi compris).        vf / vh : on vote parmi les femmes / les hommes.
+     xfh : les femmes choisissent en secret parmi les hommes ; les hommes devinent leur choix (1F : « la seule fille »).
+     xhf : l'inverse. Une question n'est tirée que si elle est jouable (≥ 2 candidat·es, ≥ 1 personne qui devine).
+   Manche : choix secret simultané (35 s, ✏️ jusqu'au bout) → révélation (prêt / 14 s).
+     Vote de tout le monde (v, vf, vh) : seulement les COMPTES (barres), jamais qui a voté quoi ; +1 si ton vote va au
+       choix de l'équipage (≥ 2 voix ; égalité = choix partagé).
+     Choix d'un groupe (x..) : 1 personne qui choisit → son choix est la révélation (c'est le jeu) et elle gagne +1 pour
+       avoir joué le jeu ; plusieurs → les comptes, +1 si ton choix est celui du groupe. Qui devine juste : +2.
+   🫧 Passer : toujours possible, sans explication, 0 point, rien d'affiché à part « 🫧 × n ».
+   Entre adultes consentants ; contenu : jamais de mineurs, de haine, de non-consentement, d'humiliation d'un genre,
+     d'homophobie ni de clichés méprisants. On choisit quelqu'un « pour » une situation drôle : rien n'oblige à rien.
+   Liens connus : signalés au salon, mais ici neutres (un vote n'engage personne) — pas de pondération nécessaire.
+   À deux : uniquement des « v » (« qui de nous deux ») ; on choisit chacun ; même choix = +1 chacun.
+   Manches : 2-4 → 10, 5-8 → 8.
+   ===================================================================== */
+const EPI={R:n=>n<=4?10:8,VT:35,RT:14,NE:.25,K:['ff','hh','fx','hx','pa','mx','ne']};
+const epGd=(s,n)=>{try{return GN((P(n)||{}).g)}catch(e){return'n'}};
+function epKey(G){const L=Object.values(G),f=L.filter(x=>x=='f').length,h=L.filter(x=>x=='m').length;
+ if(f+h<L.length)return'ne';if(!h)return'ff';if(!f)return'hh';if(f==h)return'pa';if(f==1)return'fx';if(h==1)return'hx';return'mx'}
+/* rôles d'une question pour l'équipage présent : V (choisissent), C (candidat·es), G (devinent) — null si injouable */
+function epRole(code,G,order){const F=order.filter(n=>G[n]=='f'),H=order.filter(n=>G[n]=='m');
+ const r=code=='v'?{V:order,C:order,G:[]}:code=='vf'?{V:order,C:F,G:[]}:code=='vh'?{V:order,C:H,G:[]}:code=='xfh'?{V:F,C:H,G:H}:code=='xhf'?{V:H,C:F,G:F}:null;
+ if(!r||r.C.length<2||!r.V.length||(code[0]=='x'&&!r.G.length))return null;return r}
+const epCode=t=>String(t||'').split('~')[0].trim();
+const epTx=(g,q)=>String(GC('epi'+q[0]+g.tn,[0,q[1]])||'').replace(/^\s*\w+\s*~\s*/,'');
+GAMES.epi={icon:'🌶️',min:2,max:8,dur:8,tags:['social'],tone:true,adult:1,ties:true,EPI,
+ init(s){const g=s.game,n=s.order.length;g.tn=gTn(s);g.gd={};s.order.forEach(x=>g.gd[x]=epGd(s,x));g.key=epKey(g.gd);const R=EPI.R(n);
+  const ok=v=>!!epRole(epCode(v),g.gd,s.order)&&(n>2||epCode(v)=='v'),nNe=g.key=='ne'?0:Math.round(R*EPI.NE);
+  let A=gPoolT(s,'epi'+g.key,R-nNe,ok).map(i=>[g.key,i]);const tx=v=>String(v||'').replace(/^\s*\w+\s*~\s*/,'').trim(),seen=new Set(A.map(i=>tx(GL('epi'+g.key+g.tn,'fr')[i[1]]))),B2=gPoolT(s,'epine',R-A.length,v=>ok(v)&&!seen.has(tx(v))).map(i=>['ne',i]);
+  g.q=A.concat(B2);for(let i=g.q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[g.q[i],g.q[j]]=[g.q[j],g.q[i]]}
+  g.n=g.q.length;g.res=[];g.el={};g.gk={};if(!g.n){g.over=1;return}this.go(s)},
+ go(s){const g=s.game;while(g.r<g.n&&!epRole(epCode(GC('epi'+g.q[g.r][0]+g.tn,[0,g.q[g.r][1]])),g.gd,s.order))g.r++;
+  if(g.r>=g.n){g.over=1;return}const c=epCode(GC('epi'+g.q[g.r][0]+g.tn,[0,g.q[g.r][1]]));g.cr={c,...epRole(c,g.gd,s.order)};g.v={};gWait(g,EPI.VT,'v');g.need=[...new Set([...g.cr.V,...g.cr.G])]},
+ act(s,from,a){const g=s.game;if(g.st!='v'||!g.cr)return;const r=g.cr,me=r.V.includes(from)||r.G.includes(from);if(!me)return;let ch=false;
+  if(a.ps){g.v[from]='~';ch=true}
+  else if(a.v!=null){const v=String(a.v);if(!r.C.includes(v))return;if(r.V.includes(from)&&r.c[0]=='x'&&v==from)return;g.v[from]=v;ch=true}
+  if(a.rdy){if(g.v[from]==null)return;g.done[from]=1;ch=true}return ch},
+ next(s){const g=s.game;
+  if(g.st=='v'){const r=g.cr,x=r.c[0]=='x',cnt={},pt={},V=r.V.filter(n=>s.order.includes(n));s.order.forEach(n=>pt[n]=0);
+   V.forEach(n=>{const v=g.v[n];if(v&&v!='~')cnt[v]=(cnt[v]||0)+1});const top=Math.max(0,...Object.values(cnt)),need=x&&V.length<3?1:2;
+   const tops=top>=need?Object.keys(cnt).filter(k=>cnt[k]==top):[],one=x&&V.length==1;
+   V.forEach(n=>{const v=g.v[n];if(!v||v=='~')return;if(one||tops.includes(v)){g.sc[n]++;pt[n]++}});
+   const gu=[];if(x)r.G.forEach(n=>{const v=g.v[n];if(v&&v!='~'&&tops.includes(v)&&s.order.includes(n)){g.sc[n]+=2;pt[n]+=2;gu.push(n);g.gk[n]=(g.gk[n]||0)+1}});
+   tops.forEach(n=>g.el[n]=(g.el[n]||0)+1);
+   const ps=Object.values(g.v).filter(v=>v=='~').length;
+   g.res[g.r]={q:g.q[g.r],c:r.c,V:r.V,C:r.C,G:r.G,cnt,tops,one:one?(g.v[V[0]]&&g.v[V[0]]!='~'?V[0]:null):null,gu,ps,pt};g.v={};gWait(g,EPI.RT,'r',1);return}
+  if(g.st=='r'){g.r++;this.go(s)}},
+ hide(g,n){return g.st=='v'?{...g,v:hideOwn(g.v,n)}:g},
+ crew(g,s){const L=s.order.map(n=>g.gd[n]),f=L.filter(x=>x=='f').length,h=L.filter(x=>x=='m').length;
+  return g.key=='ne'?`🧑🏻 × ${L.length}`:`${f?`👩🏻 × ${f}`:''}${f&&h?' · ':''}${h?`👨🏻 × ${h}`:''}`},
+ view(s){const g=s.game,m=meN(),pl=s.order.includes(m),q=g.q[g.r];if(!q)return{html:''};
+  const head=`<p class="gpre"><span class="epcrew">${GT('epCrew')} ${this.crew(g,s)}</span></p><p class="gq ga epq">${esc(epTx(g,q))}</p>`;
+  if(g.st=='v'){const r=g.cr,isV=r.V.includes(m),isG=r.G.includes(m),x=r.c[0]=='x';
+   const role=x?`<p class="gsub eprole ga" ${dl(1)}>🎯 ${GT(r.V.length>1?'epVs':'epV1',{n:r.V.map(B).join(', ')})}</p>`:`<p class="gsub eprole ga" ${dl(1)}>🗳️ ${GT(r.c=='v'?'epAll':r.c=='vf'?'epAllF':'epAllH')}</p>`;
+   if(!pl||(!isV&&!isG))return{html:`<div class="card c epcard">${head}${role}<div class="gbig ga gfloat">🌶️</div></div>`};
+   const v=g.v[m];if(g.done[m]&&!xEd(g))return xWait(g,v=='~'?'🫧':'🌶️',GT(v=='~'?'epPsd':'epDone'),head+(v&&v!='~'?`<p class="gsub">${isV?'🗳️':'🎯'} ${B(v)}</p>`:''));
+   const C=isV&&x?r.C.filter(n=>n!=m):r.C;
+   return{html:`<div class="card c epcard">${head}${role}<p class="gq2 ga" ${dl(2)}>${isV?GT('epVote'):GT('epGuess',{n:r.V.map(B).join(', ')})}</p>${pick(C,v,'data-epv')}
+    ${xRdy('epok',v==null)}<button class="ghost wide epps ga ${v=='~'?'sel':''}" ${dl(5)} id="epps">🫧 ${GT('epPs')}</button><p class="gsub">${GT('epPsD')}</p></div>`,
+    bind(){$$('[data-epv]').forEach(b=>b.onclick=()=>gs({v:b.dataset.epv}));$('#epok').onclick=()=>{GV.ed=null;gs({rdy:1})};$('#epps').onclick=()=>{GV.ed=null;gs({ps:1,rdy:1})}}}}
+  const R=g.res[g.r]||{cnt:{},tops:[],C:[],gu:[],pt:{}},mx=Math.max(1,...Object.values(R.cnt));
+  let body;
+  if(R.one!=null||(R.c[0]=='x'&&R.V.length==1))body=R.one?`<p class="epby ga">💘 ${GT('epBy',{a:B(R.one),b:B(R.tops[0]||'—')})}</p>`:`<p class="gnote ga">🫧 ${GT('epNo1',{a:B(R.V[0])})}</p>`;
+  else body=R.C.map(n=>[n,R.cnt[n]||0]).sort((a,b)=>b[1]-a[1]).map(([n,c],i)=>`<div class="gbr ga ${R.tops.includes(n)?'gtop':''}" ${dl(i,.1)} data-rxp="${esc(n)}"><span class="gnm">${DT(n)}${esc(n)}</span><span class="gbt"><i class="gbar" style="width:${c/mx*100}%;animation-delay:${.2+i*.07}s"></i></span><b>${c||''}</b></div>`).join('')+(R.tops.length?'':`<p class="gnote">${GT('epNone')}</p>`);
+  const gu=R.c[0]=='x'&&R.G.length?`<p class="gsub">🎯 ${GT('epGu')} ${R.gu.length?R.gu.map(n=>xChip(n,'ok',' ✓')).join(''):'—'}</p>`:'';
+  return{html:`<div class="card epcard">${head}${body}${gu}${R.ps?`<p class="gsub">🫧 × ${R.ps}</p>`:''}${pl?`<p class="flpt ga" ${dl(4)}>${gPs(R.pt[m]||0)}</p>`:''}</div>`,
+   bind(){if(R.tops.includes(m)&&!RM())try{sparkles($('.gtop,.epby'),10)}catch(e){}}}},
+ endView(s){const g=s.game,m=meN();
+  return `<p class="gsub epcrew">${GT('epCrew')} ${this.crew(g,s)}</p><div class="abres abfin">${[...s.order].sort((a,b)=>(g.sc[b]||0)-(g.sc[a]||0)).map((p,i)=>`<div class="abrr ga ${p==m?'me':''}" ${dl(i,.3)}>${DT(p)}<b class="abnm">${esc(p)}</b><span class="abac" dir="ltr">💘 ${g.el[p]||0} · 🎯 ${g.gk[p]||0}</span><b class="abto" dir="ltr">${g.sc[p]||0}</b></div>`).join('')}</div>
+   <p class="mut cqlg">💘 ${GT('epLgE')} · 🎯 ${GT('epLgG')}</p>`},
+ log(s){const g=s.game,L=[],top=(o,k,mn)=>{const mx=Math.max(0,...s.order.map(p=>o[p]||0));if(mx>=mn){const W=s.order.filter(p=>(o[p]||0)==mx);if(W.length==1)L.push({k,n:W})}};
+  top(g.gk,'epiG',3);top(g.el,'epiE',3);return L},
+ fin(s){const g=s.game;g.v={};return{pts:g.sc}}};
+
+/* tutoriels animés */
+GAMES.fil.tut=[
+ {k:'tu_fil1',d:6,s:()=>TU.e(150,32,TU.cd('🏖️ / 🏔️'),0,'p big')+tu3()+[0,1,2].map(i=>TU.e(60+90*i,104,TU.cd(i==1?'🏔️':'🏖️'),.6+.25*i,'p o','--o:2.2s')+TU.e(60+90*i,104,'🤫',2.3+.1*i,'p')).join('')},
+ {k:'tu_fil2',x:'n',d:6,s:()=>tu3()+TU.e(60,104,'🔮',.2,'p')+TU.mv(60,104,150,104,TU.cd('🏔️ ?'),.8,'','--op0:0')+TU.mv(60,104,240,104,TU.cd('🏖️ ?'),1.3,'','--op0:0')+TU.e(150,40,'✓',2.4,'p big')+TU.e(60,62,TU.pt('+1'),2.8,'p')},
+ {k:'tu_fil3',x:'n',d:6,s:()=>tu3()+TU.e(105,150,'<i class="tfil"></i>',.4,'p')+TU.e(105,128,'🧶',1.1,'p')+TU.e(195,150,'<i class="tfil thin"></i>',1.4,'p')+TU.e(150,60,TU.cd('🌌'),2,'p big')},
+ {k:'tu_fil4',x:'n',d:6,s:()=>TU.e(80,150,TU.av(0))+TU.e(220,150,TU.av(1))+TU.e(150,150,'<i class="tfil"></i>',0,'a')+TU.e(150,120,'💞',.6,'p big')+TU.e(150,40,TU.av(2))+TU.e(180,24,'🕯️',1.4,'p')+TU.e(150,84,TU.cd('🔗 ?'),2.2,'p')},
+ {k:'tu_fil5',x:'2',d:6,s:()=>TU.e(80,150,TU.av(0))+TU.e(220,150,TU.av(1))+TU.e(80,100,TU.cd('🏖️ · 🔮🏖️'),.3,'p')+TU.e(220,100,TU.cd('🏖️ · 🔮🏔️'),.6,'p')+TU.e(150,40,TU.pt('+2'),1.6,'p')+TU.e(150,150,'<i class="tfil"></i>',2,'p')}];
+GAMES.epi.tut=[
+ {k:'tu_epi1',d:6,s:()=>TU.e(150,36,TU.cd('👩🏻 × 1 · 👨🏻 × 3'),0,'p big')+[0,1,2,3].map(i=>TU.e(45+70*i,150,TU.av(i))).join('')+TU.e(150,96,'🌶️',1,'p big')},
+ {k:'tu_epi2',d:6,s:()=>[0,1,2,3].map(i=>TU.e(45+70*i,150,TU.av(i))).join('')+TU.e(45,104,'🎯',.3,'p')+[1,2,3].map((i,j)=>TU.e(45+70*i,104,'🔮',.8+.2*j,'p')).join('')+TU.e(150,40,'🤫',1.8,'p big')},
+ {k:'tu_epi3',d:6,s:()=>[0,1,2,3].map(i=>TU.e(45+70*i,150,TU.av(i))).join('')+TU.e(150,40,TU.cd('💘 '+esc(TU.n()[2])),.3,'p big')+TU.e(185,104,TU.pt('+2'),1.2,'p')+TU.e(255,104,TU.pt('+2'),1.4,'p')+TU.e(45,104,TU.pt('+1'),1.6,'p')},
+ {k:'tu_epi4',x:'n',d:6,s:()=>tu3()+[0,1,2].map(i=>TU.mv(60+90*i,150,150,90-14*i,TU.dot(i),.3+.25*i)).join('')+TU.e(150,30,'🗳️',1.4,'p big')+TU.e(240,90,TU.cd('🔒'),2,'p')},
+ {k:'tu_epi5',d:5,s:()=>TU.e(150,150,TU.av(1))+TU.e(150,40,TU.cd('🌶️ …'),0,'p')+TU.e(150,96,'🫧',.8,'p big')+TU.e(220,96,TU.pt('0'),1.4,'p')}];
+
+if(typeof document!='undefined'){const c=document.createElement('style');c.id='fil-epi-css';c.textContent=`
+.flcard,.epcard{--fl:#d6336c;--flg:#c99a1a;--flt:#2b5d63}
+[data-theme=dark] .flcard,[data-theme=dark] .epcard,[data-theme=dark] .g-fil .card{--fl:#ff8fb1;--flg:#f2c94c;--flt:#cfe9ec}
+.g-fil .card{--fl:#d6336c;--flg:#c99a1a}
+.flab .gopt{padding:12px 12px}
+.flme{margin:4px 0 0;color:var(--fl);font-weight:700}
+.flrw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;margin:6px 0;border-radius:14px;background:var(--paper2);text-align:start}
+.flwho{display:flex;align-items:center;gap:6px;min-width:0}.flwho b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
+.flpp{display:flex;gap:6px;flex:1 1 170px;justify-content:flex-end}
+.flpv{flex:1 1 0;min-width:0;padding:7px 8px;border-radius:12px;font:700 13px/1.2 Nunito,sans-serif;white-space:normal;overflow-wrap:anywhere}
+.flpv.sel,.epps.sel{border-color:var(--fl);background:color-mix(in srgb,var(--fl) 14%,var(--paper))}
+.flrd{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flrd p{margin:2px 0;width:100%}
+.flrd .gchip.no{opacity:.7}
+.flpt{text-align:center;font:800 18px Fredoka,Nunito;margin:10px 0 0;color:var(--fl)}
+.flmap{display:block;width:100%;max-width:440px;margin:6px auto 2px;overflow:visible}
+.flmap .flt{fill:none;stroke:var(--fl);stroke-linecap:round;stroke-dasharray:var(--L) var(--L);stroke-dashoffset:var(--L);animation:flDraw 1.1s ease-out forwards}
+.flmap .flt.tie{stroke:var(--flg);stroke-dasharray:4 5;stroke-dashoffset:0;animation:flFade .9s ease-out both}
+.flmap .flt.soul{filter:drop-shadow(0 0 4px var(--fl))}
+.flmap .flt.hl{animation:flDraw 1.1s ease-out forwards,flPulse 1.6s ease-in-out 1.2s 2}
+.flmap .flh{font-size:18px;animation:flPop .6s 1.2s both}
+.flmap .fln{animation:flPop .45s both;transform-box:fill-box;transform-origin:center}
+.flmap .fln circle{stroke:var(--paper);stroke-width:3}.flmap .fln.me circle{stroke:var(--fl)}
+.flmap .fli{fill:#fff;font:800 14px Nunito,sans-serif;pointer-events:none}
+.flmap .flnm{fill:var(--ink);font:700 11px Nunito,sans-serif}
+.flmap .flcd{font-size:14px;animation:flPop .5s 1.6s both}
+@keyframes flDraw{to{stroke-dashoffset:0}}@keyframes flFade{from{opacity:0}}
+@keyframes flPop{from{opacity:0;transform:scale(.4)}}@keyframes flPulse{50%{stroke-width:9}}
+.flsoul{text-align:center;margin:8px auto 6px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--fl) 12%,var(--paper));border:2px solid color-mix(in srgb,var(--fl) 45%,transparent)}
+.g-fil .flsoul,.g-fil .flcl,.g-fil .fltt{--fl:#d6336c}[data-theme=dark] .g-fil .flsoul{--fl:#ff8fb1}
+.flst{margin:0;font:800 15px Fredoka,Nunito;color:var(--fl)}.flsn{margin:4px 0 0;font:700 19px Fredoka,Nunito}
+.flcl{margin:8px 0;text-align:center;font-weight:600}.fltie{font-size:14px}
+.fltts{display:flex;flex-direction:column;gap:4px;margin:8px 0}.fltt{margin:0;font-weight:600}
+.flc2 .gbar{background:linear-gradient(90deg,#f7a1c4,#d6336c)}
+.epcrew{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--paper2);font:700 13px Nunito,sans-serif}
+.epq{margin-top:8px}.eprole{margin:4px 0 8px}
+.epps{margin-top:8px}
+.epby{text-align:center;font:700 19px/1.4 Fredoka,Nunito;margin:12px 0}
+.tfil{display:block;width:84px;height:5px;border-radius:5px;background:#d6336c;box-shadow:0 0 6px #d6336c88}.tfil.thin{height:2px;opacity:.6}
+@media (prefers-reduced-motion:reduce){.flmap .flt,.flmap .fln,.flmap .flh,.flmap .flcd{animation:none;stroke-dashoffset:0}}
+`;(document.head||document.documentElement).appendChild(c)}
+
+/* 🧶 / 🌶️ textes (9 langues) */
+const GFE=(l,o)=>Object.assign(GI18N[l].ui,o);
+GFE('fr',{n_fil:`Le Fil rouge`,d_fil:`Choisir, deviner les autres : qui sont les âmes sœurs de la soirée ?`,
+r_fil:`Chaque manche, un « plutôt ceci ou cela ? ». En secret, tu choisis pour toi ET tu devines le choix d'une à trois personnes. Lecture juste : +1. Vous deux seuls du même côté : duo rare, +1. Entre chaque paire se tisse un fil rouge, plus épais à chaque complicité. À la fin : les âmes sœurs de la soirée… et ceux qui ont tenu la chandelle.`,
+r_fil2:`À deux : à quel point vous connaissez-vous ? Chaque manche, un « plutôt ceci ou cela ? ». Tu choisis pour toi et tu devines le choix de l'autre. Même choix : +1, chaque lecture juste : +1. Votre complicité se compte ensemble.`,
+coop_fil:`Votre complicité`,flQ:`Plutôt…`,flSp:`Les autres choisissent…`,flMe:`C'est ton choix. Maintenant, lis les autres :`,
+flP:`Et eux ? Devine leur choix`,flP2:`Et l'autre ? Devine son choix`,flPD:`Chaque lecture juste resserre votre fil.`,flDone:`C'est noté. Le fil se tisse en secret…`,
+flDuo:`duo rare`,flRd:`Tes lectures`,flRd2:`{a} pariait pour {b} :`,flRm:`Qui a lu ton choix`,flSame:`Même choix !`,flDiff:`Choix différents`,
+flMapT:`La constellation des fils`,flTaut:`Fil tendu : même choix et lus l'un par l'autre.`,
+flc0:`Deux inconnus sur le même quai… pour l'instant.`,flc1:`Le fil se tisse, doucement.`,flc2:`Complicité solide : vous vous lisez bien.`,flc3:`Âmes sœurs, c'est officiel 💞`,
+flSm:`Même choix {v} fois sur {n}`,flSoul:`Les âmes sœurs de la soirée`,flCa1:`{n} a tenu la chandelle… avec beaucoup d'élégance.`,flCaN:`{n} ont tenu la chandelle… avec beaucoup d'élégance.`,
+flNext:`Le fil d'à côté : {a} & {b} · {v} %`,flNone:`Pas assez de réponses pour tisser des fils.`,
+flTie:`{a} & {b} (lien connu) · fil à {v} %.`,flTieUp:`Hors concours… et pourtant le plus solide : on s'en doutait 💍`,flTieDn:`Hors concours… et doublés par un autre fil : ça se discutera à la maison 😏`,
+flOpen:`Livre ouvert : {n} · lu juste {v} % du temps`,flMyst:`Grand mystère : {n} · lu juste {v} % du temps seulement`,flRadar:`Radar : {n} · {v} % de lectures justes`,
+flLg:`🧶 un fil par paire : plus il est épais, plus vous êtes complices · 🔗 lien connu, hors concours`,
+tu_fil1:`Chaque manche : plutôt ceci ou cela ? Chacun choisit pour soi, en secret.`,tu_fil2:`Et chacun devine le choix d'une à trois personnes. Lecture juste : +1.`,
+tu_fil3:`Mêmes choix, lectures justes : entre deux personnes, le fil rouge s'épaissit.`,tu_fil4:`À la fin : les âmes sœurs de la soirée 💞, les autres ont tenu la chandelle 🕯️. Les liens connus 🔗 sont hors concours.`,
+tu_fil5:`À deux : chacun choisit et devine l'autre. Votre complicité se compte ensemble.`,
+lg_filS:`{a} & {b} : âmes sœurs de la soirée au Fil rouge`,lg_filR:`{a} a lu tout le monde au Fil rouge`,
+n_epi:`Équipage épicé`,d_epi:`Des questions osées taillées pour la composition de votre groupe`,
+r_epi:`Les questions dépendent de l'équipage : une fille et des garçons, l'inverse, parité, que des filles, que des garçons… Chaque manche, en secret : tu votes pour quelqu'un, ou tu devines le choix d'un groupe (« la seule fille choisit, les garçons devinent »). Vote du groupe : +1. Bien deviné : +2. 🫧 Passer : toujours possible, sans explication.`,
+r_epi2:`À deux : « qui de nous deux ? ». Chacun choisit en secret ; même choix : +1 chacun. 🫧 Passer : toujours possible.`,
+epCrew:`Équipage`,epV1:`{n} choisit en secret · les autres devinent`,epVs:`{n} choisissent en secret · les autres devinent`,
+epAll:`Tout le monde vote (soi compris)`,epAllF:`Tout le monde vote, parmi les filles`,epAllH:`Tout le monde vote, parmi les garçons`,
+epVote:`Ton choix`,epGuess:`Devine le choix de {n}`,epPs:`Passer`,epPsD:`Sans explication, sans points, sans souci.`,
+epDone:`C'est noté. Suspense…`,epPsd:`Tu passes ce tour-ci.`,epBy:`{a} a choisi {b}`,epNo1:`{a} a passé ce tour-ci.`,epNone:`Pas de consensus : l'équipage est partagé.`,
+epGu:`Bien deviné :`,epLgE:`choix de l'équipage`,epLgG:`bonnes devinettes`,
+tu_epi1:`Les questions dépendent de qui est là : filles, garçons, parité…`,tu_epi2:`Parfois une seule personne choisit en secret, et les autres devinent son choix.`,
+tu_epi3:`Révélation ! Bien deviné : +2. Le choix de l'équipage : +1.`,tu_epi4:`Quand tout le monde vote, on ne voit que les comptes, jamais qui a voté quoi.`,
+tu_epi5:`Pas envie ? 🫧 Passer, sans explication. Personne n'est obligé de rien.`,
+lg_epiE:`{a} a fait chavirer l'Équipage épicé`,lg_epiG:`{a} a lu l'Équipage épicé comme personne`});
+GFE('en',{n_fil:`The Red Thread`,d_fil:`Choose, read the others: who are tonight's soulmates?`,
+r_fil:`Each round, a "this or that?". Secretly, you pick for yourself AND guess the choice of one to three people. Right read: +1. Just you two on one side: rare duo, +1. A red thread weaves between every pair, thicker with every bit of chemistry. At the end: tonight's soulmates… and those who played gooseberry.`,
+r_fil2:`For two: how well do you know each other? Each round, a "this or that?". You pick for yourself and guess the other's pick. Same pick: +1, each right read: +1. Your chemistry is scored together.`,
+coop_fil:`Your chemistry`,flQ:`Would you rather…`,flSp:`The others are choosing…`,flMe:`That's your pick. Now read the others:`,
+flP:`And them? Guess their pick`,flP2:`And the other? Guess their pick`,flPD:`Every right read tightens your thread.`,flDone:`Got it. The thread is weaving in secret…`,
+flDuo:`rare duo`,flRd:`Your reads`,flRd2:`{a} bet that {b} would pick:`,flRm:`Who read your pick`,flSame:`Same pick!`,flDiff:`Different picks`,
+flMapT:`The thread constellation`,flTaut:`Taut thread: same pick and read each other.`,
+flc0:`Two strangers on the same pier… for now.`,flc1:`The thread is weaving, slowly.`,flc2:`Solid chemistry: you read each other well.`,flc3:`Soulmates, it's official 💞`,
+flSm:`Same pick {v} times out of {n}`,flSoul:`Tonight's soulmates`,flCa1:`{n} played gooseberry… with great elegance.`,flCaN:`{n} played gooseberry… with great elegance.`,
+flNext:`The thread next door: {a} & {b} · {v} %`,flNone:`Not enough answers to weave any threads.`,
+flTie:`{a} & {b} (known bond) · thread at {v} %.`,flTieUp:`Out of the running… and still the strongest: we suspected 💍`,flTieDn:`Out of the running… and outdone by another thread: to be discussed at home 😏`,
+flOpen:`Open book: {n} · read right {v} % of the time`,flMyst:`Great mystery: {n} · read right only {v} % of the time`,flRadar:`Radar: {n} · {v} % right reads`,
+flLg:`🧶 one thread per pair: the thicker, the closer · 🔗 known bond, out of the running`,
+tu_fil1:`Each round: this or that? Everyone picks for themselves, in secret.`,tu_fil2:`And everyone guesses the pick of one to three people. Right read: +1.`,
+tu_fil3:`Same picks, right reads: the red thread between two people grows thicker.`,tu_fil4:`At the end: tonight's soulmates 💞, the others played gooseberry 🕯️. Known bonds 🔗 are out of the running.`,
+tu_fil5:`For two: each picks and guesses the other. Your chemistry is scored together.`,
+lg_filS:`{a} & {b}: tonight's soulmates in The Red Thread`,lg_filR:`{a} read everyone in The Red Thread`,
+n_epi:`Spicy Crew`,d_epi:`Daring questions tailored to who's in your group`,
+r_epi:`The questions depend on the crew: one woman and some men, the reverse, even split, all women, all men… Each round, secretly: you vote for someone, or you guess a group's pick ("the only woman picks, the men guess"). Group's pick: +1. Right guess: +2. 🫧 Pass: always possible, no explanation.`,
+r_epi2:`For two: "which of us two?". Each picks in secret; same pick: +1 each. 🫧 Pass: always possible.`,
+epCrew:`Crew`,epV1:`{n} picks in secret · the others guess`,epVs:`{n} pick in secret · the others guess`,
+epAll:`Everyone votes (yourself included)`,epAllF:`Everyone votes, among the women`,epAllH:`Everyone votes, among the men`,
+epVote:`Your pick`,epGuess:`Guess {n}'s pick`,epPs:`Pass`,epPsD:`No explanation, no points, no worries.`,
+epDone:`Got it. Suspense…`,epPsd:`You're passing this round.`,epBy:`{a} picked {b}`,epNo1:`{a} passed this round.`,epNone:`No consensus: the crew is split.`,
+epGu:`Right guess:`,epLgE:`crew's pick`,epLgG:`right guesses`,
+tu_epi1:`The questions depend on who's here: women, men, even split…`,tu_epi2:`Sometimes one person picks in secret, and the others guess their pick.`,
+tu_epi3:`Reveal! Right guess: +2. The crew's pick: +1.`,tu_epi4:`When everyone votes, you only see the counts, never who voted for whom.`,
+tu_epi5:`Not feeling it? 🫧 Pass, no explanation. Nobody has to do anything.`,
+lg_epiE:`{a} rocked the boat in Spicy Crew`,lg_epiG:`{a} read the Spicy Crew like nobody else`});
+GFE('es',{n_fil:`El Hilo Rojo`,d_fil:`Elegir, adivinar a los demás: ¿quiénes son las almas gemelas de la noche?`,
+r_fil:`Cada ronda, un «¿esto o aquello?». En secreto, eliges para ti Y adivinas la elección de una a tres personas. Lectura acertada: +1. Solo vosotros dos en un lado: dúo raro, +1. Entre cada pareja se teje un hilo rojo, más grueso con cada complicidad. Al final: las almas gemelas de la noche… y quienes sujetaron la vela.`,
+r_fil2:`A dos: ¿cuánto os conocéis? Cada ronda, un «¿esto o aquello?». Eliges para ti y adivinas la elección de la otra persona. Misma elección: +1, cada lectura acertada: +1. Vuestra complicidad se cuenta juntos.`,
+coop_fil:`Vuestra complicidad`,flQ:`Prefieres…`,flSp:`Los demás eligen…`,flMe:`Esa es tu elección. Ahora, lee a los demás:`,
+flP:`¿Y ellos? Adivina su elección`,flP2:`¿Y la otra persona? Adivina su elección`,flPD:`Cada lectura acertada estrecha vuestro hilo.`,flDone:`Anotado. El hilo se teje en secreto…`,
+flDuo:`dúo raro`,flRd:`Tus lecturas`,flRd2:`{a} apostaba que {b} elegiría:`,flRm:`Quién leyó tu elección`,flSame:`¡Misma elección!`,flDiff:`Elecciones distintas`,
+flMapT:`La constelación de hilos`,flTaut:`Hilo tenso: misma elección y leídos el uno por el otro.`,
+flc0:`Dos desconocidos en el mismo muelle… de momento.`,flc1:`El hilo se teje, poco a poco.`,flc2:`Complicidad sólida: os leéis bien.`,flc3:`Almas gemelas, es oficial 💞`,
+flSm:`Misma elección {v} veces de {n}`,flSoul:`Las almas gemelas de la noche`,flCa1:`{n} sujetó la vela… con mucha elegancia.`,flCaN:`{n} sujetaron la vela… con mucha elegancia.`,
+flNext:`El hilo de al lado: {a} & {b} · {v} %`,flNone:`No hay respuestas suficientes para tejer hilos.`,
+flTie:`{a} & {b} (vínculo conocido) · hilo al {v} %.`,flTieUp:`Fuera de concurso… y aun así el más sólido: lo sospechábamos 💍`,flTieDn:`Fuera de concurso… y superados por otro hilo: se hablará en casa 😏`,
+flOpen:`Libro abierto: {n} · leído bien el {v} % de las veces`,flMyst:`Gran misterio: {n} · leído bien solo el {v} % de las veces`,flRadar:`Radar: {n} · {v} % de lecturas acertadas`,
+flLg:`🧶 un hilo por pareja: cuanto más grueso, más complicidad · 🔗 vínculo conocido, fuera de concurso`,
+tu_fil1:`Cada ronda: ¿esto o aquello? Cada cual elige para sí, en secreto.`,tu_fil2:`Y cada cual adivina la elección de una a tres personas. Lectura acertada: +1.`,
+tu_fil3:`Mismas elecciones, lecturas acertadas: el hilo rojo entre dos personas se engrosa.`,tu_fil4:`Al final: las almas gemelas de la noche 💞, los demás sujetaron la vela 🕯️. Los vínculos conocidos 🔗 van fuera de concurso.`,
+tu_fil5:`A dos: cada cual elige y adivina a la otra persona. Vuestra complicidad se cuenta juntos.`,
+lg_filS:`{a} & {b}: almas gemelas de la noche en El Hilo Rojo`,lg_filR:`{a} leyó a todo el mundo en El Hilo Rojo`,
+n_epi:`Tripulación picante`,d_epi:`Preguntas atrevidas hechas a medida de vuestro grupo`,
+r_epi:`Las preguntas dependen de la tripulación: una chica y varios chicos, al revés, paridad, solo chicas, solo chicos… Cada ronda, en secreto: votas por alguien o adivinas la elección de un grupo («la única chica elige, los chicos adivinan»). Elección del grupo: +1. Bien adivinado: +2. 🫧 Pasar: siempre posible, sin explicaciones.`,
+r_epi2:`A dos: «¿quién de los dos?». Cada cual elige en secreto; misma elección: +1 cada uno. 🫧 Pasar: siempre posible.`,
+epCrew:`Tripulación`,epV1:`{n} elige en secreto · los demás adivinan`,epVs:`{n} eligen en secreto · los demás adivinan`,
+epAll:`Todo el mundo vota (uno mismo incluido)`,epAllF:`Todo el mundo vota, entre las chicas`,epAllH:`Todo el mundo vota, entre los chicos`,
+epVote:`Tu elección`,epGuess:`Adivina la elección de {n}`,epPs:`Pasar`,epPsD:`Sin explicaciones, sin puntos, sin problema.`,
+epDone:`Anotado. Suspense…`,epPsd:`Pasas esta ronda.`,epBy:`{a} eligió a {b}`,epNo1:`{a} pasó esta ronda.`,epNone:`Sin consenso: la tripulación está dividida.`,
+epGu:`Bien adivinado:`,epLgE:`elección de la tripulación`,epLgG:`aciertos`,
+tu_epi1:`Las preguntas dependen de quién está: chicas, chicos, paridad…`,tu_epi2:`A veces una sola persona elige en secreto y los demás adivinan su elección.`,
+tu_epi3:`¡Revelación! Bien adivinado: +2. La elección de la tripulación: +1.`,tu_epi4:`Cuando todos votan, solo se ven los recuentos, nunca quién votó qué.`,
+tu_epi5:`¿Sin ganas? 🫧 Pasar, sin explicaciones. Nadie está obligado a nada.`,
+lg_epiE:`{a} hizo zozobrar a la Tripulación picante`,lg_epiG:`{a} leyó a la Tripulación picante como nadie`});
+GFE('it',{n_fil:`Il Filo Rosso`,d_fil:`Scegliere, indovinare gli altri: chi sono le anime gemelle della serata?`,
+r_fil:`Ogni manche, un «meglio questo o quello?». In segreto scegli per te E indovini la scelta di una, due o tre persone. Lettura giusta: +1. Solo voi due da una parte: duo raro, +1. Tra ogni coppia si tesse un filo rosso, più spesso a ogni intesa. Alla fine: le anime gemelle della serata… e chi ha retto il moccolo.`,
+r_fil2:`In due: quanto vi conoscete? Ogni manche, un «meglio questo o quello?». Scegli per te e indovini la scelta dell'altra persona. Stessa scelta: +1, ogni lettura giusta: +1. La vostra intesa si conta insieme.`,
+coop_fil:`La vostra intesa`,flQ:`Meglio…`,flSp:`Gli altri scelgono…`,flMe:`Questa è la tua scelta. Ora leggi gli altri:`,
+flP:`E loro? Indovina la loro scelta`,flP2:`E l'altra persona? Indovina la sua scelta`,flPD:`Ogni lettura giusta stringe il vostro filo.`,flDone:`Fatto. Il filo si tesse in segreto…`,
+flDuo:`duo raro`,flRd:`Le tue letture`,flRd2:`{a} scommetteva che {b} avrebbe scelto:`,flRm:`Chi ha letto la tua scelta`,flSame:`Stessa scelta!`,flDiff:`Scelte diverse`,
+flMapT:`La costellazione dei fili`,flTaut:`Filo teso: stessa scelta e letti l'uno dall'altra.`,
+flc0:`Due sconosciuti sullo stesso molo… per ora.`,flc1:`Il filo si tesse, piano piano.`,flc2:`Intesa solida: vi leggete bene.`,flc3:`Anime gemelle, è ufficiale 💞`,
+flSm:`Stessa scelta {v} volte su {n}`,flSoul:`Le anime gemelle della serata`,flCa1:`{n} ha retto il moccolo… con grande eleganza.`,flCaN:`{n} hanno retto il moccolo… con grande eleganza.`,
+flNext:`Il filo accanto: {a} & {b} · {v} %`,flNone:`Non ci sono abbastanza risposte per tessere fili.`,
+flTie:`{a} & {b} (legame noto) · filo al {v} %.`,flTieUp:`Fuori concorso… eppure il più solido: lo sospettavamo 💍`,flTieDn:`Fuori concorso… e superati da un altro filo: se ne parlerà a casa 😏`,
+flOpen:`Libro aperto: {n} · letto giusto il {v} % delle volte`,flMyst:`Grande mistero: {n} · letto giusto solo il {v} % delle volte`,flRadar:`Radar: {n} · {v} % di letture giuste`,
+flLg:`🧶 un filo per coppia: più è spesso, più c'è intesa · 🔗 legame noto, fuori concorso`,
+tu_fil1:`Ogni manche: meglio questo o quello? Ognuno sceglie per sé, in segreto.`,tu_fil2:`E ognuno indovina la scelta di una, due o tre persone. Lettura giusta: +1.`,
+tu_fil3:`Stesse scelte, letture giuste: il filo rosso tra due persone si ispessisce.`,tu_fil4:`Alla fine: le anime gemelle della serata 💞, gli altri hanno retto il moccolo 🕯️. I legami noti 🔗 sono fuori concorso.`,
+tu_fil5:`In due: ognuno sceglie e indovina l'altra persona. La vostra intesa si conta insieme.`,
+lg_filS:`{a} & {b}: anime gemelle della serata nel Filo Rosso`,lg_filR:`{a} ha letto tutti nel Filo Rosso`,
+n_epi:`Equipaggio piccante`,d_epi:`Domande audaci su misura per il vostro gruppo`,
+r_epi:`Le domande dipendono dall'equipaggio: una ragazza e dei ragazzi, il contrario, parità, solo ragazze, solo ragazzi… Ogni manche, in segreto: voti per qualcuno o indovini la scelta di un gruppo («l'unica ragazza sceglie, i ragazzi indovinano»). Scelta del gruppo: +1. Indovinato: +2. 🫧 Passare: sempre possibile, senza spiegazioni.`,
+r_epi2:`In due: «chi di noi due?». Ognuno sceglie in segreto; stessa scelta: +1 a testa. 🫧 Passare: sempre possibile.`,
+epCrew:`Equipaggio`,epV1:`{n} sceglie in segreto · gli altri indovinano`,epVs:`{n} scelgono in segreto · gli altri indovinano`,
+epAll:`Votano tutti (anche per sé)`,epAllF:`Votano tutti, tra le ragazze`,epAllH:`Votano tutti, tra i ragazzi`,
+epVote:`La tua scelta`,epGuess:`Indovina la scelta di {n}`,epPs:`Passo`,epPsD:`Senza spiegazioni, senza punti, senza problemi.`,
+epDone:`Fatto. Suspense…`,epPsd:`Passi questo turno.`,epBy:`{a} ha scelto {b}`,epNo1:`{a} ha passato questo turno.`,epNone:`Nessun consenso: l'equipaggio è diviso.`,
+epGu:`Indovinato:`,epLgE:`scelte dell'equipaggio`,epLgG:`indovinati`,
+tu_epi1:`Le domande dipendono da chi c'è: ragazze, ragazzi, parità…`,tu_epi2:`A volte una sola persona sceglie in segreto e gli altri indovinano la sua scelta.`,
+tu_epi3:`Rivelazione! Indovinato: +2. La scelta dell'equipaggio: +1.`,tu_epi4:`Quando votano tutti, si vedono solo i conteggi, mai chi ha votato chi.`,
+tu_epi5:`Non ti va? 🫧 Passa, senza spiegazioni. Nessuno è obbligato a niente.`,
+lg_epiE:`{a} ha fatto ondeggiare l'Equipaggio piccante`,lg_epiG:`{a} ha letto l'Equipaggio piccante come nessuno`});
+GFE('de',{n_fil:`Der rote Faden`,d_fil:`Wählen, die anderen erraten: Wer sind die Seelenverwandten des Abends?`,
+r_fil:`Jede Runde ein „lieber dies oder das?“. Geheim wählst du für dich UND errätst die Wahl von ein bis drei Personen. Richtig gelesen: +1. Nur ihr zwei auf einer Seite: seltenes Duo, +1. Zwischen jedem Paar spannt sich ein roter Faden, mit jedem Gleichklang dicker. Am Ende: die Seelenverwandten des Abends… und wer das fünfte Rad am Wagen war.`,
+r_fil2:`Zu zweit: Wie gut kennt ihr euch? Jede Runde ein „lieber dies oder das?“. Du wählst für dich und errätst die Wahl der anderen Person. Gleiche Wahl: +1, jedes richtige Lesen: +1. Euer Gleichklang zählt gemeinsam.`,
+coop_fil:`Euer Gleichklang`,flQ:`Lieber…`,flSp:`Die anderen wählen…`,flMe:`Das ist deine Wahl. Jetzt lies die anderen:`,
+flP:`Und sie? Errate ihre Wahl`,flP2:`Und die andere Person? Errate ihre Wahl`,flPD:`Jedes richtige Lesen zieht euren Faden enger.`,flDone:`Notiert. Der Faden spinnt sich im Geheimen…`,
+flDuo:`seltenes Duo`,flRd:`Deine Lesungen`,flRd2:`{a} tippte, dass {b} wählt:`,flRm:`Wer deine Wahl gelesen hat`,flSame:`Gleiche Wahl!`,flDiff:`Verschiedene Wahl`,
+flMapT:`Das Sternbild der Fäden`,flTaut:`Straffer Faden: gleiche Wahl und gegenseitig richtig gelesen.`,
+flc0:`Zwei Fremde auf demselben Steg… noch.`,flc1:`Der Faden spinnt sich, langsam.`,flc2:`Starker Gleichklang: ihr lest euch gut.`,flc3:`Seelenverwandt, ganz offiziell 💞`,
+flSm:`Gleiche Wahl {v}-mal von {n}`,flSoul:`Die Seelenverwandten des Abends`,flCa1:`{n} war das fünfte Rad am Wagen… mit viel Eleganz.`,flCaN:`{n} waren die Anstandswauwaus… mit viel Eleganz.`,
+flNext:`Der Faden daneben: {a} & {b} · {v} %`,flNone:`Nicht genug Antworten, um Fäden zu spinnen.`,
+flTie:`{a} & {b} (bekannte Verbindung) · Faden bei {v} %.`,flTieUp:`Außer Konkurrenz… und trotzdem der stärkste: haben wir's geahnt 💍`,flTieDn:`Außer Konkurrenz… und von einem anderen Faden überholt: wird zu Hause besprochen 😏`,
+flOpen:`Offenes Buch: {n} · {v} % richtig gelesen`,flMyst:`Großes Rätsel: {n} · nur {v} % richtig gelesen`,flRadar:`Radar: {n} · {v} % richtig gelesen`,
+flLg:`🧶 ein Faden pro Paar: je dicker, desto vertrauter · 🔗 bekannte Verbindung, außer Konkurrenz`,
+tu_fil1:`Jede Runde: lieber dies oder das? Alle wählen für sich, geheim.`,tu_fil2:`Und alle erraten die Wahl von ein bis drei Personen. Richtig gelesen: +1.`,
+tu_fil3:`Gleiche Wahl, richtig gelesen: Der rote Faden zwischen zwei Personen wird dicker.`,tu_fil4:`Am Ende: die Seelenverwandten des Abends 💞, die anderen waren Anstandswauwaus 🕯️. Bekannte Verbindungen 🔗 sind außer Konkurrenz.`,
+tu_fil5:`Zu zweit: Jede Person wählt und errät die andere. Euer Gleichklang zählt gemeinsam.`,
+lg_filS:`{a} & {b}: Seelenverwandte des Abends beim roten Faden`,lg_filR:`{a} hat beim roten Faden alle gelesen`,
+n_epi:`Scharfe Crew`,d_epi:`Gewagte Fragen, zugeschnitten auf eure Gruppe`,
+r_epi:`Die Fragen hängen von der Crew ab: eine Frau und mehrere Männer, umgekehrt, ausgeglichen, nur Frauen, nur Männer… Jede Runde, geheim: Du stimmst für jemanden oder errätst die Wahl einer Gruppe („die einzige Frau wählt, die Männer raten“). Wahl der Gruppe: +1. Richtig geraten: +2. 🫧 Passen: immer möglich, ohne Erklärung.`,
+r_epi2:`Zu zweit: „wer von uns beiden?“. Jede Person wählt geheim; gleiche Wahl: je +1. 🫧 Passen: immer möglich.`,
+epCrew:`Crew`,epV1:`{n} wählt geheim · die anderen raten`,epVs:`{n} wählen geheim · die anderen raten`,
+epAll:`Alle stimmen ab (auch für sich selbst)`,epAllF:`Alle stimmen ab, unter den Frauen`,epAllH:`Alle stimmen ab, unter den Männern`,
+epVote:`Deine Wahl`,epGuess:`Errate die Wahl von {n}`,epPs:`Passen`,epPsD:`Ohne Erklärung, ohne Punkte, ganz entspannt.`,
+epDone:`Notiert. Spannung…`,epPsd:`Du passt diese Runde.`,epBy:`{a} hat {b} gewählt`,epNo1:`{a} hat diese Runde gepasst.`,epNone:`Kein Konsens: Die Crew ist gespalten.`,
+epGu:`Richtig geraten:`,epLgE:`Wahl der Crew`,epLgG:`richtig geraten`,
+tu_epi1:`Die Fragen hängen davon ab, wer da ist: Frauen, Männer, ausgeglichen…`,tu_epi2:`Manchmal wählt eine einzige Person geheim, und die anderen erraten ihre Wahl.`,
+tu_epi3:`Auflösung! Richtig geraten: +2. Die Wahl der Crew: +1.`,tu_epi4:`Wenn alle abstimmen, sieht man nur die Zahlen, nie wer wen gewählt hat.`,
+tu_epi5:`Keine Lust? 🫧 Passen, ohne Erklärung. Niemand muss irgendwas.`,
+lg_epiE:`{a} hat die Scharfe Crew zum Schaukeln gebracht`,lg_epiG:`{a} hat die Scharfe Crew gelesen wie niemand sonst`});
+GFE('ru',{n_fil:`Красная нить`,d_fil:`Выбирай, угадывай других: кто сегодня родственные души?`,
+r_fil:`Каждый раунд — «это или то?». Тайно выбираешь за себя И угадываешь выбор одного–трёх человек. Угадал(а): +1. Только вы двое на одной стороне: редкий дуэт, +1. Между каждой парой тянется красная нить, с каждым совпадением толще. В финале — родственные души вечера… и те, кто держал свечку.`,
+r_fil2:`Вдвоём: насколько хорошо вы знаете друг друга? Каждый раунд — «это или то?». Выбираешь за себя и угадываешь выбор другого. Одинаковый выбор: +1, каждое верное угадывание: +1. Ваша близость считается вместе.`,
+coop_fil:`Ваша близость`,flQ:`Что лучше…`,flSp:`Остальные выбирают…`,flMe:`Это твой выбор. Теперь прочитай других:`,
+flP:`А они? Угадай их выбор`,flP2:`А другой человек? Угадай его выбор`,flPD:`Каждое верное угадывание натягивает вашу нить.`,flDone:`Принято. Нить плетётся втайне…`,
+flDuo:`редкий дуэт`,flRd:`Твои догадки`,flRd2:`{a} ставил(а) на то, что {b} выберет:`,flRm:`Кто угадал твой выбор`,flSame:`Одинаковый выбор!`,flDiff:`Разный выбор`,
+flMapT:`Созвездие нитей`,flTaut:`Натянутая нить: одинаковый выбор и угадали друг друга.`,
+flc0:`Два незнакомца на одном причале… пока что.`,flc1:`Нить плетётся, понемногу.`,flc2:`Крепкая близость: вы хорошо читаете друг друга.`,flc3:`Родственные души, официально 💞`,
+flSm:`Одинаковый выбор: {v} из {n}`,flSoul:`Родственные души вечера`,flCa1:`{n} держал(а) свечку… очень элегантно.`,flCaN:`{n} держали свечку… очень элегантно.`,
+flNext:`Соседняя нить: {a} & {b} · {v} %`,flNone:`Слишком мало ответов, чтобы сплести нити.`,
+flTie:`{a} & {b} (известная связь) · нить на {v} %.`,flTieUp:`Вне конкурса… и всё равно самая крепкая: мы так и думали 💍`,flTieDn:`Вне конкурса… и другая нить оказалась крепче: обсудите дома 😏`,
+flOpen:`Открытая книга: {n} · угадан(а) в {v} % случаев`,flMyst:`Большая загадка: {n} · угадан(а) лишь в {v} % случаев`,flRadar:`Радар: {n} · {v} % верных догадок`,
+flLg:`🧶 одна нить на пару: чем толще, тем ближе · 🔗 известная связь, вне конкурса`,
+tu_fil1:`Каждый раунд: это или то? Каждый выбирает за себя, тайно.`,tu_fil2:`И каждый угадывает выбор одного–трёх человек. Угадал(а): +1.`,
+tu_fil3:`Одинаковый выбор, верные догадки: красная нить между двумя людьми становится толще.`,tu_fil4:`В финале: родственные души вечера 💞, остальные держали свечку 🕯️. Известные связи 🔗 — вне конкурса.`,
+tu_fil5:`Вдвоём: каждый выбирает и угадывает другого. Ваша близость считается вместе.`,
+lg_filS:`{a} & {b}: родственные души вечера в «Красной нити»`,lg_filR:`{a} прочитал(а) всех в «Красной нити»`,
+n_epi:`Острый экипаж`,d_epi:`Смелые вопросы под состав вашей компании`,
+r_epi:`Вопросы зависят от экипажа: одна девушка и несколько парней, наоборот, поровну, только девушки, только парни… Каждый раунд тайно: голосуешь за кого-то или угадываешь выбор группы («единственная девушка выбирает, парни угадывают»). Выбор группы: +1. Угадал(а): +2. 🫧 Пас: всегда можно, без объяснений.`,
+r_epi2:`Вдвоём: «кто из нас двоих?». Каждый выбирает тайно; одинаковый выбор: по +1. 🫧 Пас: всегда можно.`,
+epCrew:`Экипаж`,epV1:`{n} выбирает тайно · остальные угадывают`,epVs:`{n} выбирают тайно · остальные угадывают`,
+epAll:`Голосуют все (можно за себя)`,epAllF:`Голосуют все, среди девушек`,epAllH:`Голосуют все, среди парней`,
+epVote:`Твой выбор`,epGuess:`Угадай выбор: {n}`,epPs:`Пас`,epPsD:`Без объяснений, без очков, без проблем.`,
+epDone:`Принято. Интрига…`,epPsd:`Ты пасуешь в этом раунде.`,epBy:`{a} выбирает: {b}`,epNo1:`{a} пасует в этом раунде.`,epNone:`Нет единства: экипаж разделился.`,
+epGu:`Угадали:`,epLgE:`выбор экипажа`,epLgG:`верные догадки`,
+tu_epi1:`Вопросы зависят от того, кто здесь: девушки, парни, поровну…`,tu_epi2:`Иногда выбирает тайно один человек, а остальные угадывают его выбор.`,
+tu_epi3:`Раскрытие! Угадал(а): +2. Выбор экипажа: +1.`,tu_epi4:`Когда голосуют все, видно только число голосов, никогда — кто за кого.`,
+tu_epi5:`Не хочется? 🫧 Пас, без объяснений. Никто никому ничего не должен.`,
+lg_epiE:`{a} раскачал(а) «Острый экипаж»`,lg_epiG:`{a} прочитал(а) «Острый экипаж» как никто`});
+GFE('zh',{n_fil:`红线`,d_fil:`自己选，再猜别人：今晚的灵魂伴侣是谁？`,
+r_fil:`每一轮都是“这个还是那个？”。你秘密地为自己选择，同时猜一到三个人的选择。猜对：+1。只有你们两人站在同一边：稀有二人组，+1。每一对之间都会织起一根红线，越默契越粗。最后揭晓：今晚的灵魂伴侣……以及当了电灯泡的人。`,
+r_fil2:`两人模式：你们有多了解彼此？每一轮都是“这个还是那个？”。你为自己选择，并猜对方的选择。选择相同：+1，每猜对一次：+1。默契值一起计算。`,
+coop_fil:`你们的默契`,flQ:`你更喜欢……`,flSp:`其他人正在选择……`,flMe:`这是你的选择。现在来猜猜别人：`,
+flP:`他们呢？猜猜他们的选择`,flP2:`对方呢？猜猜对方的选择`,flPD:`每猜对一次，你们的线就拉紧一点。`,flDone:`已记录。红线正在悄悄编织……`,
+flDuo:`稀有二人组`,flRd:`你的猜测`,flRd2:`{a} 猜 {b} 会选：`,flRm:`谁猜中了你的选择`,flSame:`选择相同！`,flDiff:`选择不同`,
+flMapT:`红线星图`,flTaut:`绷紧的线：选择相同，还互相猜中。`,
+flc0:`同一码头上的两个陌生人……暂时而已。`,flc1:`红线正在慢慢编织。`,flc2:`默契十足：你们很懂彼此。`,flc3:`灵魂伴侣，正式认证 💞`,
+flSm:`{n} 次中有 {v} 次选择相同`,flSoul:`今晚的灵魂伴侣`,flCa1:`{n} 当了电灯泡……而且当得很优雅。`,flCaN:`{n} 当了电灯泡……而且当得很优雅。`,
+flNext:`隔壁的红线：{a} & {b} · {v} %`,flNone:`回答太少，还织不出红线。`,
+flTie:`{a} & {b}（已知关系）· 红线 {v} %。`,flTieUp:`不参与评选……却依然最牢固：我们早就猜到了 💍`,flTieDn:`不参与评选……还被别的红线超过了：回家再聊吧 😏`,
+flOpen:`坦荡荡：{n} · 被猜中 {v} %`,flMyst:`大谜团：{n} · 只被猜中 {v} %`,flRadar:`雷达：{n} · 猜中率 {v} %`,
+flLg:`🧶 每一对一根线：越粗越默契 · 🔗 已知关系，不参与评选`,
+tu_fil1:`每一轮：这个还是那个？每个人秘密地为自己选择。`,tu_fil2:`每个人还要猜一到三个人的选择。猜对：+1。`,
+tu_fil3:`选择相同、猜得准：两人之间的红线就会变粗。`,tu_fil4:`最后：今晚的灵魂伴侣 💞，其他人当了电灯泡 🕯️。已知关系 🔗 不参与评选。`,
+tu_fil5:`两人模式：各自选择并猜对方。默契值一起计算。`,
+lg_filS:`{a} & {b}：《红线》中今晚的灵魂伴侣`,lg_filR:`{a} 在《红线》中看透了所有人`,
+n_epi:`火辣船员`,d_epi:`根据你们这群人的组成量身定做的大胆问题`,
+r_epi:`问题取决于船员组成：一个女生和几个男生、反过来、男女相当、全是女生、全是男生……每一轮秘密进行：你投票给某人，或者猜一个群体的选择（“唯一的女生来选，男生们来猜”）。群体的选择：+1。猜对：+2。🫧 跳过：随时可以，无需解释。`,
+r_epi2:`两人模式：“我们俩谁更……？”。各自秘密选择；选择相同：各 +1。🫧 跳过：随时可以。`,
+epCrew:`船员`,epV1:`{n} 秘密选择 · 其他人来猜`,epVs:`{n} 秘密选择 · 其他人来猜`,
+epAll:`所有人投票（可以投自己）`,epAllF:`所有人投票，在女生中选`,epAllH:`所有人投票，在男生中选`,
+epVote:`你的选择`,epGuess:`猜猜 {n} 的选择`,epPs:`跳过`,epPsD:`无需解释，不计分，没关系。`,
+epDone:`已记录。悬念中……`,epPsd:`你跳过了这一轮。`,epBy:`{a} 选了 {b}`,epNo1:`{a} 跳过了这一轮。`,epNone:`没有共识：船员们意见分歧。`,
+epGu:`猜对了：`,epLgE:`船员的选择`,epLgG:`猜对次数`,
+tu_epi1:`问题取决于在场的人：女生、男生、男女相当……`,tu_epi2:`有时只有一个人秘密选择，其他人猜 TA 的选择。`,
+tu_epi3:`揭晓！猜对：+2。船员的选择：+1。`,tu_epi4:`所有人投票时，只显示票数，永远不显示谁投了谁。`,
+tu_epi5:`不想玩？🫧 跳过，无需解释。没有人必须做任何事。`,
+lg_epiE:`{a} 让《火辣船员》翻了船`,lg_epiG:`{a} 把《火辣船员》看得最透`});
+GFE('he',{n_fil:`החוט האדום`,d_fil:`לבחור, לנחש את האחרים: מי הנשמות התאומות של הערב?`,
+r_fil:`בכל סבב: „זה או זה?”. בסוד בוחרים בשביל עצמך וגם מנחשים את הבחירה של אחד עד שלושה אנשים. ניחוש נכון: ‎+1. רק שניכם באותו צד: צמד נדיר, ‎+1. בין כל זוג נטווה חוט אדום, עבה יותר עם כל הבנה הדדית. בסוף: הנשמות התאומות של הערב… ומי שהחזיקו את הנר.`,
+r_fil2:`בשניים: כמה טוב אתם מכירים? בכל סבב: „זה או זה?”. בוחרים בשביל עצמך ומנחשים את הבחירה של השני. אותה בחירה: ‎+1, כל ניחוש נכון: ‎+1. ההבנה ההדדית נספרת ביחד.`,
+coop_fil:`ההבנה ההדדית שלכם`,flQ:`מה עדיף…`,flSp:`האחרים בוחרים…`,flMe:`זו הבחירה שלך. עכשיו לקרוא את האחרים:`,
+flP:`ומה איתם? לנחש את הבחירה שלהם`,flP2:`ומה עם השני? לנחש את הבחירה`,flPD:`כל ניחוש נכון מהדק את החוט ביניכם.`,flDone:`נרשם. החוט נטווה בסוד…`,
+flDuo:`צמד נדיר`,flRd:`הניחושים שלך`,flRd2:`{a} הימר ש{b} יבחר:`,flRm:`מי ניחש את הבחירה שלך`,flSame:`אותה בחירה!`,flDiff:`בחירות שונות`,
+flMapT:`קבוצת הכוכבים של החוטים`,flTaut:`חוט מתוח: אותה בחירה וניחשתם זה את זה.`,
+flc0:`שני זרים על אותו רציף… בינתיים.`,flc1:`החוט נטווה, לאט לאט.`,flc2:`הבנה הדדית חזקה: אתם קוראים זה את זה טוב.`,flc3:`נשמות תאומות, רשמית 💞`,
+flSm:`אותה בחירה {v} פעמים מתוך {n}`,flSoul:`הנשמות התאומות של הערב`,flCa1:`{n} החזיק/ה את הנר… בהרבה אלגנטיות.`,flCaN:`{n} החזיקו את הנר… בהרבה אלגנטיות.`,
+flNext:`החוט שליד: {a} & {b} · ‎{v}%`,flNone:`אין מספיק תשובות כדי לטוות חוטים.`,
+flTie:`{a} & {b} (קשר ידוע) · חוט ב־‎{v}%.`,flTieUp:`מחוץ לתחרות… ובכל זאת הכי חזק: חשדנו 💍`,flTieDn:`מחוץ לתחרות… וחוט אחר עקף אתכם: תדברו על זה בבית 😏`,
+flOpen:`ספר פתוח: {n} · נקרא נכון ב־‎{v}% מהפעמים`,flMyst:`תעלומה גדולה: {n} · נקרא נכון רק ב־‎{v}% מהפעמים`,flRadar:`מכ״ם: {n} · ‎{v}% ניחושים נכונים`,
+flLg:`🧶 חוט לכל זוג: ככל שהוא עבה יותר, כך אתם קרובים יותר · 🔗 קשר ידוע, מחוץ לתחרות`,
+tu_fil1:`בכל סבב: זה או זה? כל אחד בוחר בשביל עצמו, בסוד.`,tu_fil2:`וכל אחד מנחש את הבחירה של אחד עד שלושה אנשים. ניחוש נכון: ‎+1.`,
+tu_fil3:`אותן בחירות, ניחושים נכונים: החוט האדום בין שני אנשים מתעבה.`,tu_fil4:`בסוף: הנשמות התאומות של הערב 💞, השאר החזיקו את הנר 🕯️. קשרים ידועים 🔗 מחוץ לתחרות.`,
+tu_fil5:`בשניים: כל אחד בוחר ומנחש את השני. ההבנה ההדדית נספרת ביחד.`,
+lg_filS:`{a} & {b}: הנשמות התאומות של הערב בחוט האדום`,lg_filR:`{a} קרא/ה את כולם בחוט האדום`,
+n_epi:`צוות פיקנטי`,d_epi:`שאלות נועזות שמותאמות להרכב של הקבוצה שלכם`,
+r_epi:`השאלות תלויות בצוות: בחורה אחת וכמה בחורים, ההפך, שוויון, רק בחורות, רק בחורים… בכל סבב, בסוד: מצביעים בשביל מישהו, או מנחשים את הבחירה של קבוצה („הבחורה היחידה בוחרת, הבחורים מנחשים”). בחירת הקבוצה: ‎+1. ניחוש נכון: ‎+2. 🫧 לדלג: תמיד אפשר, בלי הסברים.`,
+r_epi2:`בשניים: „מי משנינו?”. כל אחד בוחר בסוד; אותה בחירה: ‎+1 לכל אחד. 🫧 לדלג: תמיד אפשר.`,
+epCrew:`צוות`,epV1:`{n} בוחר/ת בסוד · האחרים מנחשים`,epVs:`{n} בוחרים בסוד · האחרים מנחשים`,
+epAll:`כולם מצביעים (גם בשביל עצמם)`,epAllF:`כולם מצביעים, מבין הבחורות`,epAllH:`כולם מצביעים, מבין הבחורים`,
+epVote:`הבחירה שלך`,epGuess:`לנחש את הבחירה של {n}`,epPs:`לדלג`,epPsD:`בלי הסברים, בלי נקודות, בלי לחץ.`,
+epDone:`נרשם. מתח…`,epPsd:`מדלגים בסבב הזה.`,epBy:`{a} בחר/ה ב{b}`,epNo1:`{a} דילג/ה בסבב הזה.`,epNone:`אין הסכמה: הצוות חלוק.`,
+epGu:`ניחשו נכון:`,epLgE:`בחירת הצוות`,epLgG:`ניחושים נכונים`,
+tu_epi1:`השאלות תלויות במי שנמצא: בחורות, בחורים, שוויון…`,tu_epi2:`לפעמים רק אדם אחד בוחר בסוד, והאחרים מנחשים את הבחירה.`,
+tu_epi3:`חשיפה! ניחוש נכון: ‎+2. בחירת הצוות: ‎+1.`,tu_epi4:`כשכולם מצביעים, רואים רק את הספירה, אף פעם לא מי הצביע למי.`,
+tu_epi5:`אין חשק? 🫧 לדלג, בלי הסברים. אף אחד לא חייב שום דבר.`,
+lg_epiE:`{a} טלטל/ה את הצוות הפיקנטי`,lg_epiG:`{a} קרא/ה את הצוות הפיקנטי כמו אף אחד`});
+GFE('pt',{n_fil:`O Fio Vermelho`,d_fil:`Escolher, adivinhar os outros: quem são as almas gêmeas da noite?`,
+r_fil:`Cada rodada, um «isto ou aquilo?». Em segredo, você escolhe por si E adivinha a escolha de uma a três pessoas. Leitura certa: +1. Só vocês dois de um lado: dupla rara, +1. Entre cada par se tece um fio vermelho, mais grosso a cada sintonia. No fim: as almas gêmeas da noite… e quem segurou vela.`,
+r_fil2:`A dois: quanto vocês se conhecem? Cada rodada, um «isto ou aquilo?». Você escolhe por si e adivinha a escolha da outra pessoa. Mesma escolha: +1, cada leitura certa: +1. A sintonia de vocês conta junta.`,
+coop_fil:`A sintonia de vocês`,flQ:`Prefere…`,flSp:`Os outros estão escolhendo…`,flMe:`Essa é sua escolha. Agora, leia os outros:`,
+flP:`E eles? Adivinhe a escolha deles`,flP2:`E a outra pessoa? Adivinhe a escolha dela`,flPD:`Cada leitura certa aperta o fio de vocês.`,flDone:`Anotado. O fio se tece em segredo…`,
+flDuo:`dupla rara`,flRd:`Suas leituras`,flRd2:`{a} apostou que {b} escolheria:`,flRm:`Quem leu sua escolha`,flSame:`Mesma escolha!`,flDiff:`Escolhas diferentes`,
+flMapT:`A constelação dos fios`,flTaut:`Fio esticado: mesma escolha e um leu o outro.`,
+flc0:`Dois desconhecidos no mesmo cais… por enquanto.`,flc1:`O fio vai se tecendo, devagar.`,flc2:`Sintonia sólida: vocês se leem bem.`,flc3:`Almas gêmeas, é oficial 💞`,
+flSm:`Mesma escolha {v} vezes em {n}`,flSoul:`As almas gêmeas da noite`,flCa1:`{n} segurou vela… com muita elegância.`,flCaN:`{n} seguraram vela… com muita elegância.`,
+flNext:`O fio ao lado: {a} & {b} · {v} %`,flNone:`Respostas insuficientes para tecer fios.`,
+flTie:`{a} & {b} (laço conhecido) · fio a {v} %.`,flTieUp:`Fora da disputa… e mesmo assim o mais forte: a gente desconfiava 💍`,flTieDn:`Fora da disputa… e superados por outro fio: conversem em casa 😏`,
+flOpen:`Livro aberto: {n} · lido certo {v} % das vezes`,flMyst:`Grande mistério: {n} · lido certo só {v} % das vezes`,flRadar:`Radar: {n} · {v} % de leituras certas`,
+flLg:`🧶 um fio por par: quanto mais grosso, mais sintonia · 🔗 laço conhecido, fora da disputa`,
+tu_fil1:`Cada rodada: isto ou aquilo? Cada um escolhe por si, em segredo.`,tu_fil2:`E cada um adivinha a escolha de uma a três pessoas. Leitura certa: +1.`,
+tu_fil3:`Mesmas escolhas, leituras certas: o fio vermelho entre duas pessoas engrossa.`,tu_fil4:`No fim: as almas gêmeas da noite 💞, os outros seguraram vela 🕯️. Laços conhecidos 🔗 ficam fora da disputa.`,
+tu_fil5:`A dois: cada um escolhe e adivinha o outro. A sintonia de vocês conta junta.`,
+lg_filS:`{a} & {b}: almas gêmeas da noite em O Fio Vermelho`,lg_filR:`{a} leu todo mundo em O Fio Vermelho`,
+n_epi:`Tripulação Picante`,d_epi:`Perguntas ousadas sob medida para o seu grupo`,
+r_epi:`As perguntas dependem da tripulação: uma garota e vários caras, o contrário, paridade, só garotas, só caras… Cada rodada, em segredo: você vota em alguém ou adivinha a escolha de um grupo («a única garota escolhe, os caras adivinham»). Escolha do grupo: +1. Acertou: +2. 🫧 Passar: sempre possível, sem explicação.`,
+r_epi2:`A dois: «quem de nós dois?». Cada um escolhe em segredo; mesma escolha: +1 cada. 🫧 Passar: sempre possível.`,
+epCrew:`Tripulação`,epV1:`{n} escolhe em segredo · os outros adivinham`,epVs:`{n} escolhem em segredo · os outros adivinham`,
+epAll:`Todo mundo vota (inclusive em si)`,epAllF:`Todo mundo vota, entre as garotas`,epAllH:`Todo mundo vota, entre os caras`,
+epVote:`Sua escolha`,epGuess:`Adivinhe a escolha de {n}`,epPs:`Passar`,epPsD:`Sem explicação, sem pontos, sem problema.`,
+epDone:`Anotado. Suspense…`,epPsd:`Você passa esta rodada.`,epBy:`{a} escolheu {b}`,epNo1:`{a} passou esta rodada.`,epNone:`Sem consenso: a tripulação está dividida.`,
+epGu:`Acertaram:`,epLgE:`escolha da tripulação`,epLgG:`acertos`,
+tu_epi1:`As perguntas dependem de quem está aqui: garotas, caras, paridade…`,tu_epi2:`Às vezes uma só pessoa escolhe em segredo, e os outros adivinham a escolha dela.`,
+tu_epi3:`Revelação! Acertou: +2. A escolha da tripulação: +1.`,tu_epi4:`Quando todo mundo vota, só aparecem as contagens, nunca quem votou em quem.`,
+tu_epi5:`Sem vontade? 🫧 Passe, sem explicação. Ninguém é obrigado a nada.`,
+lg_epiE:`{a} balançou a Tripulação Picante`,lg_epiG:`{a} leu a Tripulação Picante como ninguém`});
+/* /🧶🌶️ */
 })();
