@@ -194,7 +194,7 @@ function gMedal(r){const n=r+1;if(r>2)return`<svg class="gmdl gmdp" viewBox="0 0
   <path d="M10 2h5l3 9h-5z" fill="#3b82c4"/><path d="M22 2h-5l-3 9h5z" fill="#e2603e"/>
   <circle cx="16" cy="19.5" r="10.5" fill="url(#${id})" stroke="${d}" stroke-width="1.3"/><circle cx="16" cy="19.5" r="7.6" fill="none" stroke="${a}" stroke-opacity=".75" stroke-width="1"/>
   <text x="16" y="23.6" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Nunito,sans-serif" fill="${d}">${n}</text><path d="M11.5 14.5a6 6 0 0 1 4-2.4" stroke="#fff" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`}
-W.GKit={gWait,gWt,gJn,gs,meN,DT,dl,GV,gMedal};/* jeux rangés dans leur propre fichier (games-mta.js) */
+W.GKit={gWait,gWt,gJn,gs,meN,DT,dl,GV,gMedal};/* jeux rangés dans leur propre fichier (games-dmr.js) */
 const hideOwn=(o,n)=>{const r={};for(const k in o||{})r[k]=k==n?o[k]:null;return r};
 
 /* animations d'entrée : une seule fois par étape (clé jeu + g.k). Un nouveau rendu dans la même étape (offre, réaction,
@@ -263,7 +263,7 @@ W.GLobby=function(host,on,E){const sel=st.gsel&&GAMES[st.gsel]?st.gsel:'',on0=on
  gRollShow();
  const tile=id=>{const G=GAMES[id],ok=on<=(id?G.max:8),miss=id?Math.max(0,G.min-on):Math.max(0,2-on),tag=host?'button':'div',a18=id&&gAd(st,G);
   return `<${tag} class="gtile ggt ${id?'grw':'ghero'} ${sel==id?'sel':''} ${miss||!ok?'gfew':''} ${a18?'g18':''}" ${host?`data-gsel="${id}" ${ok?'':'disabled'}`:''}>${id?'':`<span class="gmain">★ ${GT('gmain')}</span>`}<span class="gi">${id?G.icon:'⛵'}</span><span class="gt"><b>${id?GT('n_'+id):GT('exp')}${id&&G.adult?'<span class="g2_18">18+</span>':''}</b><span class="mut">${id?GT('d_'+id):GT('expD')}</span></span><span class="gmeta"><span class="gmin">≈ ${id?G.dur:(E||'?')} min · ${id?G.min:2}–${id?G.max:8} 👤</span>${freq(id)}</span>${a18?`<span class="gmiss g18m">🔞 ${GT('a18')}</span>`:miss?`<span class="gmiss">${GT(miss>1?'missN':'miss1',{n:miss})}</span>`:!ok?`<span class="gmiss">${GT('needP',{a:id?G.min:2,b:id?G.max:8})}</span>`:''}</${tag}>`};
- let h=`<div class="card"><div class="grh"><h3>🎲 ${GT('room')}</h3>${host&&fit.length>1?`<button class="ghost groll" id="groll" title="${esc(GT('rollD'))}"><span class="grd6" aria-hidden="true">🗼</span>${GT('rollB')}</button>`:''}</div>${tile('')}${(()=>{const C=[['d',['bot','pha','rad','vag']],['s',['mta','arc','msk','coq']],['h',['chn','mim','prl']],['c',['tmp','sau','aby','pec']],['a',['avd','bal','apn']]],seen=new Set(C.flatMap(c=>c[1]));
+ let h=`<div class="card"><div class="grh"><h3>🎲 ${GT('room')}</h3>${host&&fit.length>1?`<button class="ghost groll" id="groll" title="${esc(GT('rollD'))}"><span class="grd6" aria-hidden="true">🗼</span>${GT('rollB')}</button>`:''}</div>${tile('')}${(()=>{const C=[['d',['bot','pha','rad','vag']],['s',['dmr','arc','msk','coq']],['h',['chn','mim','prl']],['c',['tmp','sau','aby','pec']],['a',['avd','bal','apn']]],seen=new Set(C.flatMap(c=>c[1]));
   const sec=(k,ids)=>{ids=ids.filter(i=>GAMES[i]);return ids.length?`<h4 class="gsec">${GT('gcat_'+k)}</h4><div class="glist">${ids.map(tile).join('')}</div>`:''};
   return C.map(([k,ids])=>sec(k,ids)).join('')+sec('o',Object.keys(GAMES).filter(i=>!seen.has(i)))})()}${host?'':`<p class="gby">${T('chosenBy',{n:B(st.host)})}</p>`}</div>`;
  /* 📜 livre de bord : l'hôte le recalcule pour les personnes présentes (envoyé au prochain bump) */
