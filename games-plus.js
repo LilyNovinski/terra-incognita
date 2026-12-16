@@ -213,7 +213,7 @@ const C=W.GCru={
  more(s){const c=s.cru;return!!c&&c.d===c.i&&C.nxt(s)>=0},
  next(s){if(!C.more(s))return false;const c=s.cru;c.i=C.nxt(s);s.gsel=c.L[c.i];return true},
  lab:s=>{const k=s.cru.L[C.nxt(s)];return GT('crN',{g:GAMES[k].icon+' '+GT('n_'+k)})},
- rail:c=>`<div class="crr">${c.L.map((k,i)=>`<span class="crs ${i<c.i||c.d===i?'ok':''} ${i==c.i?'on':''}" title="${esc(GT('n_'+k))}"><i>${GAMES[k].icon}</i><small>${esc(GT('n_'+k))}</small></span>`).join('')}</div>`,
+ rail:c=>`<div class="crr">${c.L.map((k,i)=>`<span class="crs ${i<c.i||c.d===i?'ok':''} ${i==c.i?'on':''}" data-tip="${esc(GT('n_'+k))}"><i>${GAMES[k].icon}</i><small>${esc(GT('n_'+k))}</small></span>`).join('')}</div>`,
  btn:s=>s.cru||cFit(s).length<2?'':`<button class="gcrb" data-gcru="1"><span class="gvi" aria-hidden="true">🎪</span><span><b>${GT('crT')}</b><small>${GT('crD')}</small></span><i aria-hidden="true">›</i></button>`,
  card:(s,host)=>s.cru?`<div class="crc"><p class="crh">🎪 <b>${GT('crT')}</b> · ${GT('crSt',{a:s.cru.i+1,b:s.cru.L.length})}</p>${C.rail(s.cru)}${host?`<p class="crb"><button class="ghost" data-gcru="1">🎲 ${GT('crRe')}</button><button class="ghost" data-gcru="0">✕ ${GT('crOff')}</button></p>`:''}</div>`:'',
  end(s){const c=s.cru;if(!c||c.d!==c.i)return'';const L=Object.entries(c.p).filter(([n])=>P(n)).sort((a,b)=>b[1]-a[1]),more=C.nxt(s)>=0,top=L.filter(x=>x[1]==L[0][1]).map(x=>x[0]);let rk=0,pv=null;
