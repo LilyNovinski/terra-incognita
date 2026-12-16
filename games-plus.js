@@ -236,6 +236,8 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
  if(b.classList.contains('pri'))try{ftone([[300,0,.07],[520,.045,.11]],.018)}catch(x){}},{passive:true});
 
 const CSS=document.createElement('style');CSS.textContent=`
+.gw .gtutg{display:flex;margin:0 auto 8px;padding:6px 16px;min-height:38px;font-size:13.5px;border-radius:99px}@media(max-height:740px){.gw>.gnod{display:none}}
+
 .gdrop{position:fixed;z-index:9999;width:20px;height:20px;margin:-10px;border-radius:50%;pointer-events:none;border:2px solid #7fe3f5;box-shadow:0 0 12px #7fe3f580,inset 0 0 8px #7fe3f560;animation:gdrop .55s cubic-bezier(.1,.7,.3,1) forwards}.gdrop.big{border-color:#ffd9a8;box-shadow:0 0 16px #ffb15c90;--gs:5.4}
 @keyframes gdrop{from{transform:scale(.2);opacity:.95}to{transform:scale(var(--gs,3.4));opacity:0}}
 /* barre du haut : boutons toujours ronds, tout tient dès 320 px */

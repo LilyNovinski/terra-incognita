@@ -52,12 +52,12 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="i18n.js?v=20261216"></script>
 <script src="decks.js?v=5"></script>
-<script src="games.js?v=43"></script><!-- @games -->
+<script src="games.js?v=44"></script><!-- @games -->
 <script src="games-pools.js?v=5"></script><!-- @games -->
 <script src="games-dmr.js?v=1"></script><!-- @games : Les Deux Mers -->
 <script src="games-drv.js?v=9"></script><!-- @games : La Dérive -->
-<script src="games-cmp.js?v=1"></script><!-- @games : Les Comptoirs de l'Archipel -->
-<script src="games-plus.js?v=9"></script><!-- @games : salon, marées surprises, Croisière, finitions -->
+<script src="games-cmp.js?v=2"></script><!-- @games : Les Comptoirs de l'Archipel -->
+<script src="games-plus.js?v=10"></script><!-- @games : salon, marées surprises, Croisière, finitions -->
 <style>
 :root{--sea1:#bdeef0;--sea2:#69c9d3;--deep:#0e5866;--deep2:#0a4652;--paper:#fffaf0;--paper2:#fbf0d9;--edge:#ead6ae;--edge2:#d8bd88;--txt:#3b2a1b;--mut:#8a7660;--acc:#ff8a3d;--acc-d:#d9661f;--acc2:#ffb15c;--ink:#1d8e6c;--sur:#d9661f;--ear:#5869b5;--bad:#d64b3c;--gold:#f2b84b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2914,7 +2914,7 @@ function vLobby(){
  const host=me.name==st.host,my=st.votes[me.name]??1,on=st.players.filter(p=>p.online).length;
  return {mine:host&&on>=2,
  hint:host?(on<2?T('hostShare'):st.gsel?`<b>${GAMES[st.gsel].icon} ${GT('n_'+st.gsel)}</b>`:T('hostReady')):st.gsel?GT('waitHost')+'.':T('waitHost',{n:`<b>${esc(st.host)}</b>`}),/* @games */
- hintBtn:host&&on>=2?`<button class="pri gokb" id="gogo">${GT('goB')}</button>`:'',html:`<div class="card c codec"><p class="mut">${T('islandCode')}</p><div class="bigcode">${[...st.code].map((ch,i)=>`<span style="animation-delay:${i*.08}s">${ch}</span>`).join('')}</div><p class="mut" style="margin-bottom:12px">${on>=3?T('archipel',{n:on}):on==2?T('duo'):T('waitOther')}</p><button id="copy">${T('copyInv')}</button></div>
+ hintBtn:host&&on>=2?`<button class="pri gokb" id="gogo">${GT('goB')}</button>`:'',html:`<div class="card c codec"><p class="mut">${T('islandCode')}</p><div class="bigcode">${[...st.code].map((ch,i)=>`<span style="animation-delay:${i*.08}s">${ch}</span>`).join('')}</div>${on<2||!st.gsel?`<p class="mut" style="margin-bottom:12px">${on>=3?T('archipel',{n:on}):on==2?T('duo'):T('waitOther')}</p>`:''}<button id="copy">${T('copyInv')}</button></div>
  ${gLobbyBody(host,my,on)}
  ${st.gsel?'':`<button class="ghost wide" id="ownq">✍🏻 ${T('ownBtn')}</button>`}<button class="ghost wide" id="quit">${T('quit')}</button>`,
  bind(){window.GLobBind&&GLobBind();$('#copy').onclick=copyInvite;$('#ownq')&&($('#ownq').onclick=ownDlg);$$('[data-vote]').forEach(b=>b.onclick=()=>send({t:'vote',v:+b.dataset.vote}));

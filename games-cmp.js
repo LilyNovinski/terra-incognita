@@ -805,7 +805,7 @@ const cmSave=()=>{try{const d=JSON.parse(localStorage.getItem(SVK)||'null');retu
 const cmWho=s=>{const g=s.game;return g.st=='b'?g.bd.in[g.bd.i]:g.st=='o'?g.bd.rk[g.bd.p]:g.cu};
 GAMES.cmp={icon:'⚓',min:2,max:6,dur:35,tags:['skill'],opts:['cmpL'],CM,core:{moves:cmMoves,cur:cmCur,nb:cmNb,GV},
  init(s){const g=s.game,n=s.order.length;Object.assign(g,cmNew(s.order));if((s.gopt||{}).cmpL)g.H=Math.round(g.H*1.5);const o=cmSh(s.order);g.bd={in:o,i:0,v:0,who:null,out:[]};g.n=0;g.r=0;this.wt(s,TB,'b',o[0])},
- wt(s,t,st,n){const g=s.game;gWait(g,t,st);g.need=[n];g.ac=0;s.order.forEach(x=>{g.sc[x]=cmSc(g,s.order)[x].t})},
+ wt(s,t,st,n){const g=s.game,q=s.order.length;/* à plusieurs, des tours plus courts : on attend moins */gWait(g,st=='p'?(q<4?TP:q<5?60:45):t,st);g.need=[n];g.ac=0;s.order.forEach(x=>{g.sc[x]=cmSc(g,s.order)[x].t})},
  act(s,from,a){const g=s.game;if(from!=cmWho(s)&&!(a.un&&g.un&&g.un.n==from))return false;
   if(g.st=='b'){if(a.b==null)return false;g.by=a.b?1:0;g.ac=1;g.done[from]=1;return true}
   if(g.st=='o'){const i=+a.o;if(!g.N[i]||g.N[i].o.length)return false;g.op=i;g.ac=1;g.done[from]=1;return true}
