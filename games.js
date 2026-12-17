@@ -2398,63 +2398,63 @@ rad2:`Sexo no mar~Sexo na praia|Seu vídeo íntimo vazado~Seu histórico da inte
    ===================================================================== */
 const GADD=(l,o)=>Object.assign(GI18N[l].ui,o);
 GADD('fr',{n_arc:`Archipel`,d_arc:`Ordres secrets et simultanés : bâtis tes îlots avant la marée`,
-r_arc:`Chaque tour, en secret : tape une case voisine pour naviguer, ou ta case pour y bâtir un îlot — ou pour couler l'îlot adverse où tu es, sauf si son bateau est dessus ou à côté. Deux ordres sur la même case s'annulent. Tous les 4 tours, chaque îlot rapporte ses perles (plus au centre), puis la marée engloutit le bord.`,
+r_arc:`Tout le monde joue en même temps : navigue, bâtis des îlots ou coule ceux des autres. Ils rapportent des perles, mais la marée engloutit le bord !`,
 r_arc2:`Chaque tour, en secret : tape une case voisine pour naviguer, ou ta case pour y bâtir un îlot — ou pour couler l'îlot adverse où tu es, sauf si son bateau est dessus ou à côté. Deux ordres sur la même case s'annulent. Tous les 4 tours, chaque îlot rapporte ses perles (plus au centre), puis la marée engloutit le bord. À deux : petite mer, 8 tours.`,
 asetup:`Tape une case du bord pour ton port ⚓, puis une case de l'anneau intérieur pour ton récif 🪨. Tout le monde choisit en même temps.`,
 k_m:`⛵ Naviguer`,k_b:`🏝️ Bâtir ici`,k_r:`🌊 Couler cet îlot`,k_g:`🛡️ Rester`,k_p:`ton port`,k_f:`ton récif`,
 atide:`Récolte dans {k} tours`,atide1:`Récolte à la fin de ce tour`,afin:`Dernière récolte dans {k} tours`,afin1:`Dernier tour : dernière récolte`,asunk:`la marée a englouti le bord`,acx:`ordres annulés (même case)`,
 amine:`Ton ordre`,apick:`Tape une case entourée`,aharv:`Récolte`,afinal:`Dernière récolte`,atidec:`La marée monte : le bord va être englouti.`,abuilt:`îlots bâtis`,araid:`îlots coulés`});
 GADD('en',{n_arc:`Archipelago`,d_arc:`Secret simultaneous orders: build your islets before the tide`,
-r_arc:`Each turn, in secret: tap a neighbouring hex to sail, or your own hex to build an islet there — or to sink the rival islet you're on, unless its boat is on it or next to it. Two orders on the same hex cancel out. Every 4 turns each islet yields its pearls (more in the centre), then the tide swallows the edge.`,
+r_arc:`Everyone moves at once: sail, build islets or sink other people's. They earn pearls, but the tide swallows the edge!`,
 r_arc2:`Each turn, in secret: tap a neighbouring hex to sail, or your own hex to build an islet there — or to sink the rival islet you're on, unless its boat is on it or next to it. Two orders on the same hex cancel out. Every 4 turns each islet yields its pearls (more in the centre), then the tide swallows the edge. For two: a smaller sea, 8 turns.`,
 asetup:`Tap an edge hex for your harbour ⚓, then a hex of the inner ring for your reef 🪨. Everyone chooses at the same time.`,
 k_m:`⛵ Sail`,k_b:`🏝️ Build here`,k_r:`🌊 Sink this islet`,k_g:`🛡️ Stay`,k_p:`your harbour`,k_f:`your reef`,
 atide:`Harvest in {k} turns`,atide1:`Harvest at the end of this turn`,afin:`Last harvest in {k} turns`,afin1:`Last turn: final harvest`,asunk:`the tide swallowed the edge`,acx:`orders cancelled (same hex)`,
 amine:`Your order`,apick:`Tap an outlined hex`,aharv:`Harvest`,afinal:`Final harvest`,atidec:`The tide is rising: the edge will be swallowed.`,abuilt:`islets built`,araid:`islets sunk`});
 GADD('es',{n_arc:`Archipiélago`,d_arc:`Órdenes secretas y simultáneas: construye tus islotes antes de la marea`,
-r_arc:`Cada turno, en secreto: toca una casilla vecina para navegar, o la tuya para construir un islote — o para hundir el islote rival donde estás, salvo si su barco está encima o al lado. Dos órdenes sobre la misma casilla se anulan. Cada 4 turnos, cada islote da sus perlas (más en el centro) y luego la marea se traga el borde.`,
+r_arc:`Todo el mundo juega a la vez: navega, construye islotes o hunde los ajenos. Dan perlas, ¡pero la marea se traga el borde!`,
 r_arc2:`Cada turno, en secreto: toca una casilla vecina para navegar, o la tuya para construir un islote — o para hundir el islote rival donde estás, salvo si su barco está encima o al lado. Dos órdenes sobre la misma casilla se anulan. Cada 4 turnos, cada islote da sus perlas (más en el centro) y luego la marea se traga el borde. A dos: mar más pequeño, 8 turnos.`,
 asetup:`Toca una casilla del borde para tu puerto ⚓ y luego una del anillo interior para tu arrecife 🪨. Todos eligen a la vez.`,
 k_m:`⛵ Navegar`,k_b:`🏝️ Construir aquí`,k_r:`🌊 Hundir este islote`,k_g:`🛡️ Quedarse`,k_p:`tu puerto`,k_f:`tu arrecife`,
 atide:`Cosecha en {k} turnos`,atide1:`Cosecha al final de este turno`,afin:`Última cosecha en {k} turnos`,afin1:`Último turno: cosecha final`,asunk:`la marea se tragó el borde`,acx:`órdenes anuladas (misma casilla)`,
 amine:`Tu orden`,apick:`Toca una casilla marcada`,aharv:`Cosecha`,afinal:`Cosecha final`,atidec:`Sube la marea: el borde va a desaparecer.`,abuilt:`islotes construidos`,araid:`islotes hundidos`});
 GADD('it',{n_arc:`Arcipelago`,d_arc:`Ordini segreti e simultanei: costruisci i tuoi isolotti prima della marea`,
-r_arc:`A ogni turno, in segreto: tocca una casella vicina per navigare, o la tua per costruirci un isolotto — o per affondare l'isolotto avversario su cui sei, a meno che la sua barca sia sopra o accanto. Due ordini sulla stessa casella si annullano. Ogni 4 turni ogni isolotto rende le sue perle (di più al centro), poi la marea inghiotte il bordo.`,
+r_arc:`Si gioca tutti insieme: naviga, costruisci isolotti o affonda quelli altrui. Danno perle, ma la marea inghiotte il bordo!`,
 r_arc2:`A ogni turno, in segreto: tocca una casella vicina per navigare, o la tua per costruirci un isolotto — o per affondare l'isolotto avversario su cui sei, a meno che la sua barca sia sopra o accanto. Due ordini sulla stessa casella si annullano. Ogni 4 turni ogni isolotto rende le sue perle (di più al centro), poi la marea inghiotte il bordo. In due: mare più piccolo, 8 turni.`,
 asetup:`Tocca una casella del bordo per il tuo porto ⚓, poi una dell'anello interno per il tuo scoglio 🪨. Tutti scelgono insieme.`,
 k_m:`⛵ Naviga`,k_b:`🏝️ Costruisci qui`,k_r:`🌊 Affonda l'isolotto`,k_g:`🛡️ Resta`,k_p:`il tuo porto`,k_f:`il tuo scoglio`,
 atide:`Raccolto tra {k} turni`,atide1:`Raccolto alla fine di questo turno`,afin:`Ultimo raccolto tra {k} turni`,afin1:`Ultimo turno: raccolto finale`,asunk:`la marea ha inghiottito il bordo`,acx:`ordini annullati (stessa casella)`,
 amine:`Il tuo ordine`,apick:`Tocca una casella evidenziata`,aharv:`Raccolto`,afinal:`Raccolto finale`,atidec:`La marea sale: il bordo verrà inghiottito.`,abuilt:`isolotti costruiti`,araid:`isolotti affondati`});
 GADD('de',{n_arc:`Archipel`,d_arc:`Geheime, gleichzeitige Befehle: bau deine Inseln vor der Flut`,
-r_arc:`Jede Runde geheim: tippe ein Nachbarfeld, um zu segeln, oder dein eigenes Feld, um dort eine Insel zu bauen — oder um die fremde Insel zu versenken, auf der du stehst, außer ihr Boot ist darauf oder daneben. Zwei Befehle auf dasselbe Feld heben sich auf. Alle 4 Runden bringt jede Insel ihre Perlen (mehr in der Mitte), dann verschluckt die Flut den Rand.`,
+r_arc:`Alle ziehen gleichzeitig: segle, baue Inselchen oder versenke fremde. Sie bringen Perlen, aber die Flut verschlingt den Rand!`,
 r_arc2:`Jede Runde geheim: tippe ein Nachbarfeld, um zu segeln, oder dein eigenes Feld, um dort eine Insel zu bauen — oder um die fremde Insel zu versenken, auf der du stehst, außer ihr Boot ist darauf oder daneben. Zwei Befehle auf dasselbe Feld heben sich auf. Alle 4 Runden bringt jede Insel ihre Perlen (mehr in der Mitte), dann verschluckt die Flut den Rand. Zu zweit: kleineres Meer, 8 Runden.`,
 asetup:`Tippe ein Randfeld für deinen Hafen ⚓, dann ein Feld des inneren Rings für dein Riff 🪨. Alle wählen gleichzeitig.`,
 k_m:`⛵ Segeln`,k_b:`🏝️ Hier bauen`,k_r:`🌊 Insel versenken`,k_g:`🛡️ Bleiben`,k_p:`dein Hafen`,k_f:`dein Riff`,
 atide:`Ernte in {k} Runden`,atide1:`Ernte am Ende dieser Runde`,afin:`Letzte Ernte in {k} Runden`,afin1:`Letzte Runde: Schlussernte`,asunk:`die Flut hat den Rand verschluckt`,acx:`Befehle aufgehoben (gleiches Feld)`,
 amine:`Dein Befehl`,apick:`Tippe ein markiertes Feld`,aharv:`Ernte`,afinal:`Schlussernte`,atidec:`Die Flut steigt: der Rand wird verschluckt.`,abuilt:`Inseln gebaut`,araid:`Inseln versenkt`});
 GADD('ru',{n_arc:`Архипелаг`,d_arc:`Тайные одновременные приказы: строй острова до прилива`,
-r_arc:`Каждый ход тайно: нажми соседнюю клетку, чтобы плыть, или свою — чтобы построить там остров или потопить чужой остров, на котором стоишь, если его лодка не на нём и не рядом. Два приказа на одну клетку отменяют друг друга. Каждые 4 хода каждый остров приносит жемчуг (в центре больше), затем прилив поглощает край.`,
+r_arc:`Все ходят одновременно: плыви, строй островки или топи чужие. Они приносят жемчуг, но прилив поглощает край!`,
 r_arc2:`Каждый ход тайно: нажми соседнюю клетку, чтобы плыть, или свою — чтобы построить там остров или потопить чужой остров, на котором стоишь, если его лодка не на нём и не рядом. Два приказа на одну клетку отменяют друг друга. Каждые 4 хода каждый остров приносит жемчуг (в центре больше), затем прилив поглощает край. Вдвоём: море меньше, 8 ходов.`,
 asetup:`Нажми клетку на краю для своей гавани ⚓, затем клетку внутреннего кольца для рифа 🪨. Все выбирают одновременно.`,
 k_m:`⛵ Плыть`,k_b:`🏝️ Строить здесь`,k_r:`🌊 Потопить остров`,k_g:`🛡️ Остаться`,k_p:`твоя гавань`,k_f:`твой риф`,
 atide:`Сбор через {k} хода`,atide1:`Сбор в конце этого хода`,afin:`Последний сбор через {k} хода`,afin1:`Последний ход: финальный сбор`,asunk:`прилив поглотил край`,acx:`приказы отменены (одна клетка)`,
 amine:`Твой приказ`,apick:`Нажми выделенную клетку`,aharv:`Сбор жемчуга`,afinal:`Финальный сбор`,atidec:`Прилив поднимается: край уйдёт под воду.`,abuilt:`построено островов`,araid:`потоплено островов`});
 GADD('zh',{n_arc:`群岛`,d_arc:`秘密同时下令：在潮水前建起你的小岛`,
-r_arc:`每回合秘密行动：点相邻格航行，或点自己所在格建造小岛——或击沉你所在的对手小岛（除非它的船在岛上或旁边）。两个指令落在同一格会互相抵消。每4回合，每座小岛产出珍珠（越靠中心越多），然后潮水吞没最外圈。`,
+r_arc:`大家同时行动：航行、建小岛或击沉别人的岛。小岛产珍珠，但潮水会吞没边缘！`,
 r_arc2:`每回合秘密行动：点相邻格航行，或点自己所在格建造小岛——或击沉你所在的对手小岛（除非它的船在岛上或旁边）。两个指令落在同一格会互相抵消。每4回合，每座小岛产出珍珠（越靠中心越多），然后潮水吞没最外圈。两人时：海域更小，共8回合。`,
 asetup:`点一个边缘格作为你的港口 ⚓，再点内圈的一格放置你的礁石 🪨。所有人同时选择。`,
 k_m:`⛵ 航行`,k_b:`🏝️ 在此建造`,k_r:`🌊 击沉此岛`,k_g:`🛡️ 停留`,k_p:`你的港口`,k_f:`你的礁石`,
 atide:`{k} 回合后收获`,atide1:`本回合结束时收获`,afin:`{k} 回合后最后收获`,afin1:`最后一回合：最终收获`,asunk:`潮水吞没了外圈`,acx:`指令被抵消（同一格）`,
 amine:`你的指令`,apick:`点一个高亮的格子`,aharv:`收获`,afinal:`最终收获`,atidec:`潮水上涨：最外圈将被吞没。`,abuilt:`建造的小岛`,araid:`击沉的小岛`});
 GADD('he',{n_arc:`ארכיפלג`,d_arc:`פקודות סודיות ובו־זמניות: בנו איים לפני הגאות`,
-r_arc:`בכל תור, בסוד: הקישו על משבצת שכנה כדי להפליג, או על המשבצת שלכם כדי לבנות בה אי — או כדי להטביע את האי היריב שאתם עליו, אלא אם הסירה שלו עליו או לידו. שתי פקודות על אותה משבצת מבטלות זו את זו. כל 4 תורות כל אי מניב פנינים (יותר במרכז), ואז הגאות בולעת את השוליים.`,
+r_arc:`כולם משחקים בו-זמנית: שטים, בונים איונים או מטביעים של אחרים. הם מניבים פנינים, אבל הגאות בולעת את השוליים!`,
 r_arc2:`בכל תור, בסוד: הקישו על משבצת שכנה כדי להפליג, או על המשבצת שלכם כדי לבנות בה אי — או כדי להטביע את האי היריב שאתם עליו, אלא אם הסירה שלו עליו או לידו. שתי פקודות על אותה משבצת מבטלות זו את זו. כל 4 תורות כל אי מניב פנינים (יותר במרכז), ואז הגאות בולעת את השוליים. בשניים: ים קטן יותר, 8 תורות.`,
 asetup:`הקישו על משבצת בשוליים לנמל שלכם ⚓, ואז על משבצת בטבעת הפנימית לשונית שלכם 🪨. כולם בוחרים בו־זמנית.`,
 k_m:`⛵ להפליג`,k_b:`🏝️ לבנות כאן`,k_r:`🌊 להטביע את האי`,k_g:`🛡️ להישאר`,k_p:`הנמל שלך`,k_f:`השונית שלך`,
 atide:`קציר בעוד {k} תורות`,atide1:`קציר בסוף התור הזה`,afin:`קציר אחרון בעוד {k} תורות`,afin1:`תור אחרון: קציר אחרון`,asunk:`הגאות בלעה את השוליים`,acx:`פקודות בוטלו (אותה משבצת)`,
 amine:`הפקודה שלך`,apick:`הקישו על משבצת מסומנת`,aharv:`קציר`,afinal:`קציר אחרון`,atidec:`הגאות עולה: השוליים ייבלעו.`,abuilt:`איים שנבנו`,araid:`איים שהוטבעו`});
 GADD('pt',{n_arc:`Arquipélago`,d_arc:`Ordens secretas e simultâneas: construa suas ilhotas antes da maré`,
-r_arc:`A cada turno, em segredo: toque numa casa vizinha para navegar, ou na sua para construir uma ilhota — ou para afundar a ilhota rival onde você está, a menos que o barco dela esteja em cima ou ao lado. Duas ordens na mesma casa se anulam. A cada 4 turnos, cada ilhota rende suas pérolas (mais no centro), e a maré engole a borda.`,
+r_arc:`Todos jogam ao mesmo tempo: navegue, construa ilhotas ou afunde as dos outros. Elas rendem pérolas, mas a maré engole a borda!`,
 r_arc2:`A cada turno, em segredo: toque numa casa vizinha para navegar, ou na sua para construir uma ilhota — ou para afundar a ilhota rival onde você está, a menos que o barco dela esteja em cima ou ao lado. Duas ordens na mesma casa se anulam. A cada 4 turnos, cada ilhota rende suas pérolas (mais no centro), e a maré engole a borda. A dois: mar menor, 8 turnos.`,
 asetup:`Toque numa casa da borda para o seu porto ⚓, depois numa casa do anel interno para o seu recife 🪨. Todos escolhem ao mesmo tempo.`,
 k_m:`⛵ Navegar`,k_b:`🏝️ Construir aqui`,k_r:`🌊 Afundar a ilhota`,k_g:`🛡️ Ficar`,k_p:`seu porto`,k_f:`seu recife`,
@@ -2462,7 +2462,7 @@ atide:`Colheita em {k} turnos`,atide1:`Colheita no fim deste turno`,afin:`Últim
 amine:`Sua ordem`,apick:`Toque numa casa destacada`,aharv:`Colheita`,afinal:`Colheita final`,atidec:`A maré sobe: a borda vai ser engolida.`,abuilt:`ilhotas construídas`,araid:`ilhotas afundadas`});
 const GMSK=(l,o,c)=>{Object.assign(GI18N[l].ui,o);Object.assign(GI18N[l],c)};
 GMSK('fr',{n_msk:`Les Masques`,d_msk:`Duos secrets et masqués : partager ou garder ?`,
-r_msk:`Chaque manche, tu es en duo secret avec un masque marin : écris-lui un message anonyme, puis choisis en secret Partager ou Garder. Partager à deux rapporte 4 chacun (2 si vous aviez déjà partagé ensemble) et agrandit ton réseau : +2, +4, +6… dès la 2e personne différente ; Garder rapporte 4 si l'autre partage (2 pour lui), sinon 2. À la fin, les deux premiers jouent 16 points à visage découvert : tous Partager (8 chacun), un seul Voler (16 pour lui), tous Voler (−8 chacun).`,
+
 ymask:`Ton masque`,yduo:`Ton duo`,ytrio:`Ton trio`,mph:`Ton message anonyme…`,mskip:`Rien à dire`,msent:`Message envoyé`,mnone:`(pas de message)`,mread:`Ce qu'on t'a écrit`,
 kP:`🤝🏻 Partager`,kG:`🔒 Garder`,kV:`🗡️ Voler`,mshared:`a partagé`,mkept:`a gardé`,mrep:`Seulement 2 : vous aviez déjà partagé ensemble…`,mnet:`réseau : +{v}`,mtot:`Ton total (secret) : {v}`,msea:`La mer des masques`,
 mfinT:`Le dernier masque tombe`,mfinD:`{n} jouent {v} points à visage découvert`,mfinC:`Tous Partager : on divise. Un seul Voler : il prend tout. Tous Voler : −8 chacun.`,
@@ -2473,7 +2473,7 @@ msk:`Convaincs ton masque de partager|Donne un vrai indice sur qui tu es|Donne u
 msk1:`Séduis ton masque en une phrase|Propose un rendez-vous secret|Fais un compliment osé|Décris ton baiser idéal|Promets un câlin si vous partagez|Écris une phrase de drague de pirate|Avoue ce qui te fait craquer|Chuchote un secret tendre`,
 msk2:`Fais ton offre la plus indécente|Avoue un fantasme inavouable|Promets un gage hot si vous partagez|Décris ta nuit idéale sans filtre|Insulte ton masque avec amour|Fais une proposition qui ferait rougir le groupe|Balance un secret d'alcôve|Négocie comme dans un film pour adultes`});
 GMSK('en',{n_msk:`The Masks`,d_msk:`Secret masked duos: share or keep?`,
-r_msk:`Each round you're in a secret duo with a sea mask: send it an anonymous message, then secretly choose Share or Keep. Sharing together gives 4 each (2 if you've already shared together) and grows your network: +2, +4, +6… from the 2nd different person; Keep gives 4 if the other shares (2 for them), otherwise 2. At the end, the top two play for 16 points face to face: both Share (8 each), one Steals (16 for them), both Steal (−8 each).`,
+
 ymask:`Your mask`,yduo:`Your duo`,ytrio:`Your trio`,mph:`Your anonymous message…`,mskip:`Nothing to say`,msent:`Message sent`,mnone:`(no message)`,mread:`What you were sent`,
 kP:`🤝🏻 Share`,kG:`🔒 Keep`,kV:`🗡️ Steal`,mshared:`shared`,mkept:`kept`,mrep:`Only 2: you had already shared together…`,mnet:`network: +{v}`,mtot:`Your total (secret): {v}`,msea:`The sea of masks`,
 mfinT:`The last mask falls`,mfinD:`{n} play for {v} points face to face`,mfinC:`Both Share: split it. One Steals: they take it all. Both Steal: −8 each.`,
@@ -2484,7 +2484,7 @@ msk:`Convince your mask to share|Give a true clue about who you are|Give a false
 msk1:`Seduce your mask in one sentence|Suggest a secret date|Pay a daring compliment|Describe your ideal kiss|Promise a cuddle if you both share|Write a pirate pick-up line|Admit what makes you melt|Whisper a tender secret`,
 msk2:`Make your most indecent offer|Admit an unspeakable fantasy|Promise a hot dare if you both share|Describe your ideal night, no filter|Insult your mask lovingly|Make a proposal that would make the group blush|Spill a bedroom secret|Negotiate like in an adult film`});
 GMSK('es',{n_msk:`Las Máscaras`,d_msk:`Dúos secretos y enmascarados: ¿compartir o guardar?`,
-r_msk:`Cada ronda estás en un dúo secreto con una máscara marina: mándale un mensaje anónimo y elige en secreto Compartir o Guardar. Compartir los dos da 4 a cada uno (2 si ya habíais compartido juntos) y amplía tu red: +2, +4, +6… desde la 2.ª persona distinta; Guardar da 4 si el otro comparte (2 para él), si no 2. Al final, los dos primeros se juegan 16 puntos cara a cara: los dos Comparten (8 cada uno), uno solo Roba (16 para él), los dos Roban (−8 cada uno).`,
+
 ymask:`Tu máscara`,yduo:`Tu dúo`,ytrio:`Tu trío`,mph:`Tu mensaje anónimo…`,mskip:`Nada que decir`,msent:`Mensaje enviado`,mnone:`(sin mensaje)`,mread:`Lo que te han escrito`,
 kP:`🤝🏻 Compartir`,kG:`🔒 Guardar`,kV:`🗡️ Robar`,mshared:`compartió`,mkept:`guardó`,mrep:`Solo 2: ya habíais compartido juntos…`,mnet:`red: +{v}`,mtot:`Tu total (secreto): {v}`,msea:`El mar de las máscaras`,
 mfinT:`Cae la última máscara`,mfinD:`{n} se juegan {v} puntos cara a cara`,mfinC:`Los dos Comparten: se reparte. Uno solo Roba: se lo lleva todo. Los dos Roban: −8 cada uno.`,
@@ -2495,7 +2495,7 @@ msk:`Convence a tu máscara de compartir|Da una pista verdadera sobre quién ere
 msk1:`Seduce a tu máscara en una frase|Propón una cita secreta|Haz un cumplido atrevido|Describe tu beso ideal|Promete un abrazo si compartís|Escribe una frase de ligue pirata|Confiesa lo que te derrite|Susurra un secreto tierno`,
 msk2:`Haz tu oferta más indecente|Confiesa una fantasía inconfesable|Promete un reto picante si compartís|Describe tu noche ideal sin filtro|Insulta a tu máscara con amor|Haz una propuesta que sonrojaría al grupo|Suelta un secreto de alcoba|Negocia como en una película para adultos`});
 GMSK('it',{n_msk:`Le Maschere`,d_msk:`Coppie segrete e mascherate: condividere o tenere?`,
-r_msk:`A ogni manche sei in coppia segreta con una maschera marina: mandale un messaggio anonimo, poi scegli in segreto Condividi o Tieni. Condividere in due dà 4 a testa (2 se avevate già condiviso insieme) e allarga la tua rete: +2, +4, +6… dalla 2ª persona diversa; Tenere dà 4 se l'altro condivide (2 per lui), altrimenti 2. Alla fine i primi due si giocano 16 punti faccia a faccia: entrambi Condividono (8 a testa), uno solo Ruba (16 per lui), entrambi Rubano (−8 a testa).`,
+
 ymask:`La tua maschera`,yduo:`La tua coppia`,ytrio:`Il tuo trio`,mph:`Il tuo messaggio anonimo…`,mskip:`Niente da dire`,msent:`Messaggio inviato`,mnone:`(nessun messaggio)`,mread:`Cosa ti hanno scritto`,
 kP:`🤝🏻 Condividi`,kG:`🔒 Tieni`,kV:`🗡️ Ruba`,mshared:`ha condiviso`,mkept:`ha tenuto`,mrep:`Solo 2: avevate già condiviso insieme…`,mnet:`rete: +{v}`,mtot:`Il tuo totale (segreto): {v}`,msea:`Il mare delle maschere`,
 mfinT:`Cade l'ultima maschera`,mfinD:`{n} si giocano {v} punti faccia a faccia`,mfinC:`Entrambi Condividono: si divide. Uno solo Ruba: prende tutto. Entrambi Rubano: −8 a testa.`,
@@ -2506,7 +2506,7 @@ msk:`Convinci la tua maschera a condividere|Dai un indizio vero su chi sei|Dai u
 msk1:`Seduci la tua maschera in una frase|Proponi un appuntamento segreto|Fai un complimento audace|Descrivi il tuo bacio ideale|Prometti un abbraccio se condividete|Scrivi una frase da rimorchio piratesca|Confessa cosa ti fa sciogliere|Sussurra un segreto tenero`,
 msk2:`Fai la tua offerta più indecente|Confessa una fantasia inconfessabile|Prometti una penitenza hot se condividete|Descrivi la tua notte ideale senza filtri|Insulta la tua maschera con amore|Fai una proposta che farebbe arrossire il gruppo|Svela un segreto da camera da letto|Tratta come in un film per adulti`});
 GMSK('de',{n_msk:`Die Masken`,d_msk:`Geheime, maskierte Duos: teilen oder behalten?`,
-r_msk:`Jede Runde bist du in einem geheimen Duo mit einer Meeresmaske: schick ihr eine anonyme Nachricht und wähle dann geheim Teilen oder Behalten. Teilen beide, bekommt jeder 4 (2, wenn ihr schon zusammen geteilt habt) und dein Netz wächst: +2, +4, +6… ab der 2. verschiedenen Person; Behalten bringt 4, wenn der andere teilt (2 für ihn), sonst 2. Am Ende spielen die zwei Ersten offen um 16 Punkte: beide Teilen (je 8), einer Stiehlt (16 für ihn), beide Stehlen (je −8).`,
+
 ymask:`Deine Maske`,yduo:`Dein Duo`,ytrio:`Dein Trio`,mph:`Deine anonyme Nachricht…`,mskip:`Nichts zu sagen`,msent:`Nachricht gesendet`,mnone:`(keine Nachricht)`,mread:`Was man dir geschrieben hat`,
 kP:`🤝🏻 Teilen`,kG:`🔒 Behalten`,kV:`🗡️ Stehlen`,mshared:`hat geteilt`,mkept:`hat behalten`,mrep:`Nur 2: ihr hattet schon zusammen geteilt…`,mnet:`Netz: +{v}`,mtot:`Dein Stand (geheim): {v}`,msea:`Das Meer der Masken`,
 mfinT:`Die letzte Maske fällt`,mfinD:`{n} spielen offen um {v} Punkte`,mfinC:`Beide Teilen: wird geteilt. Einer Stiehlt: er nimmt alles. Beide Stehlen: je −8.`,
@@ -2517,7 +2517,7 @@ msk:`Überzeug deine Maske zu teilen|Gib einen echten Hinweis, wer du bist|Gib e
 msk1:`Verführ deine Maske in einem Satz|Schlag ein geheimes Date vor|Mach ein gewagtes Kompliment|Beschreib deinen idealen Kuss|Versprich eine Umarmung, wenn ihr teilt|Schreib einen Piraten-Anmachspruch|Gesteh, was dich schwach macht|Flüstere ein zärtliches Geheimnis`,
 msk2:`Mach dein unanständigstes Angebot|Gesteh eine unaussprechliche Fantasie|Versprich eine heiße Mutprobe, wenn ihr teilt|Beschreib deine ideale Nacht ohne Filter|Beleidige deine Maske liebevoll|Mach einen Vorschlag, bei dem die Gruppe rot wird|Verrat ein Schlafzimmergeheimnis|Verhandle wie in einem Erwachsenenfilm`});
 GMSK('ru',{n_msk:`Маски`,d_msk:`Тайные пары в масках: делиться или оставить себе?`,
-r_msk:`Каждый раунд ты в тайной паре с морской маской: отправь ей анонимное сообщение, затем тайно выбери «Делиться» или «Оставить». Если делитесь оба — по 4 каждому (2, если вы уже делились вместе), и твоя сеть растёт: +2, +4, +6… со 2-го разного человека; «Оставить» даёт 4, если другой делится (ему 2), иначе 2. В конце двое лидеров открыто играют на 16 очков: оба делятся (по 8), один крадёт (16 ему), оба крадут (по −8).`,
+
 ymask:`Твоя маска`,yduo:`Твоя пара`,ytrio:`Твоя тройка`,mph:`Твоё анонимное сообщение…`,mskip:`Нечего сказать`,msent:`Сообщение отправлено`,mnone:`(нет сообщения)`,mread:`Что тебе написали`,
 kP:`🤝🏻 Делиться`,kG:`🔒 Оставить`,kV:`🗡️ Украсть`,mshared:`поделился(-ась)`,mkept:`оставил(а) себе`,mrep:`Только 2: вы уже делились вместе…`,mnet:`сеть: +{v}`,mtot:`Твой счёт (тайно): {v}`,msea:`Море масок`,
 mfinT:`Падает последняя маска`,mfinD:`{n} открыто играют на {v} очков`,mfinC:`Оба делятся: поровну. Один крадёт: забирает всё. Оба крадут: по −8.`,
@@ -2528,7 +2528,7 @@ msk:`Убеди свою маску делиться|Дай правдивую �
 msk1:`Соблазни свою маску одной фразой|Предложи тайное свидание|Сделай смелый комплимент|Опиши свой идеальный поцелуй|Пообещай объятия, если оба поделитесь|Напиши пиратскую фразу для флирта|Признайся, от чего тает сердце|Прошепчи нежный секрет`,
 msk2:`Сделай самое неприличное предложение|Признайся в запретной фантазии|Пообещай горячее задание, если оба поделитесь|Опиши идеальную ночь без фильтров|Оскорби свою маску с любовью|Сделай предложение, от которого покраснеет вся группа|Выдай постельный секрет|Торгуйся как во взрослом фильме`});
 GMSK('zh',{n_msk:`面具`,d_msk:`秘密蒙面搭档：分享还是独占？`,
-r_msk:`每轮你会和一个海洋面具秘密组队：先给它发一条匿名消息，再秘密选择“分享”或“独占”。双方都分享各得4分（若你们之前已一起分享过则为2分），并扩大你的人脉：从第2个不同的人起 +2、+4、+6……；独占时若对方分享你得4分（对方2分），否则2分。最后，前两名当面争夺16分：都分享（各8分），一人偷（他得16分），都偷（各−8分）。`,
+
 ymask:`你的面具`,yduo:`你的搭档`,ytrio:`你的三人组`,mph:`你的匿名消息……`,mskip:`无话可说`,msent:`消息已发送`,mnone:`（没有消息）`,mread:`你收到的消息`,
 kP:`🤝🏻 分享`,kG:`🔒 独占`,kV:`🗡️ 偷`,mshared:`选择了分享`,mkept:`选择了独占`,mrep:`只有2分：你们之前已经一起分享过……`,mnet:`人脉：+{v}`,mtot:`你的总分（保密）：{v}`,msea:`面具之海`,
 mfinT:`最后的面具落下`,mfinD:`{n} 当面争夺 {v} 分`,mfinC:`都分享：平分。一人偷：他全拿。都偷：各−8。`,
@@ -2539,7 +2539,7 @@ msk:`说服你的面具选择分享|给出一个关于你身份的真线索|给�
 msk1:`用一句话撩你的面具|约一次秘密约会|说一句大胆的赞美|描述你理想中的吻|承诺如果都分享就抱一下|写一句海盗式搭讪|坦白什么让你心动|悄悄说一个温柔的秘密`,
 msk2:`提出你最不正经的条件|坦白一个难以启齿的幻想|承诺如果都分享就来个火辣惩罚|毫无保留地描述你理想的夜晚|用爱来骂你的面具|提一个会让全场脸红的建议|爆一个床笫秘密|像成人电影里那样讨价还价`});
 GMSK('he',{n_msk:`המסכות`,d_msk:`זוגות סודיים במסכות: לחלוק או לשמור?`,
-r_msk:`בכל סבב אתם בזוג סודי עם מסכה ימית: שלחו לה הודעה אנונימית, ואז בחרו בסוד לחלוק או לשמור. אם שניכם חולקים, כל אחד מקבל 4 (2 אם כבר חלקתם יחד) והרשת שלכם גדלה: ‎+2, ‎+4, ‎+6… מהאדם השני השונה; לשמור נותן 4 אם השני חולק (לו 2), אחרת 2. בסוף, שני המובילים משחקים על 16 נקודות פנים אל פנים: שניהם חולקים (8 לכל אחד), אחד גונב (16 לו), שניהם גונבים (‎−8 לכל אחד).`,
+
 ymask:`המסכה שלך`,yduo:`הזוג שלך`,ytrio:`השלישייה שלך`,mph:`ההודעה האנונימית שלך…`,mskip:`אין מה להגיד`,msent:`ההודעה נשלחה`,mnone:`(אין הודעה)`,mread:`מה כתבו לך`,
 kP:`🤝🏻 לחלוק`,kG:`🔒 לשמור`,kV:`🗡️ לגנוב`,mshared:`חלק/ה`,mkept:`שמר/ה`,mrep:`רק 2: כבר חלקתם יחד…`,mnet:`רשת: ‎+{v}`,mtot:`הסכום שלך (סודי): {v}`,msea:`ים המסכות`,
 mfinT:`המסכה האחרונה נופלת`,mfinD:`{n} משחקים על {v} נקודות פנים אל פנים`,mfinC:`שניהם חולקים: מתחלקים. אחד גונב: לוקח הכול. שניהם גונבים: ‎−8 לכל אחד.`,
@@ -2550,7 +2550,7 @@ msk:`שכנעו את המסכה לחלוק|תנו רמז אמיתי מי אתם|
 msk1:`פתו את המסכה במשפט אחד|הציעו דייט סודי|תנו מחמאה נועזת|תארו את הנשיקה האידיאלית|הבטיחו חיבוק אם שניכם חולקים|כתבו משפט התחלה של פיראט|הודו במה שממיס אתכם|לחשו סוד רך`,
 msk2:`הציעו את ההצעה הכי לא צנועה|הודו בפנטזיה שאסור לספר|הבטיחו משימה לוהטת אם שניכם חולקים|תארו את הלילה האידיאלי בלי פילטר|העליבו את המסכה באהבה|הציעו משהו שיסמיק את כל הקבוצה|גלו סוד מחדר השינה|התמקחו כמו בסרט למבוגרים`});
 GMSK('pt',{n_msk:`As Máscaras`,d_msk:`Duplas secretas e mascaradas: dividir ou guardar?`,
-r_msk:`A cada rodada você forma uma dupla secreta com uma máscara marinha: mande uma mensagem anônima e escolha em segredo Dividir ou Guardar. Dividir os dois dá 4 a cada um (2 se vocês já dividiram juntos) e aumenta sua rede: +2, +4, +6… a partir da 2ª pessoa diferente; Guardar dá 4 se o outro divide (2 para ele), senão 2. No fim, os dois primeiros disputam 16 pontos cara a cara: os dois Dividem (8 cada), um só Rouba (16 para ele), os dois Roubam (−8 cada).`,
+
 ymask:`Sua máscara`,yduo:`Sua dupla`,ytrio:`Seu trio`,mph:`Sua mensagem anônima…`,mskip:`Nada a dizer`,msent:`Mensagem enviada`,mnone:`(sem mensagem)`,mread:`O que te escreveram`,
 kP:`🤝🏻 Dividir`,kG:`🔒 Guardar`,kV:`🗡️ Roubar`,mshared:`dividiu`,mkept:`guardou`,mrep:`Só 2: vocês já tinham dividido juntos…`,mnet:`rede: +{v}`,mtot:`Seu total (secreto): {v}`,msea:`O mar das máscaras`,
 mfinT:`Cai a última máscara`,mfinD:`{n} disputam {v} pontos cara a cara`,mfinC:`Os dois Dividem: reparte-se. Um só Rouba: leva tudo. Os dois Roubam: −8 cada.`,
@@ -2591,39 +2591,39 @@ GMX('pt',`Editar`,`Jure por algo precioso|Conte uma lembrança sem citar nomes|E
 `Confesse sua pior experiência na cama|Descreva sua fantasia em três palavras|Proponha um acordo sem roupa|Confesse o lugar mais louco onde já transou|Faça uma promessa da qual vai se arrepender amanhã|Escreva o pior sexting possível|Descreva seu brinquedo favorito sem dizer o nome|Solte o que nunca teve coragem de pedir`);
 /* Les Masques v2 : choix par partenaire, 🦈 réputation, habitude, liens connus (couples) */
 const GMK2=(l,o)=>Object.assign(GI18N[l].ui,o);
-GMK2('fr',{r_msk:`Chaque manche (4 à 6, nul ne sait combien), tu es masqué face à 1 ou 2 joueurs : écris un message anonyme, puis choisis en secret Partager ou Garder avec chacun. Partager à deux rapporte 4 (puis 3, puis 2 par habitude) et agrandit ton réseau (+2, +4, +6… dès la 2e personne) ; Garder rapporte 4 face à un partage (1 pour l'autre) ou 2, mais te colle un 🦈 visible de tous (−1 à la fin, −4 sur un vol final), sauf si l'autre en portait déjà un. Les deux premiers jouent 16 points : tous Partager 8 chacun, un seul Voler tout pour lui, tous Voler −8 chacun.`,
+GMK2('fr',{r_msk:`Écris un mot anonyme à quelqu'un, puis choisis : Partager ou Garder ? À deux, partager fait grandir ton réseau. Trahir rapporte, mais te marque d'un 🦈.`,
 mrep:`Habitude : vous aviez déjà partagé ensemble, ça rapporte moins.`,mfinC:`Tous Partager : on divise. Un seul Voler : il prend tout, moins 4 par 🦈. Tous Voler : −8 chacun.`,
 mshT:`A déjà gardé face à quelqu'un qui partageait`,mshD:`a déjà trahi quelqu'un qui partageait. Garder face à un 🦈 ne te marque pas.`,myshk:`Tu portes {v} 🦈 : −{v} à la fin.`,
 mtieM:`Lien connu : votre face-à-face vaut la moyenne de la manche.`,mtieT:`Liens connus`,mtieD:`Couple, coloc… : leur face-à-face vaut la moyenne de la manche et ils ne s'affrontent jamais en finale. Se connaître ne donne aucun avantage.`,mtieH:`Touche deux prénoms pour les lier (ou les délier).`,mtie0:`Aucun lien déclaré.`});
-GMK2('en',{r_msk:`Each round (4 to 6, nobody knows how many), you're masked against 1 or 2 players: write an anonymous message, then secretly choose Share or Keep with each. Sharing both ways gives 4 (then 3, then 2 out of habit) and grows your network (+2, +4, +6… from the 2nd person); Keeping gives 4 against a sharer (1 for them) or 2, but sticks a 🦈 on you that everyone sees (−1 at the end, −4 on a final steal), unless the other already wore one. The top two play for 16 points: both Share 8 each, one Steals it all, both Steal −8 each.`,
+GMK2('en',{r_msk:`Write someone an anonymous note, then choose: Share or Keep? Sharing together grows your network. Betrayal pays, but marks you with a 🦈.`,
 mrep:`Habit: you had already shared together, it pays less.`,mfinC:`Both Share: split it. One Steals: takes it all, minus 4 per 🦈. Both Steal: −8 each.`,
 mshT:`Has kept against someone who was sharing`,mshD:`has already betrayed someone who was sharing. Keeping against a 🦈 doesn't mark you.`,myshk:`You wear {v} 🦈: −{v} at the end.`,
 mtieM:`Known bond: your face-off is worth the round's average.`,mtieT:`Known bonds`,mtieD:`Couple, flatmates…: their face-off is worth the round's average and they never meet in the final. Knowing each other gives no edge.`,mtieH:`Tap two names to link them (or unlink).`,mtie0:`No bond declared.`});
-GMK2('es',{r_msk:`Cada ronda (de 4 a 6, nadie sabe cuántas) estás enmascarado frente a 1 o 2 jugadores: escribe un mensaje anónimo y elige en secreto Compartir o Guardar con cada uno. Compartir los dos da 4 (luego 3, luego 2 por costumbre) y amplía tu red (+2, +4, +6… desde la 2.ª persona); Guardar da 4 frente a quien comparte (1 para él) o 2, pero te pega un 🦈 que todos ven (−1 al final, −4 en un robo final), salvo si el otro ya llevaba uno. Los dos primeros se juegan 16 puntos: ambos Compartir 8 cada uno, uno solo Roba todo, ambos Roban −8 cada uno.`,
+GMK2('es',{r_msk:`Escribe una nota anónima y elige: ¿Compartir o Guardar? Compartir a dos amplía tu red. Traicionar da puntos, pero te marca con un 🦈.`,
 mrep:`Costumbre: ya habíais compartido juntos, da menos.`,mfinC:`Ambos Compartir: se reparte. Uno solo Roba: se lo lleva todo, menos 4 por 🦈. Ambos Roban: −8 cada uno.`,
 mshT:`Ya guardó frente a alguien que compartía`,mshD:`ya traicionó a alguien que compartía. Guardar frente a un 🦈 no te marca.`,myshk:`Llevas {v} 🦈: −{v} al final.`,
 mtieM:`Vínculo conocido: vuestro cara a cara vale la media de la ronda.`,mtieT:`Vínculos conocidos`,mtieD:`Pareja, compis de piso…: su cara a cara vale la media de la ronda y nunca se enfrentan en la final. Conocerse no da ventaja.`,mtieH:`Toca dos nombres para vincularlos (o desvincularlos).`,mtie0:`Ningún vínculo declarado.`});
-GMK2('it',{r_msk:`Ogni round (da 4 a 6, nessuno sa quanti) sei mascherato davanti a 1 o 2 giocatori: scrivi un messaggio anonimo, poi scegli in segreto Condividi o Tieni con ciascuno. Condividere in due dà 4 (poi 3, poi 2 per abitudine) e allarga la tua rete (+2, +4, +6… dalla 2ª persona); Tenere dà 4 contro chi condivide (1 a lui) o 2, ma ti appiccica uno 🦈 visibile a tutti (−1 alla fine, −4 su un furto finale), a meno che l'altro ne avesse già uno. I primi due si giocano 16 punti: entrambi Condividi 8 a testa, uno solo Ruba tutto, entrambi Rubano −8 a testa.`,
+GMK2('it',{r_msk:`Scrivi un messaggio anonimo, poi scegli: Condividere o Tenere? Condividere in due allarga la tua rete. Tradire rende, ma ti segna con uno 🦈.`,
 mrep:`Abitudine: avevate già condiviso insieme, rende meno.`,mfinC:`Entrambi Condividi: si divide. Uno solo Ruba: prende tutto, meno 4 per 🦈. Entrambi Rubano: −8 a testa.`,
 mshT:`Ha già tenuto contro qualcuno che condivideva`,mshD:`ha già tradito qualcuno che condivideva. Tenere contro uno 🦈 non ti marchia.`,myshk:`Porti {v} 🦈: −{v} alla fine.`,
 mtieM:`Legame noto: il vostro faccia a faccia vale la media del round.`,mtieT:`Legami noti`,mtieD:`Coppia, coinquilini…: il loro faccia a faccia vale la media del round e non si sfidano mai in finale. Conoscersi non dà vantaggi.`,mtieH:`Tocca due nomi per legarli (o slegarli).`,mtie0:`Nessun legame dichiarato.`});
-GMK2('de',{r_msk:`In jeder Runde (4 bis 6, niemand weiß wie viele) stehst du maskiert 1 oder 2 Leuten gegenüber: schreib eine anonyme Nachricht und wähle dann geheim Teilen oder Behalten, für jede Person. Beidseitiges Teilen bringt 4 (dann 3, dann 2 aus Gewohnheit) und vergrößert dein Netz (+2, +4, +6… ab der 2. Person); Behalten bringt 4 gegen jemanden, der teilt (1 für ihn), sonst 2, verpasst dir aber einen für alle sichtbaren 🦈 (−1 am Ende, −4 bei einem Diebstahl im Finale), außer der andere trug schon einen. Die zwei Besten spielen um 16 Punkte: beide Teilen je 8, einer Stiehlt alles, beide Stehlen je −8.`,
+GMK2('de',{r_msk:`Schreib jemandem anonym und wähle: Teilen oder Behalten? Zu zweit teilen vergrößert dein Netz. Verrat lohnt sich, markiert dich aber mit einem 🦈.`,
 mrep:`Gewohnheit: ihr hattet schon zusammen geteilt, das bringt weniger.`,mfinC:`Beide Teilen: wird geteilt. Einer Stiehlt: nimmt alles, minus 4 pro 🦈. Beide Stehlen: je −8.`,
 mshT:`Hat schon gegen jemanden behalten, der teilte`,mshD:`hat schon jemanden verraten, der teilte. Behalten gegen einen 🦈 markiert dich nicht.`,myshk:`Du trägst {v} 🦈: −{v} am Ende.`,
 mtieM:`Bekannte Verbindung: euer Duell zählt den Rundendurchschnitt.`,mtieT:`Bekannte Verbindungen`,mtieD:`Paar, WG…: ihr Duell zählt den Rundendurchschnitt und sie treffen sich nie im Finale. Sich zu kennen bringt keinen Vorteil.`,mtieH:`Tippe zwei Namen an, um sie zu verbinden (oder zu lösen).`,mtie0:`Keine Verbindung angegeben.`});
-GMK2('ru',{r_msk:`Каждый раунд (от 4 до 6, никто не знает сколько) ты в маске против 1 или 2 игроков: напиши анонимное сообщение, затем тайно выбери Делиться или Оставить — с каждым. Взаимный обмен даёт 4 (потом 3, потом 2 по привычке) и расширяет твою сеть (+2, +4, +6… со 2-го человека); Оставить даёт 4 против делящегося (ему 1) или 2, но вешает на тебя 🦈, видимую всем (−1 в конце, −4 при краже в финале), если только у другого её уже не было. Двое лучших играют на 16 очков: оба Делятся — по 8, один Крадёт — всё ему, оба Крадут — по −8.`,
+GMK2('ru',{r_msk:`Напиши кому-то анонимно и выбери: Поделиться или Оставить? Делясь вдвоём, вы расширяете сеть. Предательство выгодно, но метит тебя 🦈.`,
 mrep:`Привычка: вы уже делились вместе, это приносит меньше.`,mfinC:`Оба Делятся: пополам. Один Крадёт: забирает всё, минус 4 за каждую 🦈. Оба Крадут: по −8.`,
 mshT:`Уже оставлял(а) себе против того, кто делился`,mshD:`уже предал(а) того, кто делился. Оставить против 🦈 — не помечает тебя.`,myshk:`На тебе {v} 🦈: −{v} в конце.`,
 mtieM:`Известная связь: ваша дуэль стоит среднего за раунд.`,mtieT:`Известные связи`,mtieD:`Пара, соседи…: их дуэль стоит среднего за раунд, и в финале они не встречаются. Знакомство не даёт преимущества.`,mtieH:`Нажми два имени, чтобы связать их (или развязать).`,mtie0:`Связей нет.`});
-GMK2('zh',{r_msk:`每轮（4到6轮，没人知道几轮）你戴着面具面对1或2名玩家：写一条匿名消息，然后对每个人秘密选择分享或独占。双方分享各得4分（之后3分、再之后2分，习惯了），并扩大你的人脉（从第2个人起+2、+4、+6…）；独占对分享者得4分（对方1分），否则2分，但会被贴上人人可见的🦈（结束时−1，决赛偷窃−4），除非对方已经有🦈。前两名争夺16分：都分享各8分，一人偷全归他，都偷各−8。`,
+GMK2('zh',{r_msk:`给某人写匿名留言，然后选择：分享还是独占？双方分享能扩大人脉；背叛有利可图，但会留下🦈标记。`,
 mrep:`习惯了：你们已经一起分享过，得分变少。`,mfinC:`都分享：平分。一人偷：全拿，每个🦈减4。都偷：各−8。`,
 mshT:`曾对分享者选择独占`,mshD:`曾背叛过分享的人。对🦈独占不会给你打标记。`,myshk:`你带着{v}个🦈：结束时−{v}。`,
 mtieM:`已知关系：你们的对决按本轮平均分计算。`,mtieT:`已知关系`,mtieD:`情侣、室友……：他们的对决按本轮平均分计算，决赛中也不会相遇。彼此认识没有任何优势。`,mtieH:`点两个名字把他们连起来（或解开）。`,mtie0:`没有声明的关系。`});
-GMK2('he',{r_msk:`בכל סבב (4 עד 6, אף אחד לא יודע כמה) את/ה במסכה מול 1 או 2 שחקנים: כתבו הודעה אנונימית, ואז בחרו בסוד לחלוק או לשמור — מול כל אחד. חלוקה הדדית שווה 4 (אחר כך 3, ואז 2 מתוך הרגל) ומרחיבה את הרשת (+2, +4, +6… מהאדם השני); שמירה שווה 4 מול מי שחולק (לו 1) או 2, אבל מדביקה לך 🦈 שכולם רואים (−1 בסוף, −4 בגניבה בגמר), אלא אם לשני כבר היה אחד. שני הראשונים משחקים על 16 נקודות: שניהם חולקים — 8 לכל אחד, אחד גונב — הכול שלו, שניהם גונבים — ‎−8 לכל אחד.`,
+GMK2('he',{r_msk:`כותבים למישהו פתק אנונימי ואז בוחרים: לחלוק או לשמור? לחלוק יחד מגדיל את הרשת. בגידה משתלמת, אבל מסמנת אותך ב-🦈.`,
 mrep:`הרגל: כבר חלקתם יחד, זה שווה פחות.`,mfinC:`שניהם חולקים: מתחלקים. אחד גונב: לוקח הכול, פחות 4 לכל 🦈. שניהם גונבים: ‎−8 לכל אחד.`,
 mshT:`כבר שמר/ה מול מישהו שחלק`,mshD:`כבר בגד/ה במישהו שחלק. שמירה מול 🦈 לא מסמנת אותך.`,myshk:`יש עליך {v} 🦈: ‎−{v} בסוף.`,
 mtieM:`קשר ידוע: הדו־קרב שלכם שווה את ממוצע הסבב.`,mtieT:`קשרים ידועים`,mtieD:`זוג, שותפים לדירה…: הדו־קרב שלהם שווה את ממוצע הסבב והם אף פעם לא נפגשים בגמר. היכרות לא נותנת יתרון.`,mtieH:`הקישו על שני שמות כדי לקשר (או לנתק).`,mtie0:`לא הוצהר קשר.`});
-GMK2('pt',{r_msk:`Em cada rodada (de 4 a 6, ninguém sabe quantas) você está mascarado diante de 1 ou 2 jogadores: escreva uma mensagem anônima e escolha em segredo Dividir ou Guardar com cada um. Dividir dos dois lados dá 4 (depois 3, depois 2 por costume) e aumenta sua rede (+2, +4, +6… a partir da 2ª pessoa); Guardar dá 4 contra quem divide (1 para ele) ou 2, mas cola em você um 🦈 que todos veem (−1 no fim, −4 num roubo final), a menos que o outro já tivesse um. Os dois primeiros disputam 16 pontos: ambos Dividir 8 cada, um só Rouba tudo, ambos Roubam −8 cada.`,
+GMK2('pt',{r_msk:`Escreva um bilhete anônimo e escolha: Dividir ou Guardar? Dividir a dois aumenta sua rede. Trair rende, mas marca você com um 🦈.`,
 mrep:`Costume: vocês já tinham dividido juntos, rende menos.`,mfinC:`Ambos Dividir: divide-se. Um só Rouba: leva tudo, menos 4 por 🦈. Ambos Roubam: −8 cada.`,
 mshT:`Já guardou contra alguém que dividia`,mshD:`já traiu alguém que dividia. Guardar contra um 🦈 não te marca.`,myshk:`Você carrega {v} 🦈: −{v} no fim.`,
 mtieM:`Laço conhecido: o seu frente a frente vale a média da rodada.`,mtieT:`Laços conhecidos`,mtieD:`Casal, colegas de casa…: o frente a frente deles vale a média da rodada e eles nunca se enfrentam na final. Se conhecer não dá vantagem.`,mtieH:`Toque em dois nomes para ligá-los (ou desligar).`,mtie0:`Nenhum laço declarado.`});
@@ -3185,7 +3185,7 @@ bot2:`Um lugar maluco onde você transou|Uma primeira vez memorável|Uma fantasi
 /* 🧭 La Chaîne des Phares : textes */
 const GCH=(l,o)=>Object.assign(GI18N[l].ui,o);
 GCH('fr',{n_chn:`La Chaîne des Phares`,d_chn:`Passez le bon chenal… sans savoir qui le brouille`,
-r_chn:`Chaque vague, un capitaine reçoit en secret le bon chenal (🐚 ⭐ 🌙 🐋) et le transmet en privé au gardien de son choix, qui le relaie à son tour : le dernier guide le navire. Parmi vous se cache 1 Naufrageur (2 dès 6 joueurs) qui peut changer le chenal : s'ils coulent assez de navires (compteur 💥), les Naufrageurs gagnent. Entre les vagues, débattez dans le chat et votez pour mettre un suspect aux fers (ce qu'il reçoit et transmet devient public) ; à la fin, chacun accuse en secret : +2 par Naufrageur démasqué.`,
+r_chn:`Faites passer le bon chenal de main en main jusqu'au navire. Mais un Naufrageur peut le changer en route : débattez, votez, démasquez !`,
 chN:`Naufrageur`,chC:`Gardien de phare`,chSkT:`Les Naufrageurs gagnent à {v} navires coulés`,chWaitC:`{n} est capitaine : la passe part…`,chWait:`{n} relaie la passe…`,
 chCap:`Le bon chenal :`,chGot:`On t'a transmis :`,chNtip:`Tu peux changer le chenal… ou le garder pour rester crédible.`,chPass:`Quel chenal transmets-tu ?`,chPilot:`Tu guides le navire : quel chenal ?`,chTo:`À qui ?`,chSail:`Lever l'ancre`,
 chOk:`Le navire est arrivé !`,chKo:`Le navire a coulé !`,chTr:`bon chenal`,chF:`chenal pris`,chVote:`Mettre quelqu'un aux fers ?`,chVoteD:`Il faut la majorité. Ses relais deviendront publics.`,chFree:`Personne (libérer)`,chNone:`Personne`,chNoneS:`personne`,
@@ -3195,7 +3195,7 @@ tu_chn1:`{a} est capitaine : il reçoit le bon chenal ⭐ et le passe en secret 
 tu_chn3:`Le dernier relais guide le navire : mauvais chenal, il coule. Tous voient la route, personne ne voit ce que les autres ont passé.`,tu_chn4:`Débattez, puis votez : le suspect est mis aux fers ⛓️ et ce qu'il passe devient public.`,
 tu_chn5:`À la fin, accusez en secret : +2 par Naufrageur démasqué. Mais assez de navires coulés, et ce sont eux qui gagnent.`});
 GCH('en',{n_chn:`The Lighthouse Chain`,d_chn:`Pass on the right channel… without knowing who scrambles it`,
-r_chn:`Each wave, a captain secretly gets the right channel (🐚 ⭐ 🌙 🐋) and privately passes it to a keeper of their choice, who relays it in turn: the last one steers the ship. Hidden among you is 1 Wrecker (2 from 6 players) who can change the channel: if enough ships sink (💥 counter), the Wreckers win. Between waves, debate in the chat and vote to put a suspect in irons (what they receive and pass becomes public); at the end, everyone accuses in secret: +2 per Wrecker unmasked.`,
+r_chn:`Pass the right channel from hand to hand to the ship. But a Wrecker may change it on the way: debate, vote, unmask!`,
 chN:`Wrecker`,chC:`Lighthouse keeper`,chSkT:`The Wreckers win at {v} sunk ships`,chWaitC:`{n} is captain: the channel sets off…`,chWait:`{n} is relaying the channel…`,
 chCap:`The right channel:`,chGot:`You were passed:`,chNtip:`You can change the channel… or keep it to stay believable.`,chPass:`Which channel do you pass on?`,chPilot:`You steer the ship: which channel?`,chTo:`To whom?`,chSail:`Weigh anchor`,
 chOk:`The ship made it!`,chKo:`The ship sank!`,chTr:`right channel`,chF:`channel taken`,chVote:`Put someone in irons?`,chVoteD:`It takes a majority. Their relays will become public.`,chFree:`Nobody (release)`,chNone:`Nobody`,chNoneS:`nobody`,
@@ -3205,7 +3205,7 @@ tu_chn1:`{a} is captain: they get the right channel ⭐ and secretly pass it to 
 tu_chn3:`The last relay steers the ship: wrong channel, it sinks. Everyone sees the route, nobody sees what the others passed.`,tu_chn4:`Debate, then vote: the suspect is put in irons ⛓️ and what they pass becomes public.`,
 tu_chn5:`At the end, accuse in secret: +2 per Wrecker unmasked. But enough sunk ships, and they win.`});
 GCH('es',{n_chn:`La Cadena de Faros`,d_chn:`Pasad el canal correcto… sin saber quién lo enreda`,
-r_chn:`Cada ola, un capitán recibe en secreto el canal correcto (🐚 ⭐ 🌙 🐋) y lo pasa en privado al farero que elija, que lo releva a su vez: el último guía el barco. Entre vosotros se esconde 1 Naufragador (2 desde 6 jugadores) que puede cambiar el canal: si se hunden bastantes barcos (contador 💥), ganan los Naufragadores. Entre olas, debatid en el chat y votad para encadenar a un sospechoso (lo que recibe y pasa se vuelve público); al final, cada uno acusa en secreto: +2 por Naufragador desenmascarado.`,
+r_chn:`Pasad el canal correcto de mano en mano hasta el barco. Pero alguien que hunde barcos puede cambiarlo: ¡debatid, votad, desenmascarad!`,
 chN:`Naufragador`,chC:`Farero`,chSkT:`Los Naufragadores ganan con {v} barcos hundidos`,chWaitC:`{n} es capitán: el canal sale…`,chWait:`{n} releva el canal…`,
 chCap:`El canal correcto:`,chGot:`Te han pasado:`,chNtip:`Puedes cambiar el canal… o mantenerlo para seguir siendo creíble.`,chPass:`¿Qué canal pasas?`,chPilot:`Guías el barco: ¿qué canal?`,chTo:`¿A quién?`,chSail:`Levar anclas`,
 chOk:`¡El barco ha llegado!`,chKo:`¡El barco se ha hundido!`,chTr:`canal correcto`,chF:`canal tomado`,chVote:`¿Encadenar a alguien?`,chVoteD:`Hace falta mayoría. Sus relevos serán públicos.`,chFree:`Nadie (liberar)`,chNone:`Nadie`,chNoneS:`nadie`,
@@ -3215,7 +3215,7 @@ tu_chn1:`{a} es capitán: recibe el canal correcto ⭐ y se lo pasa en secreto a
 tu_chn3:`El último relevo guía el barco: canal equivocado, se hunde. Todos ven la ruta, nadie ve lo que pasaron los demás.`,tu_chn4:`Debatid y votad: el sospechoso queda encadenado ⛓️ y lo que pasa se vuelve público.`,
 tu_chn5:`Al final, acusad en secreto: +2 por Naufragador desenmascarado. Pero con bastantes barcos hundidos, ganan ellos.`});
 GCH('it',{n_chn:`La Catena dei Fari`,d_chn:`Passate il canale giusto… senza sapere chi lo confonde`,
-r_chn:`A ogni ondata, un capitano riceve in segreto il canale giusto (🐚 ⭐ 🌙 🐋) e lo passa in privato al guardiano che vuole, che lo inoltra a sua volta: l'ultimo guida la nave. Tra voi si nasconde 1 Naufragatore (2 da 6 giocatori) che può cambiare il canale: se affondano abbastanza navi (contatore 💥), vincono i Naufragatori. Tra un'ondata e l'altra, discutete in chat e votate per mettere ai ferri un sospettato (ciò che riceve e passa diventa pubblico); alla fine ognuno accusa in segreto: +2 per Naufragatore smascherato.`,
+r_chn:`Passatevi il canale giusto di mano in mano fino alla nave. Ma un Affondatore può cambiarlo: discutete, votate, smascherate!`,
 chN:`Naufragatore`,chC:`Guardiano del faro`,chSkT:`I Naufragatori vincono con {v} navi affondate`,chWaitC:`{n} è capitano: il canale parte…`,chWait:`{n} inoltra il canale…`,
 chCap:`Il canale giusto:`,chGot:`Ti hanno passato:`,chNtip:`Puoi cambiare il canale… o tenerlo per restare credibile.`,chPass:`Che canale passi?`,chPilot:`Guidi la nave: quale canale?`,chTo:`A chi?`,chSail:`Salpare`,
 chOk:`La nave è arrivata!`,chKo:`La nave è affondata!`,chTr:`canale giusto`,chF:`canale preso`,chVote:`Mettere qualcuno ai ferri?`,chVoteD:`Serve la maggioranza. I suoi passaggi diventeranno pubblici.`,chFree:`Nessuno (liberare)`,chNone:`Nessuno`,chNoneS:`nessuno`,
@@ -3225,7 +3225,7 @@ tu_chn1:`{a} è capitano: riceve il canale giusto ⭐ e lo passa in segreto a {b
 tu_chn3:`L'ultimo passaggio guida la nave: canale sbagliato, affonda. Tutti vedono la rotta, nessuno vede cosa hanno passato gli altri.`,tu_chn4:`Discutete, poi votate: il sospettato finisce ai ferri ⛓️ e ciò che passa diventa pubblico.`,
 tu_chn5:`Alla fine accusate in segreto: +2 per Naufragatore smascherato. Ma con abbastanza navi affondate, vincono loro.`});
 GCH('de',{n_chn:`Die Leuchtturmkette`,d_chn:`Gebt die richtige Fahrrinne weiter… ohne zu wissen, wer sie verfälscht`,
-r_chn:`In jeder Welle erhält ein Kapitän geheim die richtige Fahrrinne (🐚 ⭐ 🌙 🐋) und gibt sie privat an einen Wärter seiner Wahl weiter, der sie wiederum weiterreicht: der Letzte steuert das Schiff. Unter euch versteckt sich 1 Strandräuber (2 ab 6 Leuten), der die Rinne ändern kann: sinken genug Schiffe (Zähler 💥), gewinnen die Strandräuber. Zwischen den Wellen diskutiert im Chat und stimmt ab, wen ihr in Ketten legt (was er erhält und weitergibt, wird öffentlich); am Ende klagt jeder geheim an: +2 pro entlarvtem Strandräuber.`,
+r_chn:`Gebt die richtige Fahrrinne von Hand zu Hand bis zum Schiff. Doch ein Strandräuber kann sie ändern: Debattiert, stimmt ab, entlarvt!`,
 chN:`Strandräuber`,chC:`Leuchtturmwärter`,chSkT:`Die Strandräuber gewinnen bei {v} gesunkenen Schiffen`,chWaitC:`{n} ist Kapitän: die Rinne geht los…`,chWait:`{n} gibt die Rinne weiter…`,
 chCap:`Die richtige Rinne:`,chGot:`Du hast erhalten:`,chNtip:`Du kannst die Rinne ändern… oder sie behalten, um glaubwürdig zu bleiben.`,chPass:`Welche Rinne gibst du weiter?`,chPilot:`Du steuerst das Schiff: welche Rinne?`,chTo:`An wen?`,chSail:`Anker lichten`,
 chOk:`Das Schiff ist angekommen!`,chKo:`Das Schiff ist gesunken!`,chTr:`richtige Rinne`,chF:`genommene Rinne`,chVote:`Jemanden in Ketten legen?`,chVoteD:`Es braucht eine Mehrheit. Seine Weitergaben werden öffentlich.`,chFree:`Niemand (freilassen)`,chNone:`Niemand`,chNoneS:`niemand`,
@@ -3235,7 +3235,7 @@ tu_chn1:`{a} ist Kapitän: er erhält die richtige Rinne ⭐ und gibt sie geheim
 tu_chn3:`Der Letzte steuert das Schiff: falsche Rinne, es sinkt. Alle sehen die Route, niemand sieht, was die anderen weitergegeben haben.`,tu_chn4:`Diskutiert, dann stimmt ab: der Verdächtige kommt in Ketten ⛓️ und was er weitergibt, wird öffentlich.`,
 tu_chn5:`Am Ende klagt ihr geheim an: +2 pro entlarvtem Strandräuber. Aber sinken genug Schiffe, gewinnen sie.`});
 GCH('ru',{n_chn:`Цепь маяков`,d_chn:`Передайте верный фарватер… не зная, кто его путает`,
-r_chn:`Каждую волну капитан тайно получает верный фарватер (🐚 ⭐ 🌙 🐋) и лично передаёт его выбранному смотрителю, а тот — дальше: последний ведёт корабль. Среди вас прячется 1 Мародёр (2 — от 6 игроков), который может подменить фарватер: если затонет достаточно кораблей (счётчик 💥), Мародёры побеждают. Между волнами спорьте в чате и голосуйте, кого заковать в кандалы (всё, что он получает и передаёт, становится публичным); в конце каждый тайно обвиняет: +2 за каждого разоблачённого Мародёра.`,
+r_chn:`Передавайте верный фарватер из рук в руки до корабля. Но Губитель может подменить его: спорьте, голосуйте, разоблачайте!`,
 chN:`Мародёр`,chC:`Смотритель маяка`,chSkT:`Мародёры побеждают при {v} затонувших кораблях`,chWaitC:`{n} — капитан: фарватер отправляется…`,chWait:`{n} передаёт фарватер…`,
 chCap:`Верный фарватер:`,chGot:`Тебе передали:`,chNtip:`Можно подменить фарватер… или оставить, чтобы не вызвать подозрений.`,chPass:`Какой фарватер передаёшь?`,chPilot:`Ты ведёшь корабль: какой фарватер?`,chTo:`Кому?`,chSail:`Поднять якорь`,
 chOk:`Корабль дошёл!`,chKo:`Корабль затонул!`,chTr:`верный фарватер`,chF:`выбранный фарватер`,chVote:`Заковать кого-нибудь?`,chVoteD:`Нужно большинство. Его передачи станут публичными.`,chFree:`Никого (освободить)`,chNone:`Никого`,chNoneS:`никого`,
@@ -3245,7 +3245,7 @@ tu_chn1:`{a} — капитан: получает верный фарватер 
 tu_chn3:`Последний ведёт корабль: неверный фарватер — и он тонет. Маршрут видят все, а что передали другие — никто.`,tu_chn4:`Спорьте и голосуйте: подозреваемого заковывают ⛓️, и всё, что он передаёт, становится публичным.`,
 tu_chn5:`В конце обвиняйте тайно: +2 за каждого разоблачённого Мародёра. Но если кораблей затонет достаточно, побеждают они.`});
 GCH('zh',{n_chn:`灯塔之链`,d_chn:`传出正确的航道……却不知道是谁在捣乱`,
-r_chn:`每一波，船长秘密得知正确航道（🐚 ⭐ 🌙 🐋），私下传给自己选的守塔人，再由他继续传下去：最后一人为船掌舵。你们之中藏着1名破船者（6人起为2名），他可以改动航道：沉船达到一定数量（见💥计数），破船者获胜。每波之间在聊天里讨论，并投票给嫌疑人戴上镣铐（他收到和传出的内容都会公开）；最后每人秘密指认：每揪出一名破船者+2。`,
+r_chn:`把正确航道一手一手传到船上。但其中的沉船者可能会篡改：讨论、投票、揪出来！`,
 chN:`破船者`,chC:`守塔人`,chSkT:`沉船达到{v}艘时破船者获胜`,chWaitC:`{n}是船长：航道出发了……`,chWait:`{n}正在传递航道……`,
 chCap:`正确航道：`,chGot:`你收到的是：`,chNtip:`你可以改动航道……也可以照传以保持可信。`,chPass:`你要传出哪条航道？`,chPilot:`你来掌舵：走哪条航道？`,chTo:`传给谁？`,chSail:`起锚`,
 chOk:`船到港了！`,chKo:`船沉了！`,chTr:`正确航道`,chF:`实际航道`,chVote:`要给谁戴上镣铐吗？`,chVoteD:`需要过半数。他的传递将会公开。`,chFree:`不选（释放）`,chNone:`不选`,chNoneS:`不选`,
@@ -3255,7 +3255,7 @@ tu_chn1:`{a}是船长：他得知正确航道⭐，并秘密传给{b}。`,tu_chn
 tu_chn3:`最后一人掌舵：航道错了，船就沉。大家都看得到路线，却看不到别人传了什么。`,tu_chn4:`讨论后投票：嫌疑人被戴上镣铐⛓️，他传出的内容会公开。`,
 tu_chn5:`最后秘密指认：每揪出一名破船者+2。但沉船够多的话，就是他们赢。`});
 GCH('he',{n_chn:`שרשרת המגדלורים`,d_chn:`העבירו את הנתיב הנכון… בלי לדעת מי משבש אותו`,
-r_chn:`בכל גל, רב החובל מקבל בסוד את הנתיב הנכון (🐚 ⭐ 🌙 🐋) ומעביר אותו בפרטי לשומר שהוא בוחר, וזה מעביר הלאה: האחרון מנווט את הספינה. ביניכם מסתתר מטביע 1 (2 החל מ־6 שחקנים) שיכול לשנות את הנתיב: אם טובעות מספיק ספינות (מונה 💥), המטביעים מנצחים. בין הגלים התווכחו בצ׳אט והצביעו מי נכבל באזיקים (מה שהוא מקבל ומעביר נהיה גלוי); בסוף כל אחד מאשים בסוד: ‎+2 על כל מטביע שנחשף.`,
+r_chn:`מעבירים את התעלה הנכונה מיד ליד עד הספינה. אבל מטביע אחד עלול לשנות אותה בדרך: מתווכחים, מצביעים, חושפים!`,
 chN:`מטביע`,chC:`שומר מגדלור`,chSkT:`המטביעים מנצחים ב־{v} ספינות טבועות`,chWaitC:`{n} רב החובל: הנתיב יוצא לדרך…`,chWait:`{n} מעביר את הנתיב…`,
 chCap:`הנתיב הנכון:`,chGot:`העבירו לך:`,chNtip:`אפשר לשנות את הנתיב… או להשאיר אותו כדי להישאר אמין.`,chPass:`איזה נתיב להעביר?`,chPilot:`אתה מנווט את הספינה: איזה נתיב?`,chTo:`למי?`,chSail:`להרים עוגן`,
 chOk:`הספינה הגיעה!`,chKo:`הספינה טבעה!`,chTr:`נתיב נכון`,chF:`נתיב שנבחר`,chVote:`לכבול מישהו?`,chVoteD:`צריך רוב. ההעברות שלו ייחשפו.`,chFree:`אף אחד (לשחרר)`,chNone:`אף אחד`,chNoneS:`אף אחד`,
@@ -3265,7 +3265,7 @@ tu_chn1:`{a} רב החובל: הוא מקבל את הנתיב הנכון ⭐ ו�
 tu_chn3:`האחרון מנווט את הספינה: נתיב שגוי, והיא טובעת. כולם רואים את המסלול, אף אחד לא רואה מה האחרים העבירו.`,tu_chn4:`התווכחו ואז הצביעו: החשוד נכבל ⛓️ ומה שהוא מעביר נהיה גלוי.`,
 tu_chn5:`בסוף האשימו בסוד: ‎+2 על כל מטביע שנחשף. אבל אם טבעו מספיק ספינות, הם מנצחים.`});
 GCH('pt',{n_chn:`A Corrente de Faróis`,d_chn:`Passem o canal certo… sem saber quem o embaralha`,
-r_chn:`A cada onda, um capitão recebe em segredo o canal certo (🐚 ⭐ 🌙 🐋) e o passa no privado para o faroleiro que quiser, que o repassa por sua vez: o último guia o navio. Entre vocês se esconde 1 Naufragador (2 a partir de 6 jogadores) que pode mudar o canal: se afundarem navios suficientes (contador 💥), os Naufragadores vencem. Entre as ondas, debatam no chat e votem para acorrentar um suspeito (o que ele recebe e passa fica público); no fim, cada um acusa em segredo: +2 por Naufragador desmascarado.`,
+r_chn:`Passem o canal certo de mão em mão até o navio. Mas um Naufragador pode trocá-lo no caminho: debatam, votem, desmascarem!`,
 chN:`Naufragador`,chC:`Faroleiro`,chSkT:`Os Naufragadores vencem com {v} navios afundados`,chWaitC:`{n} é capitão: o canal está saindo…`,chWait:`{n} está repassando o canal…`,
 chCap:`O canal certo:`,chGot:`Passaram para você:`,chNtip:`Você pode mudar o canal… ou mantê-lo para continuar confiável.`,chPass:`Que canal você passa?`,chPilot:`Você guia o navio: qual canal?`,chTo:`Para quem?`,chSail:`Levantar âncora`,
 chOk:`O navio chegou!`,chKo:`O navio afundou!`,chTr:`canal certo`,chF:`canal tomado`,chVote:`Acorrentar alguém?`,chVoteD:`É preciso maioria. Os repasses dele ficarão públicos.`,chFree:`Ninguém (soltar)`,chNone:`Ninguém`,chNoneS:`ninguém`,
@@ -3276,7 +3276,7 @@ tu_chn3:`O último repasse guia o navio: canal errado, ele afunda. Todos veem a 
 tu_chn5:`No fim, acusem em segredo: +2 por Naufragador desmascarado. Mas com navios afundados suficientes, eles vencem.`});
 /* 🐙 Le Mimétique : textes */
 GCH('fr',{n_mim:`Le Mimétique`,d_mim:`Plongée dans le noir : quelqu'un imite les autres`,
-r_mim:`Grotte sous-marine, en temps réel : touche un point pour y nager, ta lampe n'éclaire qu'autour de toi. Ramassez les perles de votre couleur pour atteindre l'objectif. Caché parmi vous, 1 Mimétique (2 dès 7 joueurs) peut prendre l'apparence de quelqu'un et voler ses perles : 3 vols (4 dès 7) ou la fin du temps, et les Mimétiques gagnent. Retenez qui était où, remontez pour débattre et votez : la personne désignée révèle son rôle.`,
+r_mim:`Nagez dans le noir et ramassez les perles de votre couleur. Un Mimétique prend l'apparence des autres pour voler : retenez qui était où, puis votez !`,
 miCrew:`Équipage`,miMim:`Mimétique`,miOut:`Démasqué`,miHint:`Touche un point pour y nager · ramasse les perles de ta couleur`,miHintM:`Touche un point pour nager · 🎭 imite quelqu'un pour voler ses perles`,
 miGoalT:`Perles annoncées / objectif · ✓ = vraiment dans le filet au dernier débat`,miMine:`ramassées`,miStolen:`volées`,miMask:`Imiter`,miMaskQ:`Prendre l'apparence de…`,miAs:`en {n}`,
 miCall:`Débat`,miCallAsk:`Remonter et ouvrir un débat ? Il en reste {v} pour toute la partie.`,miThefts:`vols`,miStole:`volée`,
@@ -3293,7 +3293,7 @@ tu_mim4:`Mais {b} était avec {a}, à l'autre bout ! Quelqu'un l'imitait. Souven
 tu_mim5:`📯 Remontez pour débattre (nombre limité) et votez en secret, en changeant d'avis si besoin : la personne désignée révèle son rôle. Mimétique : ses pouvoirs s'éteignent. Erreur : l'équipage perd du temps.`,
 tu_mim6:`L'équipage gagne à l'objectif, ou en démasquant tous les Mimétiques. Les Mimétiques gagnent après assez de vols, ou si le temps s'écoule.`});
 GCH('en',{n_mim:`The Mimic`,d_mim:`A dive in the dark: someone is imitating the others`,
-r_mim:`An underwater cave, in real time: tap a point to swim there; your lamp only lights up around you. Collect pearls of your own colour to reach the goal. Hidden among you, 1 Mimic (2 from 7 players) can take someone's appearance and steal their pearls: 3 thefts (4 from 7 players) or time running out, and the Mimics win. Remember who was where, surface to debate and vote: the chosen person reveals their role.`,
+r_mim:`Swim in the dark and collect pearls of your colour. A Mimic copies others to steal: remember who was where, then vote!`,
 miCrew:`Crew`,miMim:`Mimic`,miOut:`Unmasked`,miHint:`Tap a point to swim there · collect pearls of your colour`,miHintM:`Tap a point to swim · 🎭 imitate someone to steal their pearls`,
 miGoalT:`Pearls announced / goal · ✓ = really in the net at the last debate`,miMine:`collected`,miStolen:`stolen`,miMask:`Imitate`,miMaskQ:`Take the appearance of…`,miAs:`as {n}`,
 miCall:`Debate`,miCallAsk:`Surface and open a debate? {v} left for the whole game.`,miThefts:`thefts`,miStole:`stolen`,
@@ -3310,7 +3310,7 @@ tu_mim4:`But {b} was with {a}, at the other end! Someone was imitating them. Rem
 tu_mim5:`📯 Surface to debate (limited number) and vote in secret, changing your mind if needed: the chosen person reveals their role. A Mimic loses their powers. A mistake costs the crew time.`,
 tu_mim6:`The crew wins by reaching the goal, or by unmasking every Mimic. The Mimics win after enough thefts, or when time runs out.`});
 GCH('es',{n_mim:`El Mimético`,d_mim:`Buceo a oscuras: alguien imita a los demás`,
-r_mim:`Una cueva submarina, en tiempo real: toca un punto para nadar hasta allí; tu linterna solo alumbra a tu alrededor. Recoged las perlas de vuestro color para alcanzar el objetivo. Escondido entre vosotros, 1 Mimético (2 desde 7 jugadores) puede tomar la apariencia de alguien y robar sus perlas: con 3 robos (4 desde 7) o al acabarse el tiempo, ganan los Miméticos. Recordad quién estaba dónde, subid a debatir y votad: la persona elegida revela su rol.`,
+r_mim:`Nadad a oscuras y recoged las perlas de vuestro color. Un Mimético copia a los demás para robar: ¡recordad quién estaba dónde y votad!`,
 miCrew:`Tripulación`,miMim:`Mimético`,miOut:`Desenmascarado`,miHint:`Toca un punto para nadar · recoge las perlas de tu color`,miHintM:`Toca un punto para nadar · 🎭 imita a alguien para robar sus perlas`,
 miGoalT:`Perlas anunciadas / objetivo · ✓ = realmente en la red en el último debate`,miMine:`recogidas`,miStolen:`robadas`,miMask:`Imitar`,miMaskQ:`Tomar la apariencia de…`,miAs:`como {n}`,
 miCall:`Debate`,miCallAsk:`¿Subir y abrir un debate? Quedan {v} para toda la partida.`,miThefts:`robos`,miStole:`robada`,
@@ -3327,7 +3327,7 @@ tu_mim4:`¡Pero {b} estaba con {a}, en la otra punta! Alguien lo imitaba. Record
 tu_mim5:`📯 Subid a debatir (número limitado) y votad en secreto, cambiando de opinión si hace falta: la persona elegida revela su rol. Un Mimético pierde sus poderes. Un error le cuesta tiempo a la tripulación.`,
 tu_mim6:`La tripulación gana al alcanzar el objetivo, o desenmascarando a todos los Miméticos. Los Miméticos ganan tras suficientes robos, o si se acaba el tiempo.`});
 GCH('it',{n_mim:`Il Mimetico`,d_mim:`Un'immersione al buio: qualcuno imita gli altri`,
-r_mim:`Una grotta sottomarina, in tempo reale: tocca un punto per nuotarci; la tua lampada illumina solo intorno a te. Raccogliete le perle del vostro colore per raggiungere l'obiettivo. Nascosto tra voi, 1 Mimetico (2 da 7 giocatori) può prendere l'aspetto di qualcuno e rubargli le perle: con 3 furti (4 da 7) o allo scadere del tempo, vincono i Mimetici. Ricordate chi era dove, risalite a discutere e votate: la persona scelta rivela il suo ruolo.`,
+r_mim:`Nuotate al buio e raccogliete le perle del vostro colore. Un Mimetico copia gli altri per rubare: ricordate chi era dove, poi votate!`,
 miCrew:`Equipaggio`,miMim:`Mimetico`,miOut:`Smascherato`,miHint:`Tocca un punto per nuotarci · raccogli le perle del tuo colore`,miHintM:`Tocca un punto per nuotare · 🎭 imita qualcuno per rubargli le perle`,
 miGoalT:`Perle annunciate / obiettivo · ✓ = davvero nella rete all'ultimo dibattito`,miMine:`raccolte`,miStolen:`rubate`,miMask:`Imita`,miMaskQ:`Prendere l'aspetto di…`,miAs:`come {n}`,
 miCall:`Dibattito`,miCallAsk:`Risalire e aprire un dibattito? Ne restano {v} per tutta la partita.`,miThefts:`furti`,miStole:`rubata`,
@@ -3344,7 +3344,7 @@ tu_mim4:`Ma {b} era con {a}, dall'altra parte! Qualcuno lo imitava. Ricordate ch
 tu_mim5:`📯 Risalite a discutere (numero limitato) e votate in segreto, cambiando idea se serve: la persona scelta rivela il suo ruolo. Un Mimetico perde i suoi poteri. Un errore costa tempo all'equipaggio.`,
 tu_mim6:`L'equipaggio vince raggiungendo l'obiettivo, o smascherando tutti i Mimetici. I Mimetici vincono dopo abbastanza furti, o se il tempo scade.`});
 GCH('de',{n_mim:`Der Mimetiker`,d_mim:`Tauchgang im Dunkeln: jemand ahmt die anderen nach`,
-r_mim:`Eine Unterwasserhöhle, in Echtzeit: tippe auf einen Punkt, um hinzuschwimmen; deine Lampe leuchtet nur um dich herum. Sammelt die Perlen eurer Farbe, um das Ziel zu erreichen. Unter euch versteckt sich 1 Mimetiker (2 ab 7 Leuten), der das Aussehen einer Person annehmen und ihre Perlen stehlen kann: 3 Diebstähle (4 ab 7) oder Zeit abgelaufen, und die Mimetiker gewinnen. Merkt euch, wer wo war, taucht auf, diskutiert und stimmt ab: die gewählte Person zeigt ihre Rolle.`,
+r_mim:`Schwimmt im Dunkeln und sammelt Perlen eurer Farbe. Ein Mimikry-Wesen tarnt sich und stiehlt: Merkt euch, wer wo war, und stimmt ab!`,
 miCrew:`Crew`,miMim:`Mimetiker`,miOut:`Entlarvt`,miHint:`Tippe auf einen Punkt, um hinzuschwimmen · sammle die Perlen deiner Farbe`,miHintM:`Tippe zum Schwimmen · 🎭 ahme jemanden nach, um Perlen zu stehlen`,
 miGoalT:`Gemeldete Perlen / Ziel · ✓ = wirklich im Netz bei der letzten Debatte`,miMine:`gesammelt`,miStolen:`gestohlen`,miMask:`Nachahmen`,miMaskQ:`Das Aussehen annehmen von…`,miAs:`als {n}`,
 miCall:`Debatte`,miCallAsk:`Auftauchen und eine Debatte eröffnen? Noch {v} für das ganze Spiel.`,miThefts:`Diebstähle`,miStole:`gestohlen`,
@@ -3361,7 +3361,7 @@ tu_mim4:`Aber {b} war bei {a}, am anderen Ende! Jemand hat {b} nachgeahmt. Merkt
 tu_mim5:`📯 Taucht auf zur Debatte (begrenzte Zahl) und stimmt geheim ab, umentscheiden erlaubt: die gewählte Person zeigt ihre Rolle. Ein Mimetiker verliert seine Kräfte. Ein Irrtum kostet die Crew Zeit.`,
 tu_mim6:`Die Crew gewinnt mit dem Ziel oder wenn alle Mimetiker entlarvt sind. Die Mimetiker gewinnen nach genug Diebstählen oder wenn die Zeit abläuft.`});
 GCH('ru',{n_mim:`Мимик`,d_mim:`Погружение в темноте: кто-то подражает другим`,
-r_mim:`Подводная пещера, в реальном времени: коснись точки, чтобы плыть туда; фонарь светит только вокруг тебя. Собирайте жемчуг своего цвета, чтобы достичь цели. Среди вас прячется 1 Мимик (2 — от 7 игроков): он может принять облик другого игрока и красть его жемчуг. 3 кражи (4 — от 7) или конец времени — и Мимики побеждают. Запоминайте, кто где был, всплывайте для спора и голосуйте: выбранный игрок раскрывает роль.`,
+r_mim:`Плавайте в темноте и собирайте жемчуг своего цвета. Мимик принимает чужой облик и крадёт: запоминайте, кто где был, и голосуйте!`,
 miCrew:`Команда`,miMim:`Мимик`,miOut:`Разоблачён`,miHint:`Коснись точки, чтобы плыть · собирай жемчуг своего цвета`,miHintM:`Коснись точки, чтобы плыть · 🎭 подражай кому-то, чтобы красть жемчуг`,
 miGoalT:`Объявленный жемчуг / цель · ✓ = действительно в сети на последнем споре`,miMine:`собрано`,miStolen:`украдено`,miMask:`Подражать`,miMaskQ:`Принять облик…`,miAs:`как {n}`,
 miCall:`Спор`,miCallAsk:`Всплыть и начать спор? Осталось {v} на всю игру.`,miThefts:`краж`,miStole:`украдена`,
@@ -3378,7 +3378,7 @@ tu_mim4:`Но {b} был с {a} на другом конце! Кто-то ему
 tu_mim5:`📯 Всплывайте для спора (число ограничено) и голосуйте тайно, можно передумать: выбранный игрок раскрывает роль. Мимик теряет силы. Ошибка стоит команде времени.`,
 tu_mim6:`Команда побеждает, достигнув цели или разоблачив всех Мимиков. Мимики побеждают после достаточного числа краж или когда время выходит.`});
 GCH('zh',{n_mim:`拟态者`,d_mim:`黑暗中的潜水：有人在模仿别人`,
-r_mim:`实时的海底洞穴：点一下就游过去，你的灯只照亮身边。收集自己颜色的珍珠，一起达成目标。你们之中藏着1名拟态者（7人起2名），能变成别人的样子并偷走那人的珍珠：偷到3颗（7人起4颗）或时间耗尽，拟态者获胜。记住谁在哪里，浮上水面讨论并投票：被选中的人公开身份。`,
+r_mim:`在黑暗中游动，收集自己颜色的珍珠。拟态者会伪装成别人来偷：记住谁在哪里，然后投票！`,
 miCrew:`船员`,miMim:`拟态者`,miOut:`已揭穿`,miHint:`点一下就游过去 · 收集自己颜色的珍珠`,miHintM:`点一下就游过去 · 🎭 模仿别人来偷他的珍珠`,
 miGoalT:`已播报珍珠 / 目标 · ✓ = 上次讨论时真正在网里的`,miMine:`已收集`,miStolen:`已偷`,miMask:`模仿`,miMaskQ:`变成……的样子`,miAs:`变成{n}`,
 miCall:`讨论`,miCallAsk:`浮上水面开启讨论？整局还剩{v}次。`,miThefts:`偷窃`,miStole:`被偷`,
@@ -3395,7 +3395,7 @@ tu_mim4:`可是{b}当时和{a}在另一头！有人在模仿。记住谁在哪�
 tu_mim5:`📯 浮上水面讨论（次数有限），秘密投票，可以改票：被选中的人公开身份。拟态者失去能力；选错了，船员会损失时间。`,
 tu_mim6:`船员达成目标或揭穿所有拟态者即获胜。拟态者偷够珍珠或时间耗尽即获胜。`});
 GCH('he',{n_mim:`המחקה`,d_mim:`צלילה בחושך: מישהו מחקה את האחרים`,
-r_mim:`מערה תת-ימית, בזמן אמת: נוגעים בנקודה כדי לשחות אליה; הפנס מאיר רק סביבכם. אספו פנינים בצבע שלכם כדי להגיע ליעד. בינכם מסתתר מחקה 1 (2 מ-7 שחקנים) שיכול ללבוש מראה של מישהו ולגנוב את הפנינים שלו: 3 גניבות (4 מ-7) או תום הזמן, והמחקים מנצחים. זכרו מי היה איפה, עלו לדיון והצביעו: מי שנבחר חושף את תפקידו.`,
+r_mim:`שוחים בחושך ואוספים פנינים בצבע שלכם. חקיין אחד לובש מראה של אחרים וגונב: זוכרים מי היה איפה, ואז מצביעים!`,
 miCrew:`צוות`,miMim:`מחקה`,miOut:`נחשף`,miHint:`נגיעה בנקודה כדי לשחות · אספו פנינים בצבע שלכם`,miHintM:`נגיעה כדי לשחות · 🎭 חקו מישהו כדי לגנוב את הפנינים שלו`,
 miGoalT:`פנינים שהוכרזו / יעד · ✓ = באמת ברשת בדיון האחרון`,miMine:`נאספו`,miStolen:`נגנבו`,miMask:`לחקות`,miMaskQ:`ללבוש את המראה של…`,miAs:`בתור {n}`,
 miCall:`דיון`,miCallAsk:`לעלות ולפתוח דיון? נשארו {v} לכל המשחק.`,miThefts:`גניבות`,miStole:`נגנבה`,
@@ -3412,7 +3412,7 @@ tu_mim4:`אבל {b} היה עם {a} בקצה השני! מישהו חיקה. זכ
 tu_mim5:`📯 עולים לדיון (מספר מוגבל) ומצביעים בסוד, אפשר לשנות דעה: מי שנבחר חושף את תפקידו. מחקה מאבד את כוחותיו. טעות עולה לצוות בזמן.`,
 tu_mim6:`הצוות מנצח כשמגיע ליעד או חושף את כל המחקים. המחקים מנצחים אחרי מספיק גניבות או כשהזמן נגמר.`});
 GCH('pt',{n_mim:`O Mimético`,d_mim:`Mergulho no escuro: alguém imita os outros`,
-r_mim:`Uma caverna submarina, em tempo real: toque num ponto para nadar até lá; sua lanterna só ilumina ao seu redor. Recolham as pérolas da sua cor para atingir o objetivo. Escondido entre vocês, 1 Mimético (2 a partir de 7 jogadores) pode assumir a aparência de alguém e roubar as pérolas dessa pessoa: com 3 roubos (4 a partir de 7) ou com o fim do tempo, os Miméticos vencem. Lembrem quem estava onde, subam para debater e votem: a pessoa escolhida revela seu papel.`,
+r_mim:`Nadem no escuro e recolham as pérolas da sua cor. Um Mimético copia os outros para roubar: lembrem quem estava onde e votem!`,
 miCrew:`Tripulação`,miMim:`Mimético`,miOut:`Desmascarado`,miHint:`Toque num ponto para nadar · recolha as pérolas da sua cor`,miHintM:`Toque num ponto para nadar · 🎭 imite alguém para roubar as pérolas`,
 miGoalT:`Pérolas anunciadas / objetivo · ✓ = de fato na rede no último debate`,miMine:`recolhidas`,miStolen:`roubadas`,miMask:`Imitar`,miMaskQ:`Assumir a aparência de…`,miAs:`como {n}`,
 miCall:`Debate`,miCallAsk:`Subir e abrir um debate? Restam {v} para a partida toda.`,miThefts:`roubos`,miStole:`roubada`,
@@ -3431,7 +3431,7 @@ tu_mim6:`A tripulação vence ao atingir o objetivo, ou desmascarando todos os M
 /* ⚫ La Perle noire : textes (les familles de coffres prl / prl1 / prl2 sont dans games-pools.js) */
 const GPRL=(l,o)=>Object.assign(GI18N[l].ui,o);
 GPRL('fr',{n_prl:`La Perle noire`,d_prl:`Des trésors pour un coffre secret… qu'une perle ne connaît pas`,
-r_prl:`Chaque manche, 5 coffres possibles : les nacres savent lequel est le vrai, pas la Perle noire (deux dès 6 joueurs). Pendant 3 marées, chacun glisse en secret un trésor du plateau dans le collier ; tout se révèle ensemble. Même trésor qu'une autre nacre : +1 chacune… sauf si la Perle noire l'a pris aussi : elle vole l'écho (+1). Elle plonge en secret sur un coffre : +3 à la 2e marée, +2 à la 3e ; ratée, +2 pour chaque nacre. Chacun est Perle noire une fois.`,
+r_prl:`Choisissez le même trésor que les autres pour leur indiquer le vrai coffre… sans que la Perle noire, qui vous écoute, le devine. Chacun l'incarne une fois.`,
 prN:`Nacre · le vrai coffre`,prP:`Perle noire`,prUnk:`Lequel est le vrai ?`,prTide:`Marée {i}/3`,
 prPkN:`glisse un trésor que les autres nacres prendront aussi, sans trahir le coffre`,prPkP:`glisse le trésor que les nacres vont prendre : tu voles leur écho`,
 prDv1:`Tu pourras plonger dès la 2e marée.`,prDv2:`🤿 Plonger maintenant ? +3 si c'est le bon coffre`,prDv3:`🤿 Dernière chance : plonge ! +2 si c'est le bon coffre`,prWait:`⏳ Attendre la 3e marée`,prDvd:`🤿 Ta plongée : « {c} »`,
@@ -3444,7 +3444,7 @@ tu_prl4:`La Perle noire lit vos trésors et plonge en secret sur un coffre : +3 
 tu_prl5:`Mauvais coffre, ou pas de plongée : +2 pour chaque nacre. Trop évidents, vos trésors la guident ; trop subtils, pas d'écho.`,
 tu_prl6:`Chacun est Perle noire une fois par partie.`});
 GPRL('en',{n_prl:`The Black Pearl`,d_prl:`Treasures for a secret chest… that one pearl doesn't know`,
-r_prl:`Each round, 5 possible chests: the nacres know which one is real, the Black Pearl doesn't (two of them from 6 players). Over 3 tides, everyone secretly slips one treasure from the tray onto the necklace; all are revealed together. Same treasure as another nacre: +1 each… unless the Black Pearl took it too: she steals the echo (+1). She secretly dives on a chest: +3 on the 2nd tide, +2 on the 3rd; if she misses, +2 for every nacre. Everyone is the Black Pearl once.`,
+r_prl:`Pick the same treasure as the others to hint at the true chest… without the Black Pearl, listening in, working it out. Everyone plays it once.`,
 prN:`Nacre · the real chest`,prP:`Black Pearl`,prUnk:`Which one is real?`,prTide:`Tide {i}/3`,
 prPkN:`slip in a treasure the other nacres will pick too, without giving the chest away`,prPkP:`slip in the treasure the nacres will pick: you steal their echo`,
 prDv1:`You can dive from the 2nd tide on.`,prDv2:`🤿 Dive now? +3 if it's the right chest`,prDv3:`🤿 Last chance: dive! +2 if it's the right chest`,prWait:`⏳ Wait for the 3rd tide`,prDvd:`🤿 Your dive: “{c}”`,
@@ -3457,7 +3457,7 @@ tu_prl4:`The Black Pearl reads your treasures and secretly dives on a chest: +3 
 tu_prl5:`Wrong chest, or no dive: +2 for every nacre. Too obvious, your treasures guide her; too subtle, no echo.`,
 tu_prl6:`Everyone is the Black Pearl once per game.`});
 GPRL('es',{n_prl:`La Perla Negra`,d_prl:`Tesoros para un cofre secreto… que una perla no conoce`,
-r_prl:`Cada ronda, 5 cofres posibles: los nácares saben cuál es el verdadero, la Perla Negra no (dos a partir de 6 jugadores). Durante 3 mareas, cada uno desliza en secreto un tesoro de la bandeja en el collar; todo se revela a la vez. Mismo tesoro que otro nácar: +1 cada uno… salvo si la Perla Negra también lo eligió: roba el eco (+1). Se zambulle en secreto en un cofre: +3 en la 2.ª marea, +2 en la 3.ª; si falla, +2 para cada nácar. Todos son Perla Negra una vez.`,
+r_prl:`Elegid el mismo tesoro para señalar el cofre verdadero… sin que la Perla negra, que os escucha, lo adivine. Cada persona lo es una vez.`,
 prN:`Nácar · el cofre verdadero`,prP:`Perla Negra`,prUnk:`¿Cuál es el verdadero?`,prTide:`Marea {i}/3`,
 prPkN:`desliza un tesoro que los otros nácares también elegirán, sin delatar el cofre`,prPkP:`desliza el tesoro que van a elegir los nácares: les robas el eco`,
 prDv1:`Podrás zambullirte desde la 2.ª marea.`,prDv2:`🤿 ¿Zambullirte ya? +3 si es el cofre bueno`,prDv3:`🤿 Última oportunidad: ¡zambúllete! +2 si es el cofre bueno`,prWait:`⏳ Esperar a la 3.ª marea`,prDvd:`🤿 Tu inmersión: «{c}»`,
@@ -3470,7 +3470,7 @@ tu_prl4:`La Perla Negra lee vuestros tesoros y se zambulle en secreto en un cofr
 tu_prl5:`Cofre equivocado, o sin inmersión: +2 para cada nácar. Demasiado obvios, vuestros tesoros la guían; demasiado sutiles, no hay eco.`,
 tu_prl6:`Cada uno es Perla Negra una vez por partida.`});
 GPRL('it',{n_prl:`La Perla Nera`,d_prl:`Tesori per uno scrigno segreto… che una perla non conosce`,
-r_prl:`A ogni manche, 5 scrigni possibili: le madreperle sanno qual è quello vero, la Perla Nera no (due da 6 giocatori). Per 3 maree, ognuno fa scivolare in segreto un tesoro del vassoio nella collana; tutto si rivela insieme. Stesso tesoro di un'altra madreperla: +1 a testa… a meno che la Perla Nera non l'abbia preso anche lei: ruba l'eco (+1). Si tuffa in segreto su uno scrigno: +3 alla 2ª marea, +2 alla 3ª; se sbaglia, +2 a ogni madreperla. Tutti sono Perla Nera una volta.`,
+r_prl:`Scegliete lo stesso tesoro per indicare il forziere vero… senza che la Perla nera, in ascolto, lo capisca. Ognuno la interpreta una volta.`,
 prN:`Madreperla · lo scrigno vero`,prP:`Perla Nera`,prUnk:`Qual è quello vero?`,prTide:`Marea {i}/3`,
 prPkN:`fai scivolare un tesoro che sceglieranno anche le altre madreperle, senza tradire lo scrigno`,prPkP:`fai scivolare il tesoro che sceglieranno le madreperle: rubi il loro eco`,
 prDv1:`Potrai tuffarti dalla 2ª marea.`,prDv2:`🤿 Tuffarti adesso? +3 se è lo scrigno giusto`,prDv3:`🤿 Ultima occasione: tuffati! +2 se è lo scrigno giusto`,prWait:`⏳ Aspettare la 3ª marea`,prDvd:`🤿 Il tuo tuffo: «{c}»`,
@@ -3483,7 +3483,7 @@ tu_prl4:`La Perla Nera legge i vostri tesori e si tuffa in segreto su uno scrign
 tu_prl5:`Scrigno sbagliato, o nessun tuffo: +2 a ogni madreperla. Troppo ovvi, i vostri tesori la guidano; troppo sottili, niente eco.`,
 tu_prl6:`Ognuno è Perla Nera una volta per partita.`});
 GPRL('de',{n_prl:`Die schwarze Perle`,d_prl:`Schätze für eine geheime Truhe… die eine Perle nicht kennt`,
-r_prl:`Jede Runde gibt es 5 mögliche Truhen: Die Perlmutte wissen, welche die echte ist, die schwarze Perle nicht (ab 6 Spielern sind es zwei). In 3 Gezeiten legt jede Person geheim einen Schatz vom Tablett in die Kette; alles wird gleichzeitig aufgedeckt. Gleicher Schatz wie ein anderes Perlmutt: je +1 … außer die schwarze Perle hat ihn auch genommen: Sie stiehlt das Echo (+1). Sie taucht geheim zu einer Truhe: +3 in der 2. Gezeit, +2 in der 3.; daneben: +2 für jedes Perlmutt. Alle sind einmal die schwarze Perle.`,
+r_prl:`Wählt denselben Schatz, um auf die echte Truhe zu deuten … ohne dass die Schwarze Perle es errät. Jeder ist sie einmal.`,
 prN:`Perlmutt · die echte Truhe`,prP:`Schwarze Perle`,prUnk:`Welche ist die echte?`,prTide:`Gezeit {i}/3`,
 prPkN:`leg einen Schatz hinein, den auch die anderen Perlmutte nehmen – ohne die Truhe zu verraten`,prPkP:`leg den Schatz hinein, den die Perlmutte nehmen werden: Du stiehlst ihr Echo`,
 prDv1:`Ab der 2. Gezeit kannst du tauchen.`,prDv2:`🤿 Jetzt tauchen? +3, wenn es die richtige Truhe ist`,prDv3:`🤿 Letzte Chance: tauch! +2, wenn es die richtige Truhe ist`,prWait:`⏳ Auf die 3. Gezeit warten`,prDvd:`🤿 Dein Tauchgang: „{c}“`,
@@ -3496,7 +3496,7 @@ tu_prl4:`Die schwarze Perle liest eure Schätze und taucht geheim zu einer Truhe
 tu_prl5:`Falsche Truhe oder kein Tauchgang: +2 für jedes Perlmutt. Zu offensichtlich, und eure Schätze führen sie hin; zu subtil, und es gibt kein Echo.`,
 tu_prl6:`Alle sind einmal pro Spiel die schwarze Perle.`});
 GPRL('ru',{n_prl:`Чёрная жемчужина`,d_prl:`Сокровища для тайного сундука… о котором одна жемчужина не знает`,
-r_prl:`В каждом раунде 5 возможных сундуков: перламутры знают, какой настоящий, Чёрная жемчужина — нет (с 6 игроков их две). За 3 прилива каждый тайно кладёт в ожерелье одно сокровище с подноса; всё открывается одновременно. То же сокровище, что у другого перламутра: +1 каждому… если только Чёрная жемчужина не взяла его тоже — тогда она крадёт эхо (+1). Она тайно ныряет к одному сундуку: +3 во 2-м приливе, +2 в 3-м; промах — +2 каждому перламутру. Каждый один раз бывает Чёрной жемчужиной.`,
+r_prl:`Выбирайте одно и то же сокровище, намекая на верный сундук… но чтобы Чёрная жемчужина не догадалась. Каждый побывает ею один раз.`,
 prN:`Перламутр · настоящий сундук`,prP:`Чёрная жемчужина`,prUnk:`Какой настоящий?`,prTide:`Прилив {i}/3`,
 prPkN:`положи сокровище, которое выберут и другие перламутры, но не выдай сундук`,prPkP:`положи сокровище, которое выберут перламутры: ты украдёшь их эхо`,
 prDv1:`Нырять можно со 2-го прилива.`,prDv2:`🤿 Нырнуть сейчас? +3, если сундук верный`,prDv3:`🤿 Последний шанс: ныряй! +2, если сундук верный`,prWait:`⏳ Подождать 3-го прилива`,prDvd:`🤿 Ты нырнул(а): «{c}»`,
@@ -3509,7 +3509,7 @@ tu_prl4:`Чёрная жемчужина читает ваши сокровищ�
 tu_prl5:`Не тот сундук или нет нырка: +2 каждому перламутру. Слишком очевидные сокровища ведут её к цели; слишком тонкие — нет эха.`,
 tu_prl6:`Каждый один раз за игру бывает Чёрной жемчужиной.`});
 GPRL('zh',{n_prl:`黑珍珠`,d_prl:`为秘密宝箱挑宝物……只有一颗珍珠不知道是哪个`,
-r_prl:`每局有 5 个可能的宝箱：珠贝们知道哪个是真的，黑珍珠不知道（6 人起有两颗）。在 3 次潮汐中，每人秘密地从托盘里选一件宝物串进项链，然后一起揭晓。和另一位珠贝选了同一件：各 +1……除非黑珍珠也选了它：她偷走回声（+1）。她秘密地潜向一个宝箱：第 2 次潮汐 +3，第 3 次 +2；猜错则每位珠贝 +2。每人当一次黑珍珠。`,
+r_prl:`选出相同的宝物来暗示真正的宝箱……但别让偷听的黑珍珠猜到。每人轮流当一次。`,
 prN:`珠贝 · 真宝箱`,prP:`黑珍珠`,prUnk:`哪个是真的？`,prTide:`潮汐 {i}/3`,
 prPkN:`选一件其他珠贝也会选的宝物，但别暴露宝箱`,prPkP:`选珠贝们会选的那件宝物：偷走她们的回声`,
 prDv1:`从第 2 次潮汐起可以潜水。`,prDv2:`🤿 现在潜水？猜中宝箱 +3`,prDv3:`🤿 最后机会：潜吧！猜中宝箱 +2`,prWait:`⏳ 等第 3 次潮汐`,prDvd:`🤿 你潜向了「{c}」`,
@@ -3522,7 +3522,7 @@ tu_prl4:`黑珍珠解读你们的宝物，秘密潜向一个宝箱：第 2 次�
 tu_prl5:`潜错或没潜：每位珠贝 +2。宝物太明显会给她指路；太隐晦就没有回声。`,
 tu_prl6:`每局游戏中，每人当一次黑珍珠。`});
 GPRL('he',{n_prl:`הפנינה השחורה`,d_prl:`אוצרות לתיבה סודית… שפנינה אחת לא מכירה`,
-r_prl:`בכל סבב יש 5 תיבות אפשריות: הצדפות יודעות איזו האמיתית, הפנינה השחורה לא (משישה שחקנים יש שתיים). במשך 3 גאויות, כל אחד מכניס בסוד אוצר אחד מהמגש לשרשרת; הכול נחשף יחד. אותו אוצר כמו צדפה אחרת: ‎+1 לכל אחת… אלא אם גם הפנינה השחורה לקחה אותו: היא גונבת את ההד (‎+1). היא צוללת בסוד אל תיבה: ‎+3 בגאות השנייה, ‎+2 בשלישית; טעתה – ‎+2 לכל צדפה. כל אחד הוא הפנינה השחורה פעם אחת.`,
+r_prl:`בוחרים אותו אוצר כדי לרמוז על התיבה האמיתית… בלי שהפנינה השחורה, שמאזינה, תנחש. כל אחד מגלם אותה פעם אחת.`,
 prN:`צדפה · התיבה האמיתית`,prP:`הפנינה השחורה`,prUnk:`איזו האמיתית?`,prTide:`גאות {i}/3`,
 prPkN:`הכניסו אוצר שגם הצדפות האחרות יבחרו, בלי להסגיר את התיבה`,prPkP:`הכניסו את האוצר שהצדפות יבחרו: תגנבו את ההד שלהן`,
 prDv1:`אפשר לצלול מהגאות השנייה.`,prDv2:`🤿 לצלול עכשיו? ‎+3 אם זו התיבה הנכונה`,prDv3:`🤿 הזדמנות אחרונה: צללו! ‎+2 אם זו התיבה הנכונה`,prWait:`⏳ לחכות לגאות השלישית`,prDvd:`🤿 הצלילה שלך: „{c}”`,
@@ -3535,7 +3535,7 @@ tu_prl4:`הפנינה השחורה קוראת את האוצרות שלכם וצ�
 tu_prl5:`תיבה שגויה, או בלי צלילה: ‎+2 לכל צדפה. אוצרות ברורים מדי מכוונים אותה; עדינים מדי – אין הד.`,
 tu_prl6:`כל אחד הוא הפנינה השחורה פעם אחת בכל משחק.`});
 GPRL('pt',{n_prl:`A Pérola Negra`,d_prl:`Tesouros para um baú secreto… que uma pérola não conhece`,
-r_prl:`A cada rodada, 5 baús possíveis: os nácares sabem qual é o verdadeiro, a Pérola Negra não (duas a partir de 6 jogadores). Durante 3 marés, cada um coloca em segredo um tesouro da bandeja no colar; tudo é revelado junto. Mesmo tesouro que outro nácar: +1 para cada… a não ser que a Pérola Negra também o tenha pegado: ela rouba o eco (+1). Ela mergulha em segredo num baú: +3 na 2ª maré, +2 na 3ª; se errar, +2 para cada nácar. Todo mundo é Pérola Negra uma vez.`,
+r_prl:`Escolham o mesmo tesouro para indicar o baú certo… sem que a Pérola Negra, que escuta, descubra. Cada pessoa é ela uma vez.`,
 prN:`Nácar · o baú verdadeiro`,prP:`Pérola Negra`,prUnk:`Qual é o verdadeiro?`,prTide:`Maré {i}/3`,
 prPkN:`coloque um tesouro que os outros nácares também vão escolher, sem entregar o baú`,prPkP:`coloque o tesouro que os nácares vão escolher: você rouba o eco deles`,
 prDv1:`Você pode mergulhar a partir da 2ª maré.`,prDv2:`🤿 Mergulhar agora? +3 se for o baú certo`,prDv3:`🤿 Última chance: mergulhe! +2 se for o baú certo`,prWait:`⏳ Esperar a 3ª maré`,prDvd:`🤿 Seu mergulho: “{c}”`,
@@ -3621,20 +3621,20 @@ Object.assign(GI18N.he.ui,{lgT:`יומן הספינה`,lgLast:`בפעם הקוד
 Object.assign(GI18N.pt.ui,{lgT:`Diário de bordo`,lgLast:`Da última vez: {t}`,lg_win:`{a} venceu {g}`,lg_win2:`{a} e {b} venceram {g}`,lg_prlC:`Desmascararam {a}, a Pérola Negra`,lg_prlD:`{a}, a Pérola Negra, mergulhou 🤿 e achou a palavra dos outros`,lg_prlH:`Ninguém notou {a}, a Pérola Negra`,lg_chnC:`Desmascararam {a}, Naufragador`,lg_chnW:`{a} afundou a frota como Naufragador`,lg_chnW2:`{a} e {b} afundaram a frota como Naufragadores`,lg_mimC:`Desmascararam {a}, o Mimético`,lg_mimW:`{a} fugiu com as pérolas como Mimético`,lg_mimW2:`{a} e {b} fugiram com as pérolas como Miméticos`,lg_mskS:`{a} roubou tudo de {b} na final das Máscaras`,lg_mskP:`{a} e {b} dividiram o tesouro na final das Máscaras`,lg_mskB:`{a} e {b} quiseram roubar tudo na final das Máscaras: os dois perderam`,lq_c:`se deixaria desmascarar primeiro da próxima vez`,lq_s:`blefa melhor sem dar na vista`,lq_v:`roubaria o tesouro todo sem pestanejar`,lq_t:`dividiria o tesouro sem hesitar`,lq_w:`venceria {a} na revanche`});
 /* /📜 */
 /* ⛈️ Tempête : textes */
-Object.assign(GI18N.fr.ui,{coop_tmp:`La traversée`,n_tmp:`Tempête`,d_tmp:`En silence, lâchez vos vagues dans l'ordre avant l'orage`,r_tmp:`Coopératif. Chacun a des vagues secrètes de 1 à 100. À chaque coup de houle, tout le monde choisit en même temps : lâcher sa plus petite vague, ou retenir. Elles doivent sortir dans l'ordre croissant, sans jamais dire de chiffre. Trop tôt : −1 ⛵. De 2 à 8.`,tpLv:`Niveau {v}`,tpLeft:`dans {v}`,tpSince:`Houle sans vague : {v}`,tpPut:`Lâcher {v}`,tpHold:`Retenir`,tpCalm:`Vague calme`,tpNone:`Tes vagues sont parties. Encourage l'équipage !`,tpX:`Trop tôt ! L'écume emporte {v}`,tpC:`Vague calme : chacun montre sa dizaine`,tpW:`La mer retient son souffle…`,tpGo:`Sentez le rythme : lâchez au bon moment`,tpOk:`Niveau {v} franchi !`,tpStorm:`La tempête a frappé : −1 ⛵`,tpSunk:`Naufrage… plus de coque.`,tpWin:`Toutes les vagues sont passées : tempête domptée !`,tpBonL:`+1 ⛵ en renfort`,tpBonC:`+1 🌅 vague calme`,tpEnd:`Niveaux franchis : {v} sur {n}`,tpMute:`Pas de chiffres : le chat se tait, réactions seulement`,tu_tmp1:`Chacun reçoit en secret des vagues numérotées de 1 à 100.`,tu_tmp2:`À chaque coup de houle, tout le monde choisit en même temps : 🌊 lâcher sa plus petite vague, ou ⏳ retenir.`,tu_tmp3:`Les vagues doivent sortir dans l'ordre croissant. Lâchées au même coup, elles se rangent toutes seules.`,tu_tmp4:`Trop tôt ? Les vagues plus basses encore en main partent dans l'écume : −1 ⛵.`,tu_tmp5:`⛈️ La tempête approche à chaque coup : finissez le niveau avant elle. Le compte à rebours est votre horloge commune.`,tu_tmp6:`🌅 Vague calme : si la moitié la demande, pause. Chacun montre la dizaine de sa plus petite vague (ex. 41–50).`,tu_tmp7:`Aucun chiffre ne se dit : seulement des réactions. Écoutez le rythme du groupe.`});
-Object.assign(GI18N.en.ui,{coop_tmp:`The crossing`,n_tmp:`Storm`,d_tmp:`In silence, release your waves in order before the storm hits`,r_tmp:`Co-op. Everyone holds secret waves from 1 to 100. On each swell beat, everyone chooses at once: release your lowest wave, or hold. They must come out in ascending order, without ever saying a number. Too early: −1 ⛵. 2 to 8 players.`,tpLv:`Level {v}`,tpLeft:`in {v}`,tpSince:`Swells without a wave: {v}`,tpPut:`Release {v}`,tpHold:`Hold`,tpCalm:`Calm wave`,tpNone:`Your waves are out. Cheer the crew on!`,tpX:`Too early! The foam takes {v}`,tpC:`Calm wave: everyone shows their range`,tpW:`The sea holds its breath…`,tpGo:`Feel the rhythm: release at the right moment`,tpOk:`Level {v} cleared!`,tpStorm:`The storm struck: −1 ⛵`,tpSunk:`Shipwreck… no hulls left.`,tpWin:`Every wave is through: storm tamed!`,tpBonL:`+1 ⛵ reinforcement`,tpBonC:`+1 🌅 calm wave`,tpEnd:`Levels cleared: {v} of {n}`,tpMute:`No numbers: chat is muted, reactions only`,tu_tmp1:`Everyone secretly gets waves numbered 1 to 100.`,tu_tmp2:`On each swell beat, everyone chooses at the same time: 🌊 release your lowest wave, or ⏳ hold.`,tu_tmp3:`Waves must come out in ascending order. Released on the same beat, they sort themselves.`,tu_tmp4:`Too early? Lower waves still in hand go to the foam: −1 ⛵.`,tu_tmp5:`⛈️ The storm draws closer every beat: finish the level before it arrives. The countdown is your shared clock.`,tu_tmp6:`🌅 Calm wave: if half of you ask for it, pause. Everyone shows the range of their lowest wave (e.g. 41–50).`,tu_tmp7:`No numbers are spoken: reactions only. Listen to the group's rhythm.`});
-Object.assign(GI18N.es.ui,{coop_tmp:`La travesía`,n_tmp:`Tormenta`,d_tmp:`En silencio, soltad vuestras olas en orden antes de la tormenta`,r_tmp:`Cooperativo. Cada uno tiene olas secretas del 1 al 100. En cada golpe de mar, todos eligen a la vez: soltar su ola más baja o aguantar. Deben salir en orden creciente, sin decir nunca un número. Demasiado pronto: −1 ⛵. De 2 a 8.`,tpLv:`Nivel {v}`,tpLeft:`en {v}`,tpSince:`Golpes sin ola: {v}`,tpPut:`Soltar {v}`,tpHold:`Aguantar`,tpCalm:`Ola calma`,tpNone:`Tus olas ya salieron. ¡Anima a la tripulación!`,tpX:`¡Demasiado pronto! La espuma se lleva {v}`,tpC:`Ola calma: cada uno muestra su decena`,tpW:`El mar contiene el aliento…`,tpGo:`Sentid el ritmo: soltad en el momento justo`,tpOk:`¡Nivel {v} superado!`,tpStorm:`La tormenta golpeó: −1 ⛵`,tpSunk:`Naufragio… no quedan cascos.`,tpWin:`Todas las olas han pasado: ¡tormenta domada!`,tpBonL:`+1 ⛵ de refuerzo`,tpBonC:`+1 🌅 ola calma`,tpEnd:`Niveles superados: {v} de {n}`,tpMute:`Sin números: el chat calla, solo reacciones`,tu_tmp1:`Cada uno recibe en secreto olas numeradas del 1 al 100.`,tu_tmp2:`En cada golpe de mar, todos eligen a la vez: 🌊 soltar su ola más baja o ⏳ aguantar.`,tu_tmp3:`Las olas deben salir en orden creciente. Soltadas en el mismo golpe, se ordenan solas.`,tu_tmp4:`¿Demasiado pronto? Las olas más bajas aún en mano se van a la espuma: −1 ⛵.`,tu_tmp5:`⛈️ La tormenta se acerca a cada golpe: terminad el nivel antes. La cuenta atrás es vuestro reloj común.`,tu_tmp6:`🌅 Ola calma: si la mitad la pide, pausa. Cada uno muestra la decena de su ola más baja (p. ej. 41–50).`,tu_tmp7:`No se dice ningún número: solo reacciones. Escuchad el ritmo del grupo.`});
-Object.assign(GI18N.it.ui,{coop_tmp:`La traversata`,n_tmp:`Tempesta`,d_tmp:`In silenzio, lasciate andare le onde in ordine prima della tempesta`,r_tmp:`Cooperativo. Ognuno ha onde segrete da 1 a 100. A ogni colpo di mare, tutti scelgono insieme: lasciare la propria onda più bassa o trattenerla. Devono uscire in ordine crescente, senza mai dire un numero. Troppo presto: −1 ⛵. Da 2 a 8.`,tpLv:`Livello {v}`,tpLeft:`tra {v}`,tpSince:`Colpi senza onda: {v}`,tpPut:`Lascia {v}`,tpHold:`Trattieni`,tpCalm:`Onda calma`,tpNone:`Le tue onde sono partite. Incoraggia l'equipaggio!`,tpX:`Troppo presto! La schiuma porta via {v}`,tpC:`Onda calma: ognuno mostra la sua decina`,tpW:`Il mare trattiene il respiro…`,tpGo:`Sentite il ritmo: lasciate al momento giusto`,tpOk:`Livello {v} superato!`,tpStorm:`La tempesta ha colpito: −1 ⛵`,tpSunk:`Naufragio… niente più scafi.`,tpWin:`Tutte le onde sono passate: tempesta domata!`,tpBonL:`+1 ⛵ di rinforzo`,tpBonC:`+1 🌅 onda calma`,tpEnd:`Livelli superati: {v} su {n}`,tpMute:`Niente numeri: la chat tace, solo reazioni`,tu_tmp1:`Ognuno riceve in segreto onde numerate da 1 a 100.`,tu_tmp2:`A ogni colpo di mare, tutti scelgono insieme: 🌊 lasciare la propria onda più bassa o ⏳ trattenerla.`,tu_tmp3:`Le onde devono uscire in ordine crescente. Lasciate allo stesso colpo, si mettono in fila da sole.`,tu_tmp4:`Troppo presto? Le onde più basse ancora in mano finiscono nella schiuma: −1 ⛵.`,tu_tmp5:`⛈️ La tempesta si avvicina a ogni colpo: finite il livello prima che arrivi. Il conto alla rovescia è il vostro orologio comune.`,tu_tmp6:`🌅 Onda calma: se la metà la chiede, pausa. Ognuno mostra la decina della sua onda più bassa (es. 41–50).`,tu_tmp7:`Nessun numero si dice: solo reazioni. Ascoltate il ritmo del gruppo.`});
-Object.assign(GI18N.de.ui,{coop_tmp:`Die Überfahrt`,n_tmp:`Sturm`,d_tmp:`Lasst eure Wellen schweigend der Reihe nach los, bevor der Sturm kommt`,r_tmp:`Kooperativ. Alle haben geheime Wellen von 1 bis 100. Bei jedem Wellenschlag wählen alle gleichzeitig: die eigene niedrigste Welle loslassen oder halten. Sie müssen aufsteigend kommen, ohne dass je eine Zahl fällt. Zu früh: −1 ⛵. 2 bis 8.`,tpLv:`Level {v}`,tpLeft:`in {v}`,tpSince:`Schläge ohne Welle: {v}`,tpPut:`{v} loslassen`,tpHold:`Halten`,tpCalm:`Ruhige Welle`,tpNone:`Deine Wellen sind raus. Feuer die Crew an!`,tpX:`Zu früh! Die Gischt nimmt {v} mit`,tpC:`Ruhige Welle: alle zeigen ihren Zehnerbereich`,tpW:`Das Meer hält den Atem an…`,tpGo:`Spürt den Rhythmus: Lasst im richtigen Moment los`,tpOk:`Level {v} geschafft!`,tpStorm:`Der Sturm hat zugeschlagen: −1 ⛵`,tpSunk:`Schiffbruch… kein Rumpf mehr.`,tpWin:`Alle Wellen sind durch: Sturm gezähmt!`,tpBonL:`+1 ⛵ Verstärkung`,tpBonC:`+1 🌅 ruhige Welle`,tpEnd:`Geschaffte Level: {v} von {n}`,tpMute:`Keine Zahlen: Der Chat schweigt, nur Reaktionen`,tu_tmp1:`Alle bekommen geheim Wellen mit Zahlen von 1 bis 100.`,tu_tmp2:`Bei jedem Wellenschlag wählen alle gleichzeitig: 🌊 die niedrigste Welle loslassen oder ⏳ halten.`,tu_tmp3:`Die Wellen müssen aufsteigend kommen. Im selben Schlag losgelassen, ordnen sie sich von selbst.`,tu_tmp4:`Zu früh? Niedrigere Wellen, die noch auf der Hand sind, gehen in die Gischt: −1 ⛵.`,tu_tmp5:`⛈️ Der Sturm kommt mit jedem Schlag näher: Schafft das Level vorher. Der Countdown ist eure gemeinsame Uhr.`,tu_tmp6:`🌅 Ruhige Welle: Wenn die Hälfte sie will, Pause. Alle zeigen den Zehnerbereich ihrer niedrigsten Welle (z. B. 41–50).`,tu_tmp7:`Keine Zahl wird gesagt: nur Reaktionen. Hört auf den Rhythmus der Gruppe.`});
-Object.assign(GI18N.ru.ui,{coop_tmp:`Переход`,n_tmp:`Шторм`,d_tmp:`Молча выпускайте волны по порядку, пока не грянул шторм`,r_tmp:`Кооператив. У каждого тайные волны от 1 до 100. На каждом ударе прибоя все одновременно выбирают: выпустить свою самую низкую волну или удержать. Они должны выходить по возрастанию, и ни одного числа вслух. Слишком рано: −1 ⛵. От 2 до 8.`,tpLv:`Уровень {v}`,tpLeft:`через {v}`,tpSince:`Ударов без волны: {v}`,tpPut:`Выпустить {v}`,tpHold:`Держать`,tpCalm:`Тихая волна`,tpNone:`Твои волны ушли. Подбадривай команду!`,tpX:`Слишком рано! Пена уносит {v}`,tpC:`Тихая волна: каждый показывает свой десяток`,tpW:`Море затаило дыхание…`,tpGo:`Почувствуйте ритм: выпускайте в нужный момент`,tpOk:`Уровень {v} пройден!`,tpStorm:`Шторм ударил: −1 ⛵`,tpSunk:`Кораблекрушение… корпусов не осталось.`,tpWin:`Все волны прошли: шторм укрощён!`,tpBonL:`+1 ⛵ подкрепление`,tpBonC:`+1 🌅 тихая волна`,tpEnd:`Пройдено уровней: {v} из {n}`,tpMute:`Никаких чисел: чат молчит, только реакции`,tu_tmp1:`Каждый тайно получает волны с номерами от 1 до 100.`,tu_tmp2:`На каждом ударе прибоя все выбирают одновременно: 🌊 выпустить самую низкую волну или ⏳ удержать.`,tu_tmp3:`Волны должны выходить по возрастанию. Выпущенные на одном ударе, они сами встают по порядку.`,tu_tmp4:`Слишком рано? Более низкие волны, оставшиеся на руках, уходят в пену: −1 ⛵.`,tu_tmp5:`⛈️ С каждым ударом шторм ближе: пройдите уровень до него. Обратный отсчёт — ваши общие часы.`,tu_tmp6:`🌅 Тихая волна: если половина просит — пауза. Каждый показывает десяток своей самой низкой волны (например 41–50).`,tu_tmp7:`Числа вслух не говорят: только реакции. Слушайте ритм группы.`});
-Object.assign(GI18N.zh.ui,{coop_tmp:`穿越风暴`,n_tmp:`风暴`,d_tmp:`默默地按顺序放出海浪，赶在风暴之前`,r_tmp:`合作游戏。每人手里有 1 到 100 的秘密海浪。每一拍浪涌，所有人同时选择：放出自己最小的海浪，或按住不动。海浪必须从小到大依次出现，全程不能说出任何数字。放早了：−1 ⛵。2 到 8 人。`,tpLv:`第 {v} 关`,tpLeft:`还剩 {v} 拍`,tpSince:`无浪拍数：{v}`,tpPut:`放出 {v}`,tpHold:`按住`,tpCalm:`平静之浪`,tpNone:`你的海浪都放出去了，给大家加油吧！`,tpX:`放早了！浪花卷走了 {v}`,tpC:`平静之浪：每人亮出自己的十位区间`,tpW:`大海屏住了呼吸……`,tpGo:`感受节奏：在对的时刻放出`,tpOk:`第 {v} 关通过！`,tpStorm:`风暴来袭：−1 ⛵`,tpSunk:`沉船了……没有船体了。`,tpWin:`所有海浪都已通过：风暴被驯服了！`,tpBonL:`+1 ⛵ 增援`,tpBonC:`+1 🌅 平静之浪`,tpEnd:`通过关卡：{v} / {n}`,tpMute:`不能说数字：聊天已关闭，只能用表情`,tu_tmp1:`每人秘密拿到编号 1 到 100 的海浪。`,tu_tmp2:`每一拍浪涌，所有人同时选择：🌊 放出最小的海浪，或 ⏳ 按住。`,tu_tmp3:`海浪必须从小到大出现。同一拍放出的海浪会自动排好序。`,tu_tmp4:`放早了？手里更小的海浪会被卷进浪花：−1 ⛵。`,tu_tmp5:`⛈️ 每一拍风暴都更近一步：在它到来前完成本关。倒计时就是你们共同的时钟。`,tu_tmp6:`🌅 平静之浪：一半人请求就暂停，每人亮出自己最小海浪所在的十位区间（如 41–50）。`,tu_tmp7:`不能说任何数字：只能用表情。听听大家的节奏。`});
-Object.assign(GI18N.he.ui,{coop_tmp:`המעבר`,n_tmp:`סערה`,d_tmp:`בשקט, שחררו את הגלים לפי הסדר לפני שהסערה מגיעה`,r_tmp:`שיתופי. לכל אחד גלים סודיים מ-1 עד 100. בכל הכאת גל כולם בוחרים בו-זמנית: לשחרר את הגל הנמוך ביותר שלהם או להחזיק. הגלים חייבים לצאת בסדר עולה, בלי לומר אף מספר. מוקדם מדי: −1 ⛵. 2 עד 8.`,tpLv:`שלב {v}`,tpLeft:`בעוד {v}`,tpSince:`הכאות בלי גל: {v}`,tpPut:`לשחרר {v}`,tpHold:`להחזיק`,tpCalm:`גל שקט`,tpNone:`הגלים שלך יצאו. עודדו את הצוות!`,tpX:`מוקדם מדי! הקצף לוקח את {v}`,tpC:`גל שקט: כל אחד מראה את הטווח שלו`,tpW:`הים עוצר את נשימתו…`,tpGo:`הרגישו את הקצב: שחררו ברגע הנכון`,tpOk:`שלב {v} עבר!`,tpStorm:`הסערה היכתה: −1 ⛵`,tpSunk:`טביעה… לא נשארו ספינות.`,tpWin:`כל הגלים עברו: הסערה אולפה!`,tpBonL:`+1 ⛵ תגבורת`,tpBonC:`+1 🌅 גל שקט`,tpEnd:`שלבים שעברו: {v} מתוך {n}`,tpMute:`בלי מספרים: הצ'אט שותק, רק תגובות`,tu_tmp1:`כל אחד מקבל בסוד גלים ממוספרים מ-1 עד 100.`,tu_tmp2:`בכל הכאת גל כולם בוחרים יחד: 🌊 לשחרר את הגל הנמוך ביותר או ⏳ להחזיק.`,tu_tmp3:`הגלים חייבים לצאת בסדר עולה. גלים ששוחררו באותה הכאה מסתדרים לבד.`,tu_tmp4:`מוקדם מדי? גלים נמוכים יותר שעוד ביד הולכים לקצף: −1 ⛵.`,tu_tmp5:`⛈️ הסערה מתקרבת בכל הכאה: סיימו את השלב לפניה. הספירה לאחור היא השעון המשותף שלכם.`,tu_tmp6:`🌅 גל שקט: אם חצי מבקשים, הפסקה. כל אחד מראה את הטווח של הגל הנמוך ביותר שלו (למשל 41–50).`,tu_tmp7:`לא אומרים מספרים: רק תגובות. הקשיבו לקצב של הקבוצה.`});
-Object.assign(GI18N.pt.ui,{coop_tmp:`A travessia`,n_tmp:`Tempestade`,d_tmp:`Em silêncio, soltem suas ondas em ordem antes da tempestade`,r_tmp:`Cooperativo. Cada um tem ondas secretas de 1 a 100. A cada batida do mar, todos escolhem ao mesmo tempo: soltar sua onda mais baixa ou segurar. Elas devem sair em ordem crescente, sem nunca dizer um número. Cedo demais: −1 ⛵. De 2 a 8.`,tpLv:`Nível {v}`,tpLeft:`em {v}`,tpSince:`Batidas sem onda: {v}`,tpPut:`Soltar {v}`,tpHold:`Segurar`,tpCalm:`Onda calma`,tpNone:`Suas ondas já saíram. Anime a tripulação!`,tpX:`Cedo demais! A espuma leva {v}`,tpC:`Onda calma: cada um mostra sua dezena`,tpW:`O mar prende a respiração…`,tpGo:`Sintam o ritmo: soltem na hora certa`,tpOk:`Nível {v} superado!`,tpStorm:`A tempestade atingiu: −1 ⛵`,tpSunk:`Naufrágio… sem cascos.`,tpWin:`Todas as ondas passaram: tempestade domada!`,tpBonL:`+1 ⛵ de reforço`,tpBonC:`+1 🌅 onda calma`,tpEnd:`Níveis superados: {v} de {n}`,tpMute:`Sem números: o chat se cala, só reações`,tu_tmp1:`Cada um recebe em segredo ondas numeradas de 1 a 100.`,tu_tmp2:`A cada batida do mar, todos escolhem ao mesmo tempo: 🌊 soltar a onda mais baixa ou ⏳ segurar.`,tu_tmp3:`As ondas devem sair em ordem crescente. Soltas na mesma batida, elas se ordenam sozinhas.`,tu_tmp4:`Cedo demais? Ondas mais baixas ainda na mão vão para a espuma: −1 ⛵.`,tu_tmp5:`⛈️ A tempestade se aproxima a cada batida: terminem o nível antes dela. A contagem regressiva é o relógio comum de vocês.`,tu_tmp6:`🌅 Onda calma: se metade pedir, pausa. Cada um mostra a dezena da sua onda mais baixa (ex. 41–50).`,tu_tmp7:`Nenhum número é dito: só reações. Escutem o ritmo do grupo.`});
+Object.assign(GI18N.fr.ui,{coop_tmp:`La traversée`,n_tmp:`Tempête`,d_tmp:`En silence, lâchez vos vagues dans l'ordre avant l'orage`,r_tmp:`Vos vagues secrètes (1 à 100) doivent sortir dans l'ordre croissant, sans jamais dire un chiffre. À chaque coup de houle : lâcher, ou retenir ?`,tpLv:`Niveau {v}`,tpLeft:`dans {v}`,tpSince:`Houle sans vague : {v}`,tpPut:`Lâcher {v}`,tpHold:`Retenir`,tpCalm:`Vague calme`,tpNone:`Tes vagues sont parties. Encourage l'équipage !`,tpX:`Trop tôt ! L'écume emporte {v}`,tpC:`Vague calme : chacun montre sa dizaine`,tpW:`La mer retient son souffle…`,tpGo:`Sentez le rythme : lâchez au bon moment`,tpOk:`Niveau {v} franchi !`,tpStorm:`La tempête a frappé : −1 ⛵`,tpSunk:`Naufrage… plus de coque.`,tpWin:`Toutes les vagues sont passées : tempête domptée !`,tpBonL:`+1 ⛵ en renfort`,tpBonC:`+1 🌅 vague calme`,tpEnd:`Niveaux franchis : {v} sur {n}`,tpMute:`Pas de chiffres : le chat se tait, réactions seulement`,tu_tmp1:`Chacun reçoit en secret des vagues numérotées de 1 à 100.`,tu_tmp2:`À chaque coup de houle, tout le monde choisit en même temps : 🌊 lâcher sa plus petite vague, ou ⏳ retenir.`,tu_tmp3:`Les vagues doivent sortir dans l'ordre croissant. Lâchées au même coup, elles se rangent toutes seules.`,tu_tmp4:`Trop tôt ? Les vagues plus basses encore en main partent dans l'écume : −1 ⛵.`,tu_tmp5:`⛈️ La tempête approche à chaque coup : finissez le niveau avant elle. Le compte à rebours est votre horloge commune.`,tu_tmp6:`🌅 Vague calme : si la moitié la demande, pause. Chacun montre la dizaine de sa plus petite vague (ex. 41–50).`,tu_tmp7:`Aucun chiffre ne se dit : seulement des réactions. Écoutez le rythme du groupe.`});
+Object.assign(GI18N.en.ui,{coop_tmp:`The crossing`,n_tmp:`Storm`,d_tmp:`In silence, release your waves in order before the storm hits`,r_tmp:`Your secret waves (1 to 100) must come out in ascending order, without ever saying a number. On each swell: release or hold?`,tpLv:`Level {v}`,tpLeft:`in {v}`,tpSince:`Swells without a wave: {v}`,tpPut:`Release {v}`,tpHold:`Hold`,tpCalm:`Calm wave`,tpNone:`Your waves are out. Cheer the crew on!`,tpX:`Too early! The foam takes {v}`,tpC:`Calm wave: everyone shows their range`,tpW:`The sea holds its breath…`,tpGo:`Feel the rhythm: release at the right moment`,tpOk:`Level {v} cleared!`,tpStorm:`The storm struck: −1 ⛵`,tpSunk:`Shipwreck… no hulls left.`,tpWin:`Every wave is through: storm tamed!`,tpBonL:`+1 ⛵ reinforcement`,tpBonC:`+1 🌅 calm wave`,tpEnd:`Levels cleared: {v} of {n}`,tpMute:`No numbers: chat is muted, reactions only`,tu_tmp1:`Everyone secretly gets waves numbered 1 to 100.`,tu_tmp2:`On each swell beat, everyone chooses at the same time: 🌊 release your lowest wave, or ⏳ hold.`,tu_tmp3:`Waves must come out in ascending order. Released on the same beat, they sort themselves.`,tu_tmp4:`Too early? Lower waves still in hand go to the foam: −1 ⛵.`,tu_tmp5:`⛈️ The storm draws closer every beat: finish the level before it arrives. The countdown is your shared clock.`,tu_tmp6:`🌅 Calm wave: if half of you ask for it, pause. Everyone shows the range of their lowest wave (e.g. 41–50).`,tu_tmp7:`No numbers are spoken: reactions only. Listen to the group's rhythm.`});
+Object.assign(GI18N.es.ui,{coop_tmp:`La travesía`,n_tmp:`Tormenta`,d_tmp:`En silencio, soltad vuestras olas en orden antes de la tormenta`,r_tmp:`Vuestras olas secretas (1 a 100) deben salir en orden creciente, sin decir nunca un número. En cada golpe de mar: ¿soltar o retener?`,tpLv:`Nivel {v}`,tpLeft:`en {v}`,tpSince:`Golpes sin ola: {v}`,tpPut:`Soltar {v}`,tpHold:`Aguantar`,tpCalm:`Ola calma`,tpNone:`Tus olas ya salieron. ¡Anima a la tripulación!`,tpX:`¡Demasiado pronto! La espuma se lleva {v}`,tpC:`Ola calma: cada uno muestra su decena`,tpW:`El mar contiene el aliento…`,tpGo:`Sentid el ritmo: soltad en el momento justo`,tpOk:`¡Nivel {v} superado!`,tpStorm:`La tormenta golpeó: −1 ⛵`,tpSunk:`Naufragio… no quedan cascos.`,tpWin:`Todas las olas han pasado: ¡tormenta domada!`,tpBonL:`+1 ⛵ de refuerzo`,tpBonC:`+1 🌅 ola calma`,tpEnd:`Niveles superados: {v} de {n}`,tpMute:`Sin números: el chat calla, solo reacciones`,tu_tmp1:`Cada uno recibe en secreto olas numeradas del 1 al 100.`,tu_tmp2:`En cada golpe de mar, todos eligen a la vez: 🌊 soltar su ola más baja o ⏳ aguantar.`,tu_tmp3:`Las olas deben salir en orden creciente. Soltadas en el mismo golpe, se ordenan solas.`,tu_tmp4:`¿Demasiado pronto? Las olas más bajas aún en mano se van a la espuma: −1 ⛵.`,tu_tmp5:`⛈️ La tormenta se acerca a cada golpe: terminad el nivel antes. La cuenta atrás es vuestro reloj común.`,tu_tmp6:`🌅 Ola calma: si la mitad la pide, pausa. Cada uno muestra la decena de su ola más baja (p. ej. 41–50).`,tu_tmp7:`No se dice ningún número: solo reacciones. Escuchad el ritmo del grupo.`});
+Object.assign(GI18N.it.ui,{coop_tmp:`La traversata`,n_tmp:`Tempesta`,d_tmp:`In silenzio, lasciate andare le onde in ordine prima della tempesta`,r_tmp:`Le vostre onde segrete (1-100) devono uscire in ordine crescente, senza mai dire un numero. A ogni ondata: lasciare o trattenere?`,tpLv:`Livello {v}`,tpLeft:`tra {v}`,tpSince:`Colpi senza onda: {v}`,tpPut:`Lascia {v}`,tpHold:`Trattieni`,tpCalm:`Onda calma`,tpNone:`Le tue onde sono partite. Incoraggia l'equipaggio!`,tpX:`Troppo presto! La schiuma porta via {v}`,tpC:`Onda calma: ognuno mostra la sua decina`,tpW:`Il mare trattiene il respiro…`,tpGo:`Sentite il ritmo: lasciate al momento giusto`,tpOk:`Livello {v} superato!`,tpStorm:`La tempesta ha colpito: −1 ⛵`,tpSunk:`Naufragio… niente più scafi.`,tpWin:`Tutte le onde sono passate: tempesta domata!`,tpBonL:`+1 ⛵ di rinforzo`,tpBonC:`+1 🌅 onda calma`,tpEnd:`Livelli superati: {v} su {n}`,tpMute:`Niente numeri: la chat tace, solo reazioni`,tu_tmp1:`Ognuno riceve in segreto onde numerate da 1 a 100.`,tu_tmp2:`A ogni colpo di mare, tutti scelgono insieme: 🌊 lasciare la propria onda più bassa o ⏳ trattenerla.`,tu_tmp3:`Le onde devono uscire in ordine crescente. Lasciate allo stesso colpo, si mettono in fila da sole.`,tu_tmp4:`Troppo presto? Le onde più basse ancora in mano finiscono nella schiuma: −1 ⛵.`,tu_tmp5:`⛈️ La tempesta si avvicina a ogni colpo: finite il livello prima che arrivi. Il conto alla rovescia è il vostro orologio comune.`,tu_tmp6:`🌅 Onda calma: se la metà la chiede, pausa. Ognuno mostra la decina della sua onda più bassa (es. 41–50).`,tu_tmp7:`Nessun numero si dice: solo reazioni. Ascoltate il ritmo del gruppo.`});
+Object.assign(GI18N.de.ui,{coop_tmp:`Die Überfahrt`,n_tmp:`Sturm`,d_tmp:`Lasst eure Wellen schweigend der Reihe nach los, bevor der Sturm kommt`,r_tmp:`Eure geheimen Wellen (1 bis 100) müssen aufsteigend kommen, ohne je eine Zahl zu nennen. Bei jeder Woge: loslassen oder halten?`,tpLv:`Level {v}`,tpLeft:`in {v}`,tpSince:`Schläge ohne Welle: {v}`,tpPut:`{v} loslassen`,tpHold:`Halten`,tpCalm:`Ruhige Welle`,tpNone:`Deine Wellen sind raus. Feuer die Crew an!`,tpX:`Zu früh! Die Gischt nimmt {v} mit`,tpC:`Ruhige Welle: alle zeigen ihren Zehnerbereich`,tpW:`Das Meer hält den Atem an…`,tpGo:`Spürt den Rhythmus: Lasst im richtigen Moment los`,tpOk:`Level {v} geschafft!`,tpStorm:`Der Sturm hat zugeschlagen: −1 ⛵`,tpSunk:`Schiffbruch… kein Rumpf mehr.`,tpWin:`Alle Wellen sind durch: Sturm gezähmt!`,tpBonL:`+1 ⛵ Verstärkung`,tpBonC:`+1 🌅 ruhige Welle`,tpEnd:`Geschaffte Level: {v} von {n}`,tpMute:`Keine Zahlen: Der Chat schweigt, nur Reaktionen`,tu_tmp1:`Alle bekommen geheim Wellen mit Zahlen von 1 bis 100.`,tu_tmp2:`Bei jedem Wellenschlag wählen alle gleichzeitig: 🌊 die niedrigste Welle loslassen oder ⏳ halten.`,tu_tmp3:`Die Wellen müssen aufsteigend kommen. Im selben Schlag losgelassen, ordnen sie sich von selbst.`,tu_tmp4:`Zu früh? Niedrigere Wellen, die noch auf der Hand sind, gehen in die Gischt: −1 ⛵.`,tu_tmp5:`⛈️ Der Sturm kommt mit jedem Schlag näher: Schafft das Level vorher. Der Countdown ist eure gemeinsame Uhr.`,tu_tmp6:`🌅 Ruhige Welle: Wenn die Hälfte sie will, Pause. Alle zeigen den Zehnerbereich ihrer niedrigsten Welle (z. B. 41–50).`,tu_tmp7:`Keine Zahl wird gesagt: nur Reaktionen. Hört auf den Rhythmus der Gruppe.`});
+Object.assign(GI18N.ru.ui,{coop_tmp:`Переход`,n_tmp:`Шторм`,d_tmp:`Молча выпускайте волны по порядку, пока не грянул шторм`,r_tmp:`Ваши тайные волны (1–100) должны выйти по возрастанию, и называть числа нельзя. На каждый вал: отпустить или удержать?`,tpLv:`Уровень {v}`,tpLeft:`через {v}`,tpSince:`Ударов без волны: {v}`,tpPut:`Выпустить {v}`,tpHold:`Держать`,tpCalm:`Тихая волна`,tpNone:`Твои волны ушли. Подбадривай команду!`,tpX:`Слишком рано! Пена уносит {v}`,tpC:`Тихая волна: каждый показывает свой десяток`,tpW:`Море затаило дыхание…`,tpGo:`Почувствуйте ритм: выпускайте в нужный момент`,tpOk:`Уровень {v} пройден!`,tpStorm:`Шторм ударил: −1 ⛵`,tpSunk:`Кораблекрушение… корпусов не осталось.`,tpWin:`Все волны прошли: шторм укрощён!`,tpBonL:`+1 ⛵ подкрепление`,tpBonC:`+1 🌅 тихая волна`,tpEnd:`Пройдено уровней: {v} из {n}`,tpMute:`Никаких чисел: чат молчит, только реакции`,tu_tmp1:`Каждый тайно получает волны с номерами от 1 до 100.`,tu_tmp2:`На каждом ударе прибоя все выбирают одновременно: 🌊 выпустить самую низкую волну или ⏳ удержать.`,tu_tmp3:`Волны должны выходить по возрастанию. Выпущенные на одном ударе, они сами встают по порядку.`,tu_tmp4:`Слишком рано? Более низкие волны, оставшиеся на руках, уходят в пену: −1 ⛵.`,tu_tmp5:`⛈️ С каждым ударом шторм ближе: пройдите уровень до него. Обратный отсчёт — ваши общие часы.`,tu_tmp6:`🌅 Тихая волна: если половина просит — пауза. Каждый показывает десяток своей самой низкой волны (например 41–50).`,tu_tmp7:`Числа вслух не говорят: только реакции. Слушайте ритм группы.`});
+Object.assign(GI18N.zh.ui,{coop_tmp:`穿越风暴`,n_tmp:`风暴`,d_tmp:`默默地按顺序放出海浪，赶在风暴之前`,r_tmp:`你们的秘密海浪（1到100）必须从小到大打出，且不能说出数字。每次涌浪：放出还是保留？`,tpLv:`第 {v} 关`,tpLeft:`还剩 {v} 拍`,tpSince:`无浪拍数：{v}`,tpPut:`放出 {v}`,tpHold:`按住`,tpCalm:`平静之浪`,tpNone:`你的海浪都放出去了，给大家加油吧！`,tpX:`放早了！浪花卷走了 {v}`,tpC:`平静之浪：每人亮出自己的十位区间`,tpW:`大海屏住了呼吸……`,tpGo:`感受节奏：在对的时刻放出`,tpOk:`第 {v} 关通过！`,tpStorm:`风暴来袭：−1 ⛵`,tpSunk:`沉船了……没有船体了。`,tpWin:`所有海浪都已通过：风暴被驯服了！`,tpBonL:`+1 ⛵ 增援`,tpBonC:`+1 🌅 平静之浪`,tpEnd:`通过关卡：{v} / {n}`,tpMute:`不能说数字：聊天已关闭，只能用表情`,tu_tmp1:`每人秘密拿到编号 1 到 100 的海浪。`,tu_tmp2:`每一拍浪涌，所有人同时选择：🌊 放出最小的海浪，或 ⏳ 按住。`,tu_tmp3:`海浪必须从小到大出现。同一拍放出的海浪会自动排好序。`,tu_tmp4:`放早了？手里更小的海浪会被卷进浪花：−1 ⛵。`,tu_tmp5:`⛈️ 每一拍风暴都更近一步：在它到来前完成本关。倒计时就是你们共同的时钟。`,tu_tmp6:`🌅 平静之浪：一半人请求就暂停，每人亮出自己最小海浪所在的十位区间（如 41–50）。`,tu_tmp7:`不能说任何数字：只能用表情。听听大家的节奏。`});
+Object.assign(GI18N.he.ui,{coop_tmp:`המעבר`,n_tmp:`סערה`,d_tmp:`בשקט, שחררו את הגלים לפי הסדר לפני שהסערה מגיעה`,r_tmp:`הגלים הסודיים שלכם (1 עד 100) חייבים לצאת בסדר עולה, בלי לומר מספר. בכל גל: לשחרר או להחזיק?`,tpLv:`שלב {v}`,tpLeft:`בעוד {v}`,tpSince:`הכאות בלי גל: {v}`,tpPut:`לשחרר {v}`,tpHold:`להחזיק`,tpCalm:`גל שקט`,tpNone:`הגלים שלך יצאו. עודדו את הצוות!`,tpX:`מוקדם מדי! הקצף לוקח את {v}`,tpC:`גל שקט: כל אחד מראה את הטווח שלו`,tpW:`הים עוצר את נשימתו…`,tpGo:`הרגישו את הקצב: שחררו ברגע הנכון`,tpOk:`שלב {v} עבר!`,tpStorm:`הסערה היכתה: −1 ⛵`,tpSunk:`טביעה… לא נשארו ספינות.`,tpWin:`כל הגלים עברו: הסערה אולפה!`,tpBonL:`+1 ⛵ תגבורת`,tpBonC:`+1 🌅 גל שקט`,tpEnd:`שלבים שעברו: {v} מתוך {n}`,tpMute:`בלי מספרים: הצ'אט שותק, רק תגובות`,tu_tmp1:`כל אחד מקבל בסוד גלים ממוספרים מ-1 עד 100.`,tu_tmp2:`בכל הכאת גל כולם בוחרים יחד: 🌊 לשחרר את הגל הנמוך ביותר או ⏳ להחזיק.`,tu_tmp3:`הגלים חייבים לצאת בסדר עולה. גלים ששוחררו באותה הכאה מסתדרים לבד.`,tu_tmp4:`מוקדם מדי? גלים נמוכים יותר שעוד ביד הולכים לקצף: −1 ⛵.`,tu_tmp5:`⛈️ הסערה מתקרבת בכל הכאה: סיימו את השלב לפניה. הספירה לאחור היא השעון המשותף שלכם.`,tu_tmp6:`🌅 גל שקט: אם חצי מבקשים, הפסקה. כל אחד מראה את הטווח של הגל הנמוך ביותר שלו (למשל 41–50).`,tu_tmp7:`לא אומרים מספרים: רק תגובות. הקשיבו לקצב של הקבוצה.`});
+Object.assign(GI18N.pt.ui,{coop_tmp:`A travessia`,n_tmp:`Tempestade`,d_tmp:`Em silêncio, soltem suas ondas em ordem antes da tempestade`,r_tmp:`Suas ondas secretas (1 a 100) devem sair em ordem crescente, sem nunca dizer um número. A cada vaga: soltar ou segurar?`,tpLv:`Nível {v}`,tpLeft:`em {v}`,tpSince:`Batidas sem onda: {v}`,tpPut:`Soltar {v}`,tpHold:`Segurar`,tpCalm:`Onda calma`,tpNone:`Suas ondas já saíram. Anime a tripulação!`,tpX:`Cedo demais! A espuma leva {v}`,tpC:`Onda calma: cada um mostra sua dezena`,tpW:`O mar prende a respiração…`,tpGo:`Sintam o ritmo: soltem na hora certa`,tpOk:`Nível {v} superado!`,tpStorm:`A tempestade atingiu: −1 ⛵`,tpSunk:`Naufrágio… sem cascos.`,tpWin:`Todas as ondas passaram: tempestade domada!`,tpBonL:`+1 ⛵ de reforço`,tpBonC:`+1 🌅 onda calma`,tpEnd:`Níveis superados: {v} de {n}`,tpMute:`Sem números: o chat se cala, só reações`,tu_tmp1:`Cada um recebe em segredo ondas numeradas de 1 a 100.`,tu_tmp2:`A cada batida do mar, todos escolhem ao mesmo tempo: 🌊 soltar a onda mais baixa ou ⏳ segurar.`,tu_tmp3:`As ondas devem sair em ordem crescente. Soltas na mesma batida, elas se ordenam sozinhas.`,tu_tmp4:`Cedo demais? Ondas mais baixas ainda na mão vão para a espuma: −1 ⛵.`,tu_tmp5:`⛈️ A tempestade se aproxima a cada batida: terminem o nível antes dela. A contagem regressiva é o relógio comum de vocês.`,tu_tmp6:`🌅 Onda calma: se metade pedir, pausa. Cada um mostra a dezena da sua onda mais baixa (ex. 41–50).`,tu_tmp7:`Nenhum número é dito: só reações. Escutem o ritmo do grupo.`});
 /* /⛈️ */
 /* 🐚 textes des Marchands de coquillages (9 langues) ; coqL = noms de lots (réserve sans redite entre parties) */
 const GCQ=(l,o,c)=>{Object.assign(GI18N[l].ui,o);Object.assign(GI18N[l],c)};
 GCQ('fr',{n_coq:`Marchands de coquillages`,d_coq:`Enchères secrètes, cotes cachées, annonces vraies ou fausses`,
-r_coq:`Chaque lot va à la plus haute offre secrète, payée en écus 🪙. Offres égales en tête : elles s'annulent, la suivante l'emporte. Chaque espèce a une cote cachée ; tu en connais une. Annonce, vrai ou faux : +1 si c'est vrai. À la fin : cotes, collection et écus restants.`,
+r_coq:`Chaque lot va à la plus haute offre secrète, mais deux offres égales s'annulent ! Tu connais la valeur d'une espèce : dis-la aux autres… ou bluffe.`,
 r_coq2:`À deux, chacun connaît deux cotes. Chaque lot va à la plus haute offre secrète, payée en écus 🪙 ; offres égales : le lot reste et grossit. Annonce, vrai ou faux : +1 si c'est vrai. À la fin : cotes, collection et écus restants.`,
 cqN:`Saint-Jacques|Conque|Porcelaine|Turritelle|Ormeau`,cqCarry:`personne, le lot reste`,cqTide:`Marée {v}/{n}`,cqLot:`lot {v}/{n}`,cqStall:`L'étal de la marée`,
 cqAnQ:`Ton annonce publique (vraie ou fausse)`,cqUp:`Précieuse`,cqDn:`Sans valeur`,cqMute:`Rien à dire`,cqAnD:`+1 à la fin si c'est vrai : 📈 = cote 3 ou plus, 📉 = cote 1 ou moins.`,
@@ -3651,7 +3651,7 @@ tu_coq7:`À deux, chacun connaît deux cotes : le bluff devient un duel.`,
 lg_coqS:`{a} a réuni les 5 espèces de coquillages`,lg_coqF:`{a} a vendu du vent : aucune annonce vraie aux Coquillages`,lg_coqT:`{a} n'a dit que la vérité aux Coquillages`,lg_coqB:`{a} a raflé un lot géant de coquillages`},
 {coqL:`Panier de pêche à pied|Trouvaille de marée basse|La boîte à trésors de mamie|Sac oublié sur le ponton|Récolte de l'aube|Cadeau d'un phoque|Butin d'un crabe|Vitrine du musée fermé|Les poches d'un marin|Un seau de plage|Collection d'un vieux capitaine|Repêché après la tempête|Bocal de la cabane|Trésor d'une sirène distraite|Échantillons du professeur|Souvenirs de vacances|Caisse sans étiquette|Filet emmêlé|Le tiroir du phare|Coquilles du dimanche|Collier défait|La bourse d'une mouette|Le stock de la concurrence|Ramassage clandestin|Héritage d'un pirate|Fond de cale|Corbeille de la criée|Plongée de minuit|Laissé par l'écume|Dernière caisse du port`});
 GCQ('en',{n_coq:`Shell Merchants`,d_coq:`Secret bids, hidden prices, true or false claims`,
-r_coq:`Each lot goes to the highest secret bid, paid in coins 🪙. Tied top bids cancel out; the next one wins. Each species has a hidden price; you know one. Make a claim, true or false: +1 if it's true. At the end: prices, collection and leftover coins.`,
+r_coq:`Each lot goes to the highest secret bid, but equal bids cancel out! You know what one species is worth: tell the others… or bluff.`,
 r_coq2:`For two, each of you knows two prices. Each lot goes to the highest secret bid, paid in coins 🪙; tied bids: the lot stays and grows. Make a claim, true or false: +1 if it's true. At the end: prices, collection and leftover coins.`,
 cqN:`Scallop|Conch|Cowrie|Auger|Abalone`,cqCarry:`nobody, the lot stays`,cqTide:`Tide {v}/{n}`,cqLot:`lot {v}/{n}`,cqStall:`This tide's stall`,
 cqAnQ:`Your public claim (true or false)`,cqUp:`Precious`,cqDn:`Worthless`,cqMute:`Nothing to say`,cqAnD:`+1 at the end if true: 📈 = price 3 or more, 📉 = price 1 or less.`,
@@ -3668,7 +3668,7 @@ tu_coq7:`For two, each knows two prices: bluffing becomes a duel.`,
 lg_coqS:`{a} gathered all 5 shell species`,lg_coqF:`{a} sold thin air: not one true claim in Shell Merchants`,lg_coqT:`{a} told nothing but the truth in Shell Merchants`,lg_coqB:`{a} scooped a giant lot of shells`},
 {coqL:`The shore-forager's basket|Low-tide find|Grandma's treasure box|Bag forgotten on the pier|Dawn harvest|Gift from a seal|A crab's loot|Closed museum's showcase|A sailor's pockets|A beach bucket|An old captain's collection|Fished out after the storm|Jar from the beach hut|A distracted mermaid's treasure|The professor's samples|Holiday souvenirs|Unlabelled crate|Tangled net|The lighthouse drawer|Sunday shells|Broken necklace|A seagull's purse|The rival's stock|Secret beachcombing|A pirate's inheritance|Bottom of the hold|Fish-market basket|Midnight dive|Left by the foam|Last crate in the port`});
 GCQ('es',{n_coq:`Mercaderes de conchas`,d_coq:`Pujas secretas, precios ocultos, anuncios verdaderos o falsos`,
-r_coq:`Cada lote va a la puja secreta más alta, pagada en monedas 🪙. Pujas iguales en cabeza: se anulan y gana la siguiente. Cada especie tiene un precio oculto; tú conoces uno. Anuncia, verdad o mentira: +1 si es verdad. Al final: precios, colección y monedas sobrantes.`,
+r_coq:`Cada lote es para la oferta secreta más alta, ¡pero dos ofertas iguales se anulan! Sabes cuánto vale una especie: dilo… o farolea.`,
 r_coq2:`A dos, cada uno conoce dos precios. Cada lote va a la puja secreta más alta, pagada en monedas 🪙; pujas iguales: el lote se queda y crece. Anuncia, verdad o mentira: +1 si es verdad. Al final: precios, colección y monedas sobrantes.`,
 cqN:`Vieira|Caracola|Cauri|Turritela|Oreja de mar`,cqCarry:`nadie, el lote se queda`,cqTide:`Marea {v}/{n}`,cqLot:`lote {v}/{n}`,cqStall:`El puesto de esta marea`,
 cqAnQ:`Tu anuncio público (verdadero o falso)`,cqUp:`Valiosa`,cqDn:`Sin valor`,cqMute:`Nada que decir`,cqAnD:`+1 al final si es verdad: 📈 = precio 3 o más, 📉 = precio 1 o menos.`,
@@ -3685,7 +3685,7 @@ tu_coq7:`A dos, cada uno conoce dos precios: el farol se vuelve un duelo.`,
 lg_coqS:`{a} reunió las 5 especies de conchas`,lg_coqF:`{a} vendió humo: ni un anuncio verdadero en Mercaderes de conchas`,lg_coqT:`{a} solo dijo la verdad en Mercaderes de conchas`,lg_coqB:`{a} se llevó un lote gigante de conchas`},
 {coqL:`La cesta del mariscador|Hallazgo de marea baja|La cajita de tesoros de la abuela|Bolsa olvidada en el muelle|Cosecha del alba|Regalo de una foca|El botín de un cangrejo|Vitrina del museo cerrado|Los bolsillos de un marinero|Un cubo de playa|Colección de un viejo capitán|Rescatado tras la tormenta|Tarro de la caseta|Tesoro de una sirena despistada|Muestras del profesor|Recuerdos de vacaciones|Caja sin etiqueta|Red enredada|El cajón del faro|Conchas de domingo|Collar deshecho|La bolsa de una gaviota|El género de la competencia|Recogida clandestina|Herencia de un pirata|Fondo de bodega|Cesta de la lonja|Inmersión de medianoche|Lo que dejó la espuma|Última caja del puerto`});
 GCQ('it',{n_coq:`Mercanti di conchiglie`,d_coq:`Offerte segrete, prezzi nascosti, annunci veri o falsi`,
-r_coq:`Ogni lotto va all'offerta segreta più alta, pagata in monete 🪙. Offerte uguali in testa: si annullano e vince la successiva. Ogni specie ha un prezzo nascosto; tu ne conosci uno. Annuncia, vero o falso: +1 se è vero. Alla fine: prezzi, collezione e monete rimaste.`,
+r_coq:`Ogni lotto va all'offerta segreta più alta, ma due offerte uguali si annullano! Conosci il valore di una specie: dillo… o bluffa.`,
 r_coq2:`In due, ognuno conosce due prezzi. Ogni lotto va all'offerta segreta più alta, pagata in monete 🪙; offerte uguali: il lotto resta e cresce. Annuncia, vero o falso: +1 se è vero. Alla fine: prezzi, collezione e monete rimaste.`,
 cqN:`Capasanta|Conca|Porcellana|Turritella|Orecchia di mare`,cqCarry:`nessuno, il lotto resta`,cqTide:`Marea {v}/{n}`,cqLot:`lotto {v}/{n}`,cqStall:`Il banco di questa marea`,
 cqAnQ:`Il tuo annuncio pubblico (vero o falso)`,cqUp:`Preziosa`,cqDn:`Senza valore`,cqMute:`Niente da dire`,cqAnD:`+1 alla fine se è vero: 📈 = prezzo 3 o più, 📉 = prezzo 1 o meno.`,
@@ -3702,7 +3702,7 @@ tu_coq7:`In due, ognuno conosce due prezzi: il bluff diventa un duello.`,
 lg_coqS:`{a} ha riunito tutte e 5 le specie di conchiglie`,lg_coqF:`{a} ha venduto fumo: nessun annuncio vero in Mercanti di conchiglie`,lg_coqT:`{a} ha detto solo la verità in Mercanti di conchiglie`,lg_coqB:`{a} ha vinto un lotto gigante di conchiglie`},
 {coqL:`Il cesto della pesca a piedi|Scoperta di bassa marea|La scatola dei tesori della nonna|Borsa dimenticata sul pontile|Raccolto dell'alba|Regalo di una foca|Il bottino di un granchio|Vetrina del museo chiuso|Le tasche di un marinaio|Un secchiello da spiaggia|Collezione di un vecchio capitano|Ripescato dopo la tempesta|Barattolo del capanno|Tesoro di una sirena distratta|Campioni del professore|Ricordi delle vacanze|Cassa senza etichetta|Rete aggrovigliata|Il cassetto del faro|Conchiglie della domenica|Collana disfatta|La borsa di un gabbiano|La merce della concorrenza|Raccolta clandestina|Eredità di un pirata|Fondo della stiva|Cesta del mercato del pesce|Immersione di mezzanotte|Lasciato dalla schiuma|Ultima cassa del porto`});
 GCQ('de',{n_coq:`Muschelhändler`,d_coq:`Geheime Gebote, verborgene Preise, wahre oder falsche Ansagen`,
-r_coq:`Jedes Los geht an das höchste geheime Gebot, bezahlt in Münzen 🪙. Gleiche Höchstgebote heben sich auf, das nächste gewinnt. Jede Art hat einen verborgenen Preis; du kennst einen. Sag etwas an, wahr oder falsch: +1, wenn es stimmt. Am Ende zählen Preise, Sammlung und übrige Münzen.`,
+r_coq:`Jedes Los geht ans höchste geheime Gebot, aber gleiche Gebote heben sich auf! Du kennst den Wert einer Art: Verrate ihn … oder bluffe.`,
 r_coq2:`Zu zweit kennt ihr je zwei Preise. Jedes Los geht an das höchste geheime Gebot, bezahlt in Münzen 🪙; bei Gleichstand bleibt das Los liegen und wächst. Sag etwas an, wahr oder falsch: +1, wenn es stimmt. Am Ende zählen Preise, Sammlung und übrige Münzen.`,
 cqN:`Jakobsmuschel|Flügelschnecke|Kauri|Turmschnecke|Seeohr`,cqCarry:`niemand, das Los bleibt`,cqTide:`Gezeit {v}/{n}`,cqLot:`Los {v}/{n}`,cqStall:`Der Stand dieser Gezeit`,
 cqAnQ:`Deine öffentliche Ansage (wahr oder falsch)`,cqUp:`Wertvoll`,cqDn:`Wertlos`,cqMute:`Nichts zu sagen`,cqAnD:`+1 am Ende, wenn es stimmt: 📈 = Preis 3 oder mehr, 📉 = Preis 1 oder weniger.`,
@@ -3719,7 +3719,7 @@ tu_coq7:`Zu zweit kennt jede Seite zwei Preise: Bluffen wird zum Duell.`,
 lg_coqS:`{a} hat alle 5 Muschelarten gesammelt`,lg_coqF:`{a} hat heiße Luft verkauft: keine einzige wahre Ansage bei den Muschelhändlern`,lg_coqT:`{a} hat bei den Muschelhändlern nur die Wahrheit gesagt`,lg_coqB:`{a} hat ein riesiges Muschellos ergattert`},
 {coqL:`Korb vom Wattsammeln|Fund bei Ebbe|Omas Schatzkästchen|Am Steg vergessene Tasche|Ernte im Morgengrauen|Geschenk einer Robbe|Beute einer Krabbe|Vitrine des geschlossenen Museums|Die Taschen eines Seemanns|Ein Sandeimer|Sammlung eines alten Kapitäns|Nach dem Sturm herausgefischt|Glas aus der Strandhütte|Schatz einer zerstreuten Meerjungfrau|Proben des Professors|Urlaubsandenken|Kiste ohne Etikett|Verheddertes Netz|Die Schublade im Leuchtturm|Sonntagsmuscheln|Gerissene Kette|Die Börse einer Möwe|Ware der Konkurrenz|Heimliches Sammeln|Erbe eines Piraten|Ganz unten im Laderaum|Korb vom Fischmarkt|Tauchgang um Mitternacht|Vom Schaum zurückgelassen|Letzte Kiste im Hafen`});
 GCQ('ru',{n_coq:`Торговцы ракушками`,d_coq:`Тайные ставки, скрытые цены, правдивые или ложные заявления`,
-r_coq:`Каждый лот уходит к самой высокой тайной ставке в монетах 🪙. Равные лучшие ставки сгорают, побеждает следующая. У каждого вида скрытая цена; одну знаешь ты. Делай заявление, правдивое или ложное: +1, если оно верно. В конце: цены, коллекция и оставшиеся монеты.`,
+r_coq:`Лот достаётся самой высокой тайной ставке, но равные ставки сгорают! Ты знаешь цену одного вида: скажи правду… или блефуй.`,
 r_coq2:`Вдвоём каждый знает две цены. Каждый лот уходит к самой высокой тайной ставке в монетах 🪙; при равных ставках лот остаётся и растёт. Делай заявление, правдивое или ложное: +1, если оно верно. В конце: цены, коллекция и оставшиеся монеты.`,
 cqN:`Гребешок|Стромбус|Каури|Башенка|Морское ушко`,cqCarry:`никто, лот остаётся`,cqTide:`Прилив {v}/{n}`,cqLot:`лот {v}/{n}`,cqStall:`Прилавок этого прилива`,
 cqAnQ:`Твоё публичное заявление (правда или ложь)`,cqUp:`Ценная`,cqDn:`Ничего не стоит`,cqMute:`Нечего сказать`,cqAnD:`+1 в конце, если это правда: 📈 = цена 3 и выше, 📉 = цена 1 и ниже.`,
@@ -3736,7 +3736,7 @@ tu_coq7:`Вдвоём каждый знает две цены: блеф прев
 lg_coqS:`{a} {g.a:собрал|собрала|собрал(а)} все 5 видов ракушек`,lg_coqF:`{a} {g.a:продавал|продавала|продавал(а)} воздух: ни одного верного заявления в «Торговцах ракушками»`,lg_coqT:`{a} {g.a:говорил|говорила|говорил(а)} только правду в «Торговцах ракушками»`,lg_coqB:`{a} {g.a:урвал|урвала|урвал(а)} гигантский лот ракушек`},
 {coqL:`Корзинка собирателя на отмели|Находка в отлив|Бабушкина шкатулка с сокровищами|Сумка, забытая на пирсе|Утренний сбор|Подарок тюленя|Добыча краба|Витрина закрытого музея|Карманы моряка|Пляжное ведёрко|Коллекция старого капитана|Выловлено после шторма|Банка из пляжного домика|Клад рассеянной русалки|Образцы профессора|Сувениры из отпуска|Ящик без этикетки|Спутанная сеть|Ящик стола на маяке|Воскресные ракушки|Рассыпанное ожерелье|Кошелёк чайки|Товар конкурентов|Тайный сбор|Наследство пирата|Со дна трюма|Корзина с рыбного рынка|Ночное погружение|Оставлено пеной|Последний ящик в порту`});
 GCQ('zh',{n_coq:`贝壳商人`,d_coq:`秘密出价、隐藏价格、真假宣言`,
-r_coq:`每个拍品归出价最高者，用金币 🪙 暗中出价。最高出价相同则互相抵消，次高者得。每种贝壳都有隐藏价格，你知道其中一种。发表宣言，真假随意：属实 +1。终局计算价格、收藏和剩余金币。`,
+r_coq:`每批货归最高的暗标，但相同出价会互相抵消！你知道一种贝壳的价值：告诉大家……或者虚张声势。`,
 r_coq2:`两人对局，每人知道两种价格。每个拍品归暗中出价最高者（金币 🪙）；出价相同则拍品留下并变大。发表宣言，真假随意：属实 +1。终局计算价格、收藏和剩余金币。`,
 cqN:`扇贝|凤螺|宝贝|锥螺|鲍鱼`,cqCarry:`无人得手，拍品留下`,cqTide:`第 {v}/{n} 潮`,cqLot:`拍品 {v}/{n}`,cqStall:`本潮的摊位`,
 cqAnQ:`你的公开宣言（真假随意）`,cqUp:`珍贵`,cqDn:`不值钱`,cqMute:`无可奉告`,cqAnD:`属实则终局 +1：📈 = 价格 3 或以上，📉 = 价格 1 或以下。`,
@@ -3753,7 +3753,7 @@ tu_coq7:`两人对局，每人知道两种价格：虚张声势变成一场对�
 lg_coqS:`{a} 集齐了 5 种贝壳`,lg_coqF:`{a} 在「贝壳商人」里卖空气：没有一句宣言属实`,lg_coqT:`{a} 在「贝壳商人」里句句属实`,lg_coqB:`{a} 拿下了一大堆贝壳`},
 {coqL:`赶海人的篮子|退潮时的发现|奶奶的百宝盒|码头上遗忘的袋子|黎明的收获|海豹的礼物|螃蟹的战利品|闭馆博物馆的橱窗|水手的口袋|沙滩小桶|老船长的收藏|风暴后捞起的|海滩小屋的罐子|迷糊美人鱼的宝藏|教授的样本|度假纪念品|没有标签的箱子|缠成一团的渔网|灯塔的抽屉|星期天的贝壳|散开的项链|海鸥的钱袋|对手的存货|偷偷捡来的|海盗的遗产|货舱最底层|鱼市的篮子|午夜潜水|浪花留下的|港口最后一箱`});
 GCQ('he',{n_coq:`סוחרי צדפים`,d_coq:`הצעות סודיות, מחירים נסתרים, הכרזות אמת או שקר`,
-r_coq:`כל חבילה הולכת להצעה הסודית הגבוהה ביותר, בתשלום במטבעות 🪙. הצעות שוות בראש מבטלות זו את זו, והבאה בתור זוכה. לכל מין מחיר נסתר, ואחד מהם ידוע לך. מכריזים, אמת או שקר: ⁦+1⁩ אם זה נכון. בסוף: מחירים, אוסף ומטבעות שנשארו.`,
+r_coq:`כל חבילה הולכת להצעה הסודית הגבוהה, אבל הצעות שוות מתבטלות! ידוע לך ערכו של מין אחד: לספר… או לבלף.`,
 r_coq2:`בשניים, כל צד יודע שני מחירים. כל חבילה הולכת להצעה הסודית הגבוהה ביותר, בתשלום במטבעות 🪙; בהצעות שוות החבילה נשארת וגדלה. מכריזים, אמת או שקר: ⁦+1⁩ אם זה נכון. בסוף: מחירים, אוסף ומטבעות שנשארו.`,
 cqN:`מסרקית|קונכייה|קאורי|צריחון|אוזן־ים`,cqCarry:`אין זוכה, החבילה נשארת`,cqTide:`גאות {v}/{n}`,cqLot:`חבילה {v}/{n}`,cqStall:`הדוכן של הגאות הזאת`,
 cqAnQ:`ההכרזה הפומבית שלך (אמת או שקר)`,cqUp:`יקרת ערך`,cqDn:`חסרת ערך`,cqMute:`אין מה לומר`,cqAnD:`⁦+1⁩ בסוף אם זה נכון: 📈 = מחיר 3 ומעלה, 📉 = מחיר 1 ומטה.`,
@@ -3770,7 +3770,7 @@ tu_coq7:`בשניים, כל צד יודע שני מחירים: הבלוף הופ
 lg_coqS:`{a} {g.a:אסף|אספה|אסף/ה} את כל 5 מיני הצדפים`,lg_coqF:`{a} {g.a:מכר|מכרה|מכר/ה} אוויר: אף הכרזה נכונה בסוחרי צדפים`,lg_coqT:`{a} {g.a:אמר|אמרה|אמר/ה} רק אמת בסוחרי צדפים`,lg_coqB:`{a} {g.a:חטף|חטפה|חטף/ה} חבילת צדפים ענקית`},
 {coqL:`הסל של מלקטי החוף|ממצא של שפל|קופסת האוצרות של סבתא|תיק שנשכח על המזח|קציר של שחר|מתנה מכלב ים|שלל של סרטן|ויטרינה של מוזיאון סגור|הכיסים של מלח|דלי של חוף|האוסף של רב־חובל זקן|נמשה אחרי הסערה|צנצנת מהבקתה|אוצר של בתולת ים מפוזרת|הדגימות של הפרופסור|מזכרות מהחופשה|ארגז בלי תווית|רשת מסובכת|המגירה של המגדלור|צדפים של שבת|שרשרת שהתפרקה|הארנק של שחף|הסחורה של המתחרים|ליקוט חשאי|הירושה של פיראט|בתחתית הספינה|סל משוק הדגים|צלילת חצות|מה שהקצף השאיר|הארגז האחרון בנמל`});
 GCQ('pt',{n_coq:`Mercadores de conchas`,d_coq:`Lances secretos, preços ocultos, anúncios verdadeiros ou falsos`,
-r_coq:`Cada lote vai para o lance secreto mais alto, pago em moedas 🪙. Lances iguais no topo se anulam, e o seguinte vence. Cada espécie tem um preço oculto; você conhece um. Anuncie, verdade ou mentira: +1 se for verdade. No fim: preços, coleção e moedas que sobraram.`,
+r_coq:`Cada lote vai para o maior lance secreto, mas lances iguais se anulam! Você sabe o valor de uma espécie: conte… ou blefe.`,
 r_coq2:`A dois, cada um conhece dois preços. Cada lote vai para o lance secreto mais alto, pago em moedas 🪙; lances iguais: o lote fica e cresce. Anuncie, verdade ou mentira: +1 se for verdade. No fim: preços, coleção e moedas que sobraram.`,
 cqN:`Vieira|Búzio|Cauri|Turritela|Orelha-do-mar`,cqCarry:`ninguém, o lote fica`,cqTide:`Maré {v}/{n}`,cqLot:`lote {v}/{n}`,cqStall:`A banca desta maré`,
 cqAnQ:`Seu anúncio público (verdadeiro ou falso)`,cqUp:`Valiosa`,cqDn:`Sem valor`,cqMute:`Nada a dizer`,cqAnD:`+1 no fim se for verdade: 📈 = preço 3 ou mais, 📉 = preço 1 ou menos.`,
@@ -4066,7 +4066,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 /* 🫧 textes de Mémoire des abysses (9 langues) ; abT/abS/abA : listes alignées sur ABY.TY (Écho, Reflux, Lucioles, Changement, Intrus) */
 const GAB=(l,o)=>Object.assign(GI18N[l].ui,o);
 GAB('fr',{n_aby:`Mémoire des abysses`,d_aby:`Retenir créatures et lumières, tous en même temps`,
-r_aby:`Des créatures et des lumières passent dans l'abysse : retiens-les, puis tout le monde répond en même temps. Chaque élément juste rapporte, sans faute +1. Les épreuves changent : à l'envers, ce qui a changé, l'intrus. 🤿 Plongée profonde (2 fois, seulement si tu n'es pas en tête) : +2 éléments, points ×1,5 si au moins la moitié est juste, sinon 0.`,
+r_aby:`Retiens les créatures et les lumières qui passent, puis réponds. Chaque élément juste rapporte, et l'épreuve change à chaque manche.`,
 r_aby2:`À deux, c'est un duel de mémoire : l'abysse montre, vous répondez en même temps. Chaque élément juste rapporte, sans faute +1. 🤿 Plongée profonde (3 fois chacun, pas quand tu mènes) : +2 éléments, points ×1,5 si au moins la moitié est juste, sinon 0.`,
 abT:`Écho|Reflux|Lucioles|Le changement|L'intrus`,abS:`Retiens l'ordre|Retiens l'ordre, tu le rendras à l'envers|Retiens les lumières dans l'ordre|Retiens le décor|Retiens qui passe`,
 abA:`Dans le même ordre|À l'envers : du dernier au premier|Les lumières, dans l'ordre|Touche ce qui a changé ({v})|Qui n'est jamais passé ? ({v})`,abN:`{v} à retenir`,
@@ -4081,7 +4081,7 @@ tu_aby5:`🤿 Plongée profonde, quelques fois par partie, seulement si tu n'es 
 tu_aby6:`À deux : 3 plongées chacun. Qui mène ne peut pas plonger : le duel se rattrape.`,
 lg_abyP:`{a} n'a presque rien oublié dans les abysses`,lg_abyD:`{a} a réussi deux plongées profondes`,lg_abyC:`{a} est {g.a:remonté|remontée|remonté·e} de la dernière place jusqu'à la victoire dans les abysses`});
 GAB('en',{n_aby:`Memory of the Deep`,d_aby:`Remember creatures and lights, all at once`,
-r_aby:`Creatures and lights pass through the deep: remember them, then everyone answers at the same time. Every right element scores, a perfect answer +1. The trials change: backwards, what changed, the odd one out. 🤿 Deep dive (twice, only when you're not in the lead): +2 elements, points ×1.5 if at least half is right, otherwise 0.`,
+r_aby:`Remember the creatures and lights that go by, then answer. Every correct one scores, and the challenge changes each round.`,
 r_aby2:`For two, it's a memory duel: the deep shows, you both answer at once. Every right element scores, a perfect answer +1. 🤿 Deep dive (3 times each, not while you lead): +2 elements, points ×1.5 if at least half is right, otherwise 0.`,
 abT:`Echo|Ebb|Fireflies|Spot the change|Odd one out`,abS:`Remember the order|Remember the order, you'll give it backwards|Remember the lights in order|Remember the scene|Remember who passes`,
 abA:`In the same order|Backwards: from last to first|The lights, in order|Tap what changed ({v})|Who never passed? ({v})`,abN:`{v} to remember`,
@@ -4096,7 +4096,7 @@ tu_aby5:`🤿 Deep dive, a few times per game, only when you're not in the lead:
 tu_aby6:`For two: 3 dives each. Whoever leads can't dive, so the duel swings back.`,
 lg_abyP:`{a} forgot almost nothing in the deep`,lg_abyD:`{a} landed two deep dives`,lg_abyC:`{a} climbed from last place to victory in the deep`});
 GAB('es',{n_aby:`Memoria del abismo`,d_aby:`Recordar criaturas y luces, todos a la vez`,
-r_aby:`Criaturas y luces pasan por el abismo: recuérdalas y luego todos responden a la vez. Cada elemento correcto puntúa, sin fallos +1. Las pruebas cambian: al revés, qué ha cambiado, el intruso. 🤿 Inmersión profunda (2 veces, solo si no vas en cabeza): +2 elementos, puntos ×1,5 si aciertas al menos la mitad, si no 0.`,
+r_aby:`Recuerda las criaturas y luces que pasan y responde. Cada acierto suma, y la prueba cambia en cada ronda.`,
 r_aby2:`A dos es un duelo de memoria: el abismo muestra y respondéis a la vez. Cada elemento correcto puntúa, sin fallos +1. 🤿 Inmersión profunda (3 veces cada uno, no cuando vas en cabeza): +2 elementos, puntos ×1,5 si aciertas al menos la mitad, si no 0.`,
 abT:`Eco|Resaca|Luciérnagas|El cambio|El intruso`,abS:`Recuerda el orden|Recuerda el orden, lo darás al revés|Recuerda las luces en orden|Recuerda el decorado|Recuerda quién pasa`,
 abA:`En el mismo orden|Al revés: del último al primero|Las luces, en orden|Toca lo que ha cambiado ({v})|¿Quién no ha pasado nunca? ({v})`,abN:`{v} por recordar`,
@@ -4111,7 +4111,7 @@ tu_aby5:`🤿 Inmersión profunda, pocas veces por partida, solo si no vas en ca
 tu_aby6:`A dos: 3 inmersiones cada uno. Quien va en cabeza no puede bajar: el duelo se equilibra.`,
 lg_abyP:`{a} casi no olvidó nada en el abismo`,lg_abyD:`{a} logró dos inmersiones profundas`,lg_abyC:`{a} pasó del último puesto a la victoria en el abismo`});
 GAB('it',{n_aby:`Memoria degli abissi`,d_aby:`Ricordare creature e luci, tutti insieme`,
-r_aby:`Creature e luci passano negli abissi: ricordale, poi tutti rispondono insieme. Ogni elemento giusto vale, senza errori +1. Le prove cambiano: al contrario, cosa è cambiato, l'intruso. 🤿 Immersione profonda (2 volte, solo se non sei in testa): +2 elementi, punti ×1,5 se almeno metà è giusta, altrimenti 0.`,
+r_aby:`Ricorda le creature e le luci che passano, poi rispondi. Ogni elemento giusto dà punti e la prova cambia a ogni turno.`,
 r_aby2:`In due è un duello di memoria: l'abisso mostra, rispondete insieme. Ogni elemento giusto vale, senza errori +1. 🤿 Immersione profonda (3 volte a testa, non quando sei in testa): +2 elementi, punti ×1,5 se almeno metà è giusta, altrimenti 0.`,
 abT:`Eco|Risacca|Lucciole|Il cambiamento|L'intruso`,abS:`Ricorda l'ordine|Ricorda l'ordine, lo darai al contrario|Ricorda le luci in ordine|Ricorda la scena|Ricorda chi passa`,
 abA:`Nello stesso ordine|Al contrario: dall'ultimo al primo|Le luci, in ordine|Tocca cosa è cambiato ({v})|Chi non è mai passato? ({v})`,abN:`{v} da ricordare`,
@@ -4126,7 +4126,7 @@ tu_aby5:`🤿 Immersione profonda, poche volte a partita, solo se non sei in tes
 tu_aby6:`In due: 3 immersioni a testa. Chi è in testa non può scendere: il duello si riequilibra.`,
 lg_abyP:`{a} non ha dimenticato quasi niente negli abissi`,lg_abyD:`{a} ha completato due immersioni profonde`,lg_abyC:`{a} è {g.a:passato|passata|passato/a} dall'ultimo posto alla vittoria negli abissi`});
 GAB('de',{n_aby:`Gedächtnis der Tiefe`,d_aby:`Wesen und Lichter merken, alle gleichzeitig`,
-r_aby:`Wesen und Lichter ziehen durch die Tiefe: Merk sie dir, dann antworten alle gleichzeitig. Jedes richtige Element zählt, fehlerfrei +1. Die Prüfungen wechseln: rückwärts, was sich verändert hat, der Eindringling. 🤿 Tieftauchen (2-mal, nur wenn du nicht führst): +2 Elemente, Punkte ×1,5, wenn mindestens die Hälfte stimmt, sonst 0.`,
+r_aby:`Merk dir die Tiere und Lichter, dann antworte. Jedes richtige bringt Punkte, und die Aufgabe wechselt jede Runde.`,
 r_aby2:`Zu zweit ist es ein Gedächtnisduell: Die Tiefe zeigt, ihr antwortet gleichzeitig. Jedes richtige Element zählt, fehlerfrei +1. 🤿 Tieftauchen (je 3-mal, nicht wenn du führst): +2 Elemente, Punkte ×1,5, wenn mindestens die Hälfte stimmt, sonst 0.`,
 abT:`Echo|Ebbe|Glühwürmchen|Die Veränderung|Der Eindringling`,abS:`Merk dir die Reihenfolge|Merk dir die Reihenfolge, du gibst sie rückwärts wieder|Merk dir die Lichter der Reihe nach|Merk dir das Bild|Merk dir, wer vorbeizieht`,
 abA:`In derselben Reihenfolge|Rückwärts: vom letzten zum ersten|Die Lichter, der Reihe nach|Tippe an, was sich verändert hat ({v})|Wer ist nie vorbeigezogen? ({v})`,abN:`{v} zum Merken`,
@@ -4141,7 +4141,7 @@ tu_aby5:`🤿 Tieftauchen, ein paarmal pro Partie, nur wenn du nicht führst: +2
 tu_aby6:`Zu zweit: je 3 Tauchgänge. Wer führt, darf nicht tauchen: So holt man im Duell auf.`,
 lg_abyP:`{a} hat in der Tiefe fast nichts vergessen`,lg_abyD:`{a} hat zwei Tieftauchgänge geschafft`,lg_abyC:`{a} ist in der Tiefe vom letzten Platz bis zum Sieg aufgestiegen`});
 GAB('ru',{n_aby:`Память бездны`,d_aby:`Запоминать существ и огни, все одновременно`,
-r_aby:`Через бездну проплывают существа и огни: запомни их, потом все отвечают одновременно. Каждый верный элемент приносит очко, без ошибок +1. Испытания меняются: задом наперёд, что изменилось, лишний. 🤿 Глубокое погружение (2 раза, только если ты не впереди): +2 элемента, очки ×1,5, если верна хотя бы половина, иначе 0.`,
+r_aby:`Запоминай существ и огни, потом отвечай. Каждый верный элемент даёт очки, а задание меняется каждый раунд.`,
 r_aby2:`Вдвоём — дуэль памяти: бездна показывает, вы отвечаете одновременно. Каждый верный элемент приносит очко, без ошибок +1. 🤿 Глубокое погружение (по 3 раза, но не когда ты впереди): +2 элемента, очки ×1,5, если верна хотя бы половина, иначе 0.`,
 abT:`Эхо|Отлив|Светлячки|Что изменилось|Лишний`,abS:`Запомни порядок|Запомни порядок, ответишь задом наперёд|Запомни огни по порядку|Запомни картину|Запомни, кто проплывает`,
 abA:`В том же порядке|Задом наперёд: с последнего до первого|Огни, по порядку|Отметь, что изменилось ({v})|Кто ни разу не проплывал? ({v})`,abN:`запомнить: {v}`,
@@ -4156,7 +4156,7 @@ tu_aby5:`🤿 Глубокое погружение, несколько раз �
 tu_aby6:`Вдвоём: по 3 погружения. Лидер нырять не может, поэтому дуэль выравнивается.`,
 lg_abyP:`{a} почти ничего не {g.a:забыл|забыла|забыл(а)} в бездне`,lg_abyD:`{a} {g.a:совершил|совершила|совершил(а)} два удачных глубоких погружения`,lg_abyC:`{a} {g.a:поднялся|поднялась|поднялся(ась)} с последнего места до победы в бездне`});
 GAB('zh',{n_aby:`深渊记忆`,d_aby:`记住生物和光点，大家同时作答`,
-r_aby:`生物和光点在深渊中依次出现：记住它们，然后大家同时作答。每个正确的元素都得分，全对 +1。挑战会变化：倒序、哪里变了、找出闯入者。🤿 深潜（2 次，仅在未领先时可用）：+2 个元素，至少对一半则得分 ×1.5，否则 0。`,
+r_aby:`记住经过的生物和光点，然后作答。每答对一个得分，每轮挑战都不同。`,
 r_aby2:`两人对局是一场记忆对决：深渊展示，你们同时作答。每个正确的元素都得分，全对 +1。🤿 深潜（每人 3 次，领先时不可用）：+2 个元素，至少对一半则得分 ×1.5，否则 0。`,
 abT:`回声|退潮|萤火|哪里变了|闯入者`,abS:`记住顺序|记住顺序，之后倒着答|按顺序记住光点|记住画面|记住谁游过`,
 abA:`按相同顺序|倒序：从最后一个到第一个|光点，按顺序|点出变化的格子（{v}）|谁从没出现过？（{v}）`,abN:`要记 {v} 个`,
@@ -4171,7 +4171,7 @@ tu_aby5:`🤿 深潜，每局几次，仅在未领先时可用：+2 个元素，
 tu_aby6:`两人对局：每人 3 次深潜。领先者不能深潜，对决因此此消彼长。`,
 lg_abyP:`{a} 在深渊里几乎什么都没忘`,lg_abyD:`{a} 成功完成了两次深潜`,lg_abyC:`{a} 在深渊里从最后一名逆袭夺冠`});
 GAB('he',{n_aby:`זיכרון המעמקים`,d_aby:`לזכור יצורים ואורות, כולם בבת אחת`,
-r_aby:`יצורים ואורות חולפים במעמקים: {g:זכור|זכרי|לזכור} אותם, ואז כולם עונים בו־זמנית. כל פריט נכון מזכה, בלי טעויות +1. המשימות משתנות: הפוך, מה השתנה, הזר. 🤿 צלילה עמוקה (פעמיים, רק למי שלא מוביל): +2 פריטים, נקודות ×1.5 אם לפחות חצי נכון, אחרת 0.`,
+r_aby:`זוכרים את היצורים והאורות שעוברים ואז עונים. כל פריט נכון מזכה בנקודות, והאתגר מתחלף בכל סבב.`,
 r_aby2:`בשניים זה דו־קרב זיכרון: המעמקים מראים, ושניכם עונים בו־זמנית. כל פריט נכון מזכה, בלי טעויות +1. 🤿 צלילה עמוקה (3 פעמים לכל אחד, לא למי שמוביל): +2 פריטים, נקודות ×1.5 אם לפחות חצי נכון, אחרת 0.`,
 abT:`הד|שפל|גחליליות|מה השתנה|הזר`,abS:`{g:זכור|זכרי|לזכור} את הסדר|{g:זכור|זכרי|לזכור} את הסדר, התשובה הפוכה|{g:זכור|זכרי|לזכור} את האורות לפי הסדר|{g:זכור|זכרי|לזכור} את התמונה|{g:זכור|זכרי|לזכור} מי חולף`,
 abA:`באותו סדר|הפוך: מהאחרון לראשון|האורות, לפי הסדר|{g:גע|געי|לגעת} במה שהשתנה ({v})|מי אף פעם לא חלף? ({v})`,abN:`{v} לזכור`,
@@ -4186,7 +4186,7 @@ tu_aby5:`🤿 צלילה עמוקה, כמה פעמים במשחק ורק למי 
 tu_aby6:`בשניים: 3 צלילות לכל אחד. מי שמוביל לא יכול לצלול, כך הדו־קרב מתאזן.`,
 lg_abyP:`{a} כמעט לא {g.a:שכח|שכחה|שכח/ה} כלום במעמקים`,lg_abyD:`{a} {g.a:הצליח|הצליחה|הצליח/ה} בשתי צלילות עמוקות`,lg_abyC:`{a} {g.a:טיפס|טיפסה|טיפס/ה} מהמקום האחרון עד הניצחון במעמקים`});
 GAB('pt',{n_aby:`Memória do abismo`,d_aby:`Lembrar criaturas e luzes, todos ao mesmo tempo`,
-r_aby:`Criaturas e luzes passam pelo abismo: memorize-as e depois todos respondem ao mesmo tempo. Cada elemento certo pontua, sem erros +1. As provas mudam: ao contrário, o que mudou, o intruso. 🤿 Mergulho profundo (2 vezes, só se você não estiver na frente): +2 elementos, pontos ×1,5 se acertar pelo menos metade, senão 0.`,
+r_aby:`Memorize as criaturas e luzes que passam e responda. Cada acerto vale pontos, e o desafio muda a cada rodada.`,
 r_aby2:`A dois é um duelo de memória: o abismo mostra e vocês respondem ao mesmo tempo. Cada elemento certo pontua, sem erros +1. 🤿 Mergulho profundo (3 vezes cada, não quando você lidera): +2 elementos, pontos ×1,5 se acertar pelo menos metade, senão 0.`,
 abT:`Eco|Refluxo|Vaga-lumes|A mudança|O intruso`,abS:`Memorize a ordem|Memorize a ordem, você vai dar ao contrário|Memorize as luzes em ordem|Memorize o cenário|Memorize quem passa`,
 abA:`Na mesma ordem|Ao contrário: do último ao primeiro|As luzes, em ordem|Toque no que mudou ({v})|Quem nunca passou? ({v})`,abN:`{v} para lembrar`,
@@ -4394,7 +4394,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='s
 /* 🆘 textes du Sauvetage (9 langues) */
 const GSA=(l,o)=>Object.assign(GI18N[l].ui,o);
 GSA('fr',{n_sau:`Le Sauvetage`,d_sau:`Indices secrets, plongées et tempête : repêchez tout le monde ensemble`,coop_sau:`Le sauvetage`,
-r_sau:`Coopératif. Des naufragés sont cachés en mer. Chaque manche, tu reçois un indice secret 🔒 (« Rangée 3 : 2 naufragés »), dévoilé à tous en fin de manche : croisez-les ! Choisis une case où plonger 🤿 : naufragé = repêché, case vide = la tempête avance de 1. Elle avance aussi de 1 à chaque manche.`,
+r_sau:`Retrouvez ensemble les naufragés : chacun reçoit un indice secret, puis choisit où plonger 🤿. Chaque case vide rapproche la tempête.`,
 sauGoal:`Repêchez les {v} naufragés avant la tempête`,sauTk:`{v} cran avant la tempête|{v} crans avant la tempête`,
 sauGo:`Manche 1 : lis ton indice secret, puis touche une case pour y plonger.`,sauEvH:`Manche {v}`,
 sauEvOk:`{n} · {c} : naufragé repêché !`,sauEvNo:`{n} · {c} : personne ici, la tempête avance de 1`,sauEv0:`Personne n'a plongé`,
@@ -4411,7 +4411,7 @@ tu_sau3:`À la fin de la manche, tous les indices sont dévoilés. Croisez-les, 
 tu_sau4:`Naufragé trouvé : repêché 🙋🏻 ! Case vide ✕ : la tempête avance de 1. Elle avance aussi de 1 à chaque manche.`,
 lg_sauR:`{a} a repêché le plus de naufragés au Sauvetage`,lg_sauL:`{a} a repêché le dernier naufragé juste avant la tempête`});
 GSA('en',{n_sau:`The Rescue`,d_sau:`Secret clues, dives and a storm: rescue everyone together`,coop_sau:`The rescue`,
-r_sau:`Co-op. Castaways are hidden at sea. Each round, you get a secret clue 🔒 ("Row 3: 2 castaways"), revealed to everyone at the end of the round: cross them! Pick a cell to dive 🤿: castaway = rescued, empty cell = the storm moves 1 closer. It also moves 1 closer every round.`,
+r_sau:`Find the castaways together: everyone gets a secret clue, then picks where to dive 🤿. Every empty square brings the storm closer.`,
 sauGoal:`Rescue the {v} castaways before the storm`,sauTk:`{v} notch before the storm|{v} notches before the storm`,
 sauGo:`Round 1: read your secret clue, then tap a cell to dive there.`,sauEvH:`Round {v}`,
 sauEvOk:`{n} · {c}: castaway rescued!`,sauEvNo:`{n} · {c}: nobody here, the storm moves 1 closer`,sauEv0:`Nobody dived`,
@@ -4428,7 +4428,7 @@ tu_sau3:`At the end of the round, all clues are revealed. Cross them and dive �
 tu_sau4:`Castaway found: rescued 🙋🏻! Empty cell ✕: the storm moves 1 closer. It also moves 1 closer every round.`,
 lg_sauR:`{a} pulled the most castaways out in The Rescue`,lg_sauL:`{a} rescued the last castaway just before the storm`});
 GSA('es',{n_sau:`El Rescate`,d_sau:`Pistas secretas, inmersiones y tormenta: rescatad a todos juntos`,coop_sau:`El rescate`,
-r_sau:`Cooperativo. Hay náufragos escondidos en el mar. En cada ronda recibes una pista secreta 🔒 («Fila 3: 2 náufragos»), que se revela a todos al final de la ronda: ¡cruzadlas! Elige una casilla para bucear 🤿: náufrago = rescatado, casilla vacía = la tormenta avanza 1. También avanza 1 en cada ronda.`,
+r_sau:`Encontrad a los náufragos: cada persona recibe una pista secreta y elige dónde bucear 🤿. Cada casilla vacía acerca la tormenta.`,
 sauGoal:`Rescatad a los {v} náufragos antes de la tormenta`,sauTk:`{v} muesca antes de la tormenta|{v} muescas antes de la tormenta`,
 sauGo:`Ronda 1: lee tu pista secreta y toca una casilla para bucear allí.`,sauEvH:`Ronda {v}`,
 sauEvOk:`{n} · {c}: ¡náufrago rescatado!`,sauEvNo:`{n} · {c}: aquí no hay nadie, la tormenta avanza 1`,sauEv0:`Nadie ha buceado`,
@@ -4445,7 +4445,7 @@ tu_sau3:`Al final de la ronda se revelan todas las pistas. Cruzadlas y bucead �
 tu_sau4:`Náufrago encontrado: ¡rescatado 🙋🏻! Casilla vacía ✕: la tormenta avanza 1. También avanza 1 en cada ronda.`,
 lg_sauR:`{a} rescató a más náufragos en El Rescate`,lg_sauL:`{a} rescató al último náufrago justo antes de la tormenta`});
 GSA('it',{n_sau:`Il Salvataggio`,d_sau:`Indizi segreti, tuffi e tempesta: salvate tutti insieme`,coop_sau:`Il salvataggio`,
-r_sau:`Cooperativo. In mare sono nascosti dei naufraghi. A ogni turno ricevi un indizio segreto 🔒 («Riga 3: 2 naufraghi»), svelato a tutti a fine turno: incrociateli! Scegli una casella dove tuffarti 🤿: naufrago = salvato, casella vuota = la tempesta avanza di 1. Avanza di 1 anche a ogni turno.`,
+r_sau:`Trovate insieme i naufraghi: ognuno riceve un indizio segreto, poi sceglie dove tuffarsi 🤿. Ogni casella vuota avvicina la tempesta.`,
 sauGoal:`Salvate i {v} naufraghi prima della tempesta`,sauTk:`{v} tacca prima della tempesta|{v} tacche prima della tempesta`,
 sauGo:`Turno 1: leggi il tuo indizio segreto, poi tocca una casella per tuffarti.`,sauEvH:`Turno {v}`,
 sauEvOk:`{n} · {c}: naufrago salvato!`,sauEvNo:`{n} · {c}: nessuno qui, la tempesta avanza di 1`,sauEv0:`Nessuno si è tuffato`,
@@ -4462,7 +4462,7 @@ tu_sau3:`A fine turno tutti gli indizi vengono svelati. Incrociateli e tuffatevi
 tu_sau4:`Naufrago trovato: salvato 🙋🏻! Casella vuota ✕: la tempesta avanza di 1. Avanza di 1 anche a ogni turno.`,
 lg_sauR:`{a} ha ripescato più naufraghi nel Salvataggio`,lg_sauL:`{a} ha salvato l'ultimo naufrago proprio prima della tempesta`});
 GSA('de',{n_sau:`Die Rettung`,d_sau:`Geheime Hinweise, Tauchgänge und ein Sturm: Rettet gemeinsam alle`,coop_sau:`Die Rettung`,
-r_sau:`Kooperativ. Im Meer sind Schiffbrüchige versteckt. Jede Runde bekommst du einen geheimen Hinweis 🔒 („Reihe 3: 2 Schiffbrüchige“), der am Rundenende allen gezeigt wird: Kombiniert sie! Wähle ein Feld zum Tauchen 🤿: Schiffbrüchiger = gerettet, leeres Feld = der Sturm rückt 1 näher. Er rückt auch jede Runde 1 näher.`,
+r_sau:`Findet gemeinsam die Schiffbrüchigen: Jeder bekommt einen geheimen Hinweis und wählt, wo er taucht 🤿. Jedes leere Feld bringt den Sturm näher.`,
 sauGoal:`Rettet die {v} Schiffbrüchigen vor dem Sturm`,sauTk:`noch {v} Kerbe bis zum Sturm|noch {v} Kerben bis zum Sturm`,
 sauGo:`Runde 1: Lies deinen geheimen Hinweis und tippe dann ein Feld zum Tauchen an.`,sauEvH:`Runde {v}`,
 sauEvOk:`{n} · {c}: Schiffbrüchige gerettet!`,sauEvNo:`{n} · {c}: niemand hier, der Sturm rückt 1 näher`,sauEv0:`Niemand ist getaucht`,
@@ -4479,7 +4479,7 @@ tu_sau3:`Am Rundenende werden alle Hinweise aufgedeckt. Kombiniert sie und tauch
 tu_sau4:`Gefunden: gerettet 🙋🏻! Leeres Feld ✕: Der Sturm rückt 1 näher. Er rückt auch jede Runde 1 näher.`,
 lg_sauR:`{a} hat bei der Rettung die meisten Schiffbrüchigen herausgezogen`,lg_sauL:`{a} hat die letzte schiffbrüchige Person kurz vor dem Sturm gerettet`});
 GSA('ru',{n_sau:`Спасение`,d_sau:`Тайные подсказки, погружения и шторм: спасите всех вместе`,coop_sau:`Спасение`,
-r_sau:`Кооператив. В море спрятаны потерпевшие крушение. Каждый раунд ты получаешь тайную подсказку 🔒 («Ряд 3: 2 человека»), в конце раунда её видят все: сопоставляйте! Выбери клетку для погружения 🤿: человек = спасён, пустая клетка = шторм ближе на 1. Он также приближается на 1 каждый раунд.`,
+r_sau:`Найдите потерпевших вместе: каждый получает тайную подсказку и выбирает, где нырять 🤿. Каждая пустая клетка приближает бурю.`,
 sauGoal:`Спасите {v} человек до шторма`,sauTk:`{v} деление до шторма|{v} деления до шторма|{v} делений до шторма`,
 sauGo:`Раунд 1: прочитай тайную подсказку и коснись клетки, чтобы нырнуть.`,sauEvH:`Раунд {v}`,
 sauEvOk:`{n} · {c}: человек спасён!`,sauEvNo:`{n} · {c}: здесь никого, шторм ближе на 1`,sauEv0:`Никто не нырял`,
@@ -4496,7 +4496,7 @@ tu_sau3:`В конце раунда все подсказки открывают
 tu_sau4:`Нашли: спасён 🙋🏻! Пустая клетка ✕: шторм ближе на 1. Он также приближается на 1 каждый раунд.`,
 lg_sauR:`{a} спас(ла) больше всех в «Спасении»`,lg_sauL:`{a} спас(ла) последнего человека прямо перед штормом`});
 GSA('zh',{n_sau:`海上救援`,d_sau:`秘密线索、潜水与风暴：一起救起所有人`,coop_sau:`海上救援`,
-r_sau:`合作游戏。海里藏着落水者。每轮你会得到一条秘密线索 🔒（"第 3 行：2 人"），本轮结束时公开给所有人：把线索交叉起来！选一格潜水 🤿：有人 = 救起，空格 = 风暴前进 1。每轮结束风暴也前进 1。`,
+r_sau:`一起找出落水者：每人得到一条秘密线索，再选择潜水地点🤿。每个空格都会让风暴更近。`,
 sauGoal:`在风暴来临前救起全部 {v} 名落水者`,sauTk:`距风暴还有 {v} 格`,
 sauGo:`第 1 轮：先看你的秘密线索，再点一格去潜水。`,sauEvH:`第 {v} 轮`,
 sauEvOk:`{n} · {c}：救起一人！`,sauEvNo:`{n} · {c}：这里没人，风暴前进 1`,sauEv0:`没有人潜水`,
@@ -4513,7 +4513,7 @@ tu_sau3:`本轮结束时，所有线索都会公开。把它们交叉起来，�
 tu_sau4:`找到了：救起 🙋🏻！空格 ✕：风暴前进 1。每轮结束风暴也前进 1。`,
 lg_sauR:`{a} 在海上救援中救起的人最多`,lg_sauL:`{a} 在风暴来临前救起了最后一人`});
 GSA('he',{n_sau:`החילוץ`,d_sau:`רמזים סודיים, צלילות וסערה: מחלצים את כולם ביחד`,coop_sau:`החילוץ`,
-r_sau:`משחק שיתופי. ניצולים מוסתרים בים. בכל סבב מקבלים רמז סודי 🔒 („שורה 3: 2 ניצולים”), שנחשף לכולם בסוף הסבב: הצליבו אותם! בחרו משבצת לצלילה 🤿: ניצול = חולץ, משבצת ריקה = הסערה מתקרבת ב־1. היא מתקרבת ב־1 גם בכל סבב.`,
+r_sau:`מוצאים יחד את הניצולים: כל אחד מקבל רמז סודי ובוחר איפה לצלול 🤿. כל משבצת ריקה מקרבת את הסערה.`,
 sauGoal:`חלצו את {v} הניצולים לפני הסערה`,sauTk:`עוד {v} שלב עד הסערה|עוד {v} שלבים עד הסערה`,
 sauGo:`סבב 1: קראו את הרמז הסודי, ואז געו במשבצת כדי לצלול.`,sauEvH:`סבב {v}`,
 sauEvOk:`{n} · {c}: ניצול חולץ!`,sauEvNo:`{n} · {c}: אין כאן איש, הסערה מתקרבת ב־1`,sauEv0:`אף אחד לא צלל`,
@@ -4530,7 +4530,7 @@ tu_sau3:`בסוף הסבב כל הרמזים נחשפים. הצליבו אותם
 tu_sau4:`נמצא: חולץ 🙋🏻! משבצת ריקה ✕: הסערה מתקרבת ב־1. היא מתקרבת ב־1 גם בכל סבב.`,
 lg_sauR:`{a} חילץ/ה הכי הרבה ניצולים בחילוץ`,lg_sauL:`{a} חילץ/ה את הניצול האחרון רגע לפני הסערה`});
 GSA('pt',{n_sau:`O Resgate`,d_sau:`Pistas secretas, mergulhos e tempestade: resgatem todo mundo juntos`,coop_sau:`O resgate`,
-r_sau:`Cooperativo. Há náufragos escondidos no mar. A cada rodada você recebe uma pista secreta 🔒 ("Linha 3: 2 náufragos"), revelada a todos no fim da rodada: cruzem as pistas! Escolha uma casa para mergulhar 🤿: náufrago = resgatado, casa vazia = a tempestade avança 1. Ela também avança 1 a cada rodada.`,
+r_sau:`Encontrem juntos os náufragos: cada pessoa recebe uma pista secreta e escolhe onde mergulhar 🤿. Cada casa vazia aproxima a tempestade.`,
 sauGoal:`Resgatem os {v} náufragos antes da tempestade`,sauTk:`{v} marca antes da tempestade|{v} marcas antes da tempestade`,
 sauGo:`Rodada 1: leia sua pista secreta e toque numa casa para mergulhar.`,sauEvH:`Rodada {v}`,
 sauEvOk:`{n} · {c}: náufrago resgatado!`,sauEvNo:`{n} · {c}: ninguém aqui, a tempestade avança 1`,sauEv0:`Ninguém mergulhou`,
@@ -4939,7 +4939,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 const GAD=(l,o)=>Object.assign(GI18N[l].ui,o);
 GAD('fr',{gcat_a:`18+ · Entre adultes`,a18:`18+ : choisir le ton coquin ou trash`,xRdy:`Prêt`,
 n_avd:`Action ou Vérité sous l'eau`,d_avd:`Choisir en secret un défi pour quelqu'un, plus ou moins profond`,
-r_avd:`Chaque manche, en secret, tu choisis pour quelqu'un une vérité 💬 ou une action 🎬, plus ou moins profonde 🌊 (les paliers s'ouvrent au fil des manches). Chacun découvre sa carte et plonge : à voix haute, en visio ou par écrit. Les autres votent « relevé ». Relevé : +🌊 pour qui plonge, et autant pour qui a choisi la carte si c'est au palier choisi. Pas envie ? 🫧 un palier plus doux, 🛟 un joker par partie, ou passer (−1).`,
+r_avd:`Choisis en secret une vérité 💬 ou une action 🎬 pour quelqu'un, puis chacun découvre la sienne. Pas envie ? Adoucir, joker ou passer, toujours.`,
 r_avd2:`À deux : chaque manche, tu choisis en secret pour l'autre une vérité 💬 ou une action 🎬, plus ou moins profonde 🌊 (les paliers s'ouvrent au fil des manches). Puis chacun plonge : à voix haute, en visio ou par écrit. Plongée : +🌊, et autant pour qui a choisi si c'est au palier choisi. Pas de vote : on se fait confiance. Pas envie ? 🫧 plus doux, 🛟 un joker par partie, ou passer (−1).`,
 avV:`Vérité`,avA:`Action`,avWc:`Les autres choisissent une carte…`,avFor:`Une carte pour {n}`,
 avForD:`Relevée au palier choisi, elle vous rapporte autant à tous les deux. Trop profond, et l'autre remonte…`,
@@ -4957,7 +4957,7 @@ tu_avd5:`Pas envie ? 🫧 un palier plus doux, 🛟 un joker par partie, ou pass
 tu_avd6:`À deux : pas de vote, on se fait confiance.`,
 lg_avdD:`{a} a plongé jusqu'au palier 🌊🌊🌊`,lg_avdR:`{a} a su lire les envies de chacun dans Action ou Vérité sous l'eau`,
 n_bal:`Le Bal masqué`,d_bal:`Des réponses osées et anonymes : qui se cache derrière le masque ?`,
-r_bal:`Une question osée pour tout le monde. Chacun répond en secret, en quelques mots. Les réponses arrivent masquées et mélangées : devine qui a écrit quoi (+1 par bonne réponse). Chaque personne qui se trompe sur la tienne te donne +1. 🎭 Pas envie de répondre ? Garde ton masque : tu devines quand même.`,
+r_bal:`Une question osée, des réponses masquées et mélangées : devine qui a écrit quoi. Trompe les autres pour gagner aussi. Pas envie ? Garde ton masque.`,
 r_bal2:`À deux : chacun écrit une réponse vraie et une inventée. Devine la vraie de l'autre : +2 si c'est juste, sinon +2 pour l'autre. 🎭 Pas envie ? Garde ton masque ce tour-ci.`,
 blQ:`Question du bal`,blPh:`Ta réponse, en quelques mots…`,blPhT:`Ta vraie réponse…`,blPhF:`Une réponse inventée, crédible…`,blTrue:`Vraie`,blFake:`Inventée`,
 blPs:`Garder mon masque`,blPsD:`Pas de réponse ce tour-ci : tu devines quand même, sans points pour ta réponse.`,blPsd:`Masque gardé pour ce tour : pas besoin de te justifier.`,
@@ -4973,7 +4973,7 @@ tu_bal5:`Pas envie de répondre ? 🎭 Garde ton masque : tu devines quand même
 tu_bal6:`À deux : une réponse vraie, une inventée. Trouve la vraie : +2, sinon +2 pour l'autre.`,
 lg_balM:`{a} a gardé son masque toute la soirée au Bal masqué`,lg_balF:`{a} a démasqué presque tout le monde au Bal masqué`,
 n_apn:`Jamais je n'ai… en apnée`,d_apn:`Déjà fait ou jamais ? Parier sur le groupe, sans dévoiler qui`,
-r_apn:`Une phrase « Je n'ai jamais… ». En secret : 🙋🏻 déjà fait ou 🙅🏻 jamais. Et parie : parmi les autres, combien l'ont déjà fait ? Pari exact : +3 m d'apnée ; à un près : +1 m. Par défaut, on ne révèle que le nombre, jamais les noms. 🤐 Joker à volonté : ta réponse ne compte pas, ton pari non plus ce tour-ci.`,
+r_apn:`« Je n'ai jamais… » : réponds en secret, puis parie combien de personnes l'ont déjà fait. On révèle le nombre, jamais les noms.`,
 r_apn2:`À deux : une phrase « Je n'ai jamais… ». En secret : 🙋🏻 déjà fait ou 🙅🏻 jamais, et devine la réponse de l'autre : +3 m d'apnée si c'est juste. À deux, l'anonymat est impossible : vous verrez vos réponses. 🤐 Joker à volonté (0 ce tour-ci).`,
 apnNmT:`🫁 Révélation`,apnNm:`Montrer les noms`,apnNmD:`Par défaut, on ne révèle que le nombre, jamais qui : plus intime, plus sûr.`,apnNm0:`Seulement le nombre (anonyme)`,
 apY:`Déjà fait`,apN:`Jamais`,apJ:`Joker : je garde ça pour moi`,apJx:`Annuler le joker`,apJD:`Joker : ta réponse ne compte pas, ton pari non plus ce tour-ci.`,
@@ -4989,7 +4989,7 @@ tu_apn6:`À deux : devine si l'autre l'a déjà fait. L'anonymat est impossible 
 lg_apnE:`{a} a lu le groupe comme personne dans Jamais je n'ai… en apnée`});
 GAD('en',{gcat_a:`18+ · Adults only`,a18:`18+: pick the spicy or trash tone`,xRdy:`Ready`,
 n_avd:`Truth or Dare Underwater`,d_avd:`Secretly pick a challenge for someone, shallow or deep`,
-r_avd:`Each round, you secretly pick a truth 💬 or a dare 🎬 for someone, shallow or deep 🌊 (deeper levels open as rounds go by). Everyone discovers their card and dives in: out loud, on camera or in writing. The others vote "done". Done: +🌊 for the diver, and the same for whoever picked the card if it was played at that level. Not feeling it? 🫧 a gentler level, 🛟 one joker per game, or pass (−1).`,
+r_avd:`Secretly pick a truth 💬 or a dare 🎬 for someone, then everyone discovers theirs. Not feeling it? Soften, joker or pass, always.`,
 r_avd2:`For two: each round, you secretly pick a truth 💬 or a dare 🎬 for the other, shallow or deep 🌊 (deeper levels open as rounds go by). Then you both dive in: out loud, on camera or in writing. A dive scores +🌊, and the same for whoever picked it if played at that level. No vote: you trust each other. Not feeling it? 🫧 gentler, 🛟 one joker per game, or pass (−1).`,
 avV:`Truth`,avA:`Dare`,avWc:`The others are picking a card…`,avFor:`A card for {n}`,
 avForD:`Played at the level you pick, it scores the same for you both. Too deep, and they'll come back up…`,
@@ -5007,7 +5007,7 @@ tu_avd5:`Not feeling it? 🫧 a gentler level, 🛟 one joker per game, or pass 
 tu_avd6:`For two: no vote, you trust each other.`,
 lg_avdD:`{a} dived all the way to level 🌊🌊🌊`,lg_avdR:`{a} read everyone's limits perfectly in Truth or Dare Underwater`,
 n_bal:`The Masked Ball`,d_bal:`Daring, anonymous answers: who's behind the mask?`,
-r_bal:`One daring question for everyone. Each person answers secretly, in a few words. The answers arrive masked and shuffled: guess who wrote what (+1 per right guess). Each person who gets yours wrong gives you +1. 🎭 Don't want to answer? Keep your mask on: you still guess.`,
+r_bal:`One daring question, masked and shuffled answers: guess who wrote what. Fooling people scores too. Not feeling it? Keep your mask on.`,
 r_bal2:`For two: each of you writes one true answer and one made-up one. Guess the other's true one: +2 if right, otherwise +2 to them. 🎭 Not feeling it? Keep your mask on this round.`,
 blQ:`Tonight's question`,blPh:`Your answer, in a few words…`,blPhT:`Your true answer…`,blPhF:`A believable made-up answer…`,blTrue:`True`,blFake:`Made up`,
 blPs:`Keep my mask on`,blPsD:`No answer this round: you still guess, just no points for your answer.`,blPsd:`Mask kept on this round: no need to explain.`,
@@ -5023,7 +5023,7 @@ tu_bal5:`Don't want to answer? 🎭 Keep your mask on: you still guess, just no 
 tu_bal6:`For two: one true answer, one made up. Find the true one: +2, otherwise +2 to the other.`,
 lg_balM:`{a} kept the mask on all night at the Masked Ball`,lg_balF:`{a} unmasked almost everyone at the Masked Ball`,
 n_apn:`Never Have I Ever… Breath-Hold`,d_apn:`Done it or never? Bet on the group without revealing who`,
-r_apn:`A "Never have I ever…" line. Secretly: 🙋🏻 done it or 🙅🏻 never. Then bet: among the others, how many have done it? Exact bet: +3 m of breath-hold; off by one: +1 m. By default only the number is revealed, never the names. 🤐 Unlimited joker: your answer doesn't count, and neither does your bet this round.`,
+r_apn:`"Never have I ever…": answer in secret, then bet how many people have done it. The number is revealed, never the names.`,
 r_apn2:`For two: a "Never have I ever…" line. Secretly: 🙋🏻 done it or 🙅🏻 never, and guess the other's answer: +3 m of breath-hold if right. With two, anonymity is impossible: you'll see each other's answers. 🤐 Unlimited joker (0 this round).`,
 apnNmT:`🫁 Reveal`,apnNm:`Show names`,apnNmD:`By default only the number is revealed, never who: more private, safer.`,apnNm0:`Number only (anonymous)`,
 apY:`Done it`,apN:`Never`,apJ:`Joker: I'll keep that to myself`,apJx:`Cancel the joker`,apJD:`Joker: your answer doesn't count, and neither does your bet this round.`,
@@ -5039,7 +5039,7 @@ tu_apn6:`For two: guess whether the other has done it. Anonymity is impossible w
 lg_apnE:`{a} read the group like nobody else in Never Have I Ever… Breath-Hold`});
 GAD('es',{gcat_a:`18+ · Entre adultos`,a18:`18+: elige el tono picante o trash`,xRdy:`Listo`,
 n_avd:`Verdad o Reto bajo el agua`,d_avd:`Elegir en secreto un reto para alguien, más o menos profundo`,
-r_avd:`Cada ronda, en secreto, eliges para alguien una verdad 💬 o un reto 🎬, más o menos profundo 🌊 (los niveles se abren con las rondas). Cada cual descubre su carta y se zambulle: en voz alta, por videollamada o por escrito. Los demás votan «cumplido». Cumplido: +🌊 para quien se zambulle, y lo mismo para quien eligió la carta si se jugó en ese nivel. ¿Sin ganas? 🫧 un nivel más suave, 🛟 un comodín por partida, o pasar (−1).`,
+r_avd:`Elige en secreto una verdad 💬 o un reto 🎬 para alguien; luego cada cual descubre lo suyo. ¿No te apetece? Suavizar, comodín o pasar, siempre.`,
 r_avd2:`A dos: cada ronda eliges en secreto para la otra persona una verdad 💬 o un reto 🎬, más o menos profundo 🌊 (los niveles se abren con las rondas). Luego cada cual se zambulle: en voz alta, por videollamada o por escrito. Zambullida: +🌊, y lo mismo para quien la eligió si se jugó en ese nivel. Sin voto: hay confianza. ¿Sin ganas? 🫧 más suave, 🛟 un comodín por partida, o pasar (−1).`,
 avV:`Verdad`,avA:`Reto`,avWc:`Los demás eligen una carta…`,avFor:`Una carta para {n}`,
 avForD:`Cumplida en el nivel elegido, os da lo mismo a los dos. Demasiado hondo, y la otra persona sube…`,
@@ -5057,7 +5057,7 @@ tu_avd5:`¿Sin ganas? 🫧 un nivel más suave, 🛟 un comodín por partida, o 
 tu_avd6:`A dos: sin voto, hay confianza.`,
 lg_avdD:`{a} se zambulló hasta el nivel 🌊🌊🌊`,lg_avdR:`{a} supo leer los límites de cada cual en Verdad o Reto bajo el agua`,
 n_bal:`El Baile de máscaras`,d_bal:`Respuestas atrevidas y anónimas: ¿quién se esconde tras la máscara?`,
-r_bal:`Una pregunta atrevida para todo el mundo. Cada cual responde en secreto, en pocas palabras. Las respuestas llegan enmascaradas y mezcladas: adivina quién escribió qué (+1 por acierto). Cada persona que falla con la tuya te da +1. 🎭 ¿Sin ganas de responder? Quédate con la máscara: adivinas igual.`,
+r_bal:`Una pregunta atrevida, respuestas enmascaradas y mezcladas: adivina quién escribió qué. Engañar también puntúa. ¿No te apetece? Quédate con la máscara.`,
 r_bal2:`A dos: cada cual escribe una respuesta verdadera y una inventada. Adivina la verdadera de la otra persona: +2 si aciertas, si no +2 para ella. 🎭 ¿Sin ganas? Quédate con la máscara esta ronda.`,
 blQ:`La pregunta del baile`,blPh:`Tu respuesta, en pocas palabras…`,blPhT:`Tu respuesta verdadera…`,blPhF:`Una respuesta inventada y creíble…`,blTrue:`Verdadera`,blFake:`Inventada`,
 blPs:`Quedarme con la máscara`,blPsD:`Sin respuesta esta ronda: adivinas igual, sin puntos por tu respuesta.`,blPsd:`Máscara puesta esta ronda: no hace falta justificarse.`,
@@ -5073,7 +5073,7 @@ tu_bal5:`¿Sin ganas de responder? 🎭 Quédate con la máscara: adivinas igual
 tu_bal6:`A dos: una respuesta verdadera, una inventada. Encuentra la verdadera: +2; si no, +2 para la otra persona.`,
 lg_balM:`{a} no se quitó la máscara en toda la noche en el Baile de máscaras`,lg_balF:`{a} desenmascaró a casi todo el mundo en el Baile de máscaras`,
 n_apn:`Yo nunca… en apnea`,d_apn:`¿Ya lo hiciste o nunca? Apuesta por el grupo sin revelar quién`,
-r_apn:`Una frase «Yo nunca…». En secreto: 🙋🏻 ya lo hice o 🙅🏻 nunca. Y apuesta: entre los demás, ¿cuántos lo han hecho? Apuesta exacta: +3 m de apnea; por uno: +1 m. Por defecto solo se revela el número, nunca los nombres. 🤐 Comodín ilimitado: tu respuesta no cuenta, ni tu apuesta esta ronda.`,
+r_apn:`«Yo nunca…»: responde en secreto y apuesta cuántas personas lo han hecho. Se revela el número, nunca los nombres.`,
 r_apn2:`A dos: una frase «Yo nunca…». En secreto: 🙋🏻 ya lo hice o 🙅🏻 nunca, y adivina la respuesta de la otra persona: +3 m de apnea si aciertas. A dos el anonimato es imposible: veréis vuestras respuestas. 🤐 Comodín ilimitado (0 esta ronda).`,
 apnNmT:`🫁 Revelación`,apnNm:`Mostrar los nombres`,apnNmD:`Por defecto solo se revela el número, nunca quién: más íntimo, más seguro.`,apnNm0:`Solo el número (anónimo)`,
 apY:`Ya lo hice`,apN:`Nunca`,apJ:`Comodín: me lo guardo`,apJx:`Anular el comodín`,apJD:`Comodín: tu respuesta no cuenta, ni tu apuesta esta ronda.`,
@@ -5089,7 +5089,7 @@ tu_apn6:`A dos: adivina si la otra persona lo ha hecho. A dos el anonimato es im
 lg_apnE:`{a} leyó al grupo como nadie en Yo nunca… en apnea`});
 GAD('it',{gcat_a:`18+ · Tra adulti`,a18:`18+: scegli il tono piccante o trash`,xRdy:`Pronto`,
 n_avd:`Obbligo o Verità sott'acqua`,d_avd:`Scegliere in segreto una sfida per qualcuno, più o meno profonda`,
-r_avd:`A ogni turno, in segreto, scegli per qualcuno una verità 💬 o un obbligo 🎬, più o meno profondo 🌊 (i livelli si aprono man mano). Ognuno scopre la sua carta e si tuffa: a voce, in videochiamata o per iscritto. Gli altri votano «superato». Superato: +🌊 a chi si tuffa, e altrettanto a chi ha scelto la carta se giocata a quel livello. Non te la senti? 🫧 un livello più dolce, 🛟 un jolly a partita, o passa (−1).`,
+r_avd:`Scegli in segreto una verità 💬 o una sfida 🎬 per qualcuno, poi ognuno scopre la sua. Non ti va? Addolcire, jolly o passare, sempre.`,
 r_avd2:`In due: a ogni turno scegli in segreto per l'altra persona una verità 💬 o un obbligo 🎬, più o meno profondo 🌊 (i livelli si aprono man mano). Poi ci si tuffa: a voce, in videochiamata o per iscritto. Tuffo: +🌊, e altrettanto a chi l'ha scelta se giocata a quel livello. Niente voto: ci si fida. Non te la senti? 🫧 più dolce, 🛟 un jolly a partita, o passa (−1).`,
 avV:`Verità`,avA:`Obbligo`,avWc:`Gli altri scelgono una carta…`,avFor:`Una carta per {n}`,
 avForD:`Superata al livello scelto, vale uguale per entrambi. Troppo a fondo, e l'altra persona risale…`,
@@ -5107,7 +5107,7 @@ tu_avd5:`Non te la senti? 🫧 un livello più dolce, 🛟 un jolly a partita, o
 tu_avd6:`In due: niente voto, ci si fida.`,
 lg_avdD:`{a} si è spinto fino al livello 🌊🌊🌊`,lg_avdR:`{a} ha saputo leggere i limiti di tutti in Obbligo o Verità sott'acqua`,
 n_bal:`Il Ballo in maschera`,d_bal:`Risposte audaci e anonime: chi si nasconde dietro la maschera?`,
-r_bal:`Una domanda audace per tutti. Ognuno risponde in segreto, in poche parole. Le risposte arrivano mascherate e mescolate: indovina chi ha scritto cosa (+1 per risposta giusta). Ogni persona che sbaglia sulla tua ti dà +1. 🎭 Non vuoi rispondere? Tieni la maschera: indovini lo stesso.`,
+r_bal:`Una domanda audace, risposte mascherate e mescolate: indovina chi ha scritto cosa. Anche ingannare dà punti. Non ti va? Tieni la maschera.`,
 r_bal2:`In due: ognuno scrive una risposta vera e una inventata. Indovina quella vera dell'altra persona: +2 se giusto, altrimenti +2 a lei. 🎭 Non te la senti? Tieni la maschera per questo turno.`,
 blQ:`La domanda del ballo`,blPh:`La tua risposta, in poche parole…`,blPhT:`La tua risposta vera…`,blPhF:`Una risposta inventata, credibile…`,blTrue:`Vera`,blFake:`Inventata`,
 blPs:`Tengo la maschera`,blPsD:`Nessuna risposta in questo turno: indovini lo stesso, senza punti per la tua risposta.`,blPsd:`Maschera tenuta per questo turno: nessun bisogno di giustificarsi.`,
@@ -5123,7 +5123,7 @@ tu_bal5:`Non vuoi rispondere? 🎭 Tieni la maschera: indovini lo stesso, senza 
 tu_bal6:`In due: una risposta vera, una inventata. Trova quella vera: +2, altrimenti +2 all'altra persona.`,
 lg_balM:`{a} ha tenuto la maschera tutta la sera al Ballo in maschera`,lg_balF:`{a} ha smascherato quasi tutti al Ballo in maschera`,
 n_apn:`Non ho mai… in apnea`,d_apn:`Già fatto o mai? Scommetti sul gruppo senza svelare chi`,
-r_apn:`Una frase «Non ho mai…». In segreto: 🙋🏻 già fatto o 🙅🏻 mai. E scommetti: tra gli altri, quanti l'hanno già fatto? Scommessa esatta: +3 m di apnea; per uno: +1 m. Di base si rivela solo il numero, mai i nomi. 🤐 Jolly illimitato: la tua risposta non conta, e nemmeno la scommessa in questo turno.`,
+r_apn:`«Non ho mai…»: rispondi in segreto, poi scommetti quante persone l'hanno fatto. Si rivela il numero, mai i nomi.`,
 r_apn2:`In due: una frase «Non ho mai…». In segreto: 🙋🏻 già fatto o 🙅🏻 mai, e indovina la risposta dell'altra persona: +3 m di apnea se giusto. In due l'anonimato è impossibile: vedrete le vostre risposte. 🤐 Jolly illimitato (0 in questo turno).`,
 apnNmT:`🫁 Rivelazione`,apnNm:`Mostra i nomi`,apnNmD:`Di base si rivela solo il numero, mai chi: più intimo, più sicuro.`,apnNm0:`Solo il numero (anonimo)`,
 apY:`Già fatto`,apN:`Mai`,apJ:`Jolly: lo tengo per me`,apJx:`Annulla il jolly`,apJD:`Jolly: la tua risposta non conta, e nemmeno la scommessa in questo turno.`,
@@ -5139,7 +5139,7 @@ tu_apn6:`In due: indovina se l'altra persona l'ha già fatto. In due l'anonimato
 lg_apnE:`{a} ha letto il gruppo come nessuno in Non ho mai… in apnea`});
 GAD('de',{gcat_a:`18+ · Unter Erwachsenen`,a18:`18+: Ton frech oder Trash wählen`,xRdy:`Bereit`,
 n_avd:`Wahrheit oder Pflicht unter Wasser`,d_avd:`Heimlich eine Aufgabe für jemanden wählen, mal flach, mal tief`,
-r_avd:`Jede Runde wählst du heimlich für jemanden eine Wahrheit 💬 oder eine Pflicht 🎬, flach oder tief 🌊 (tiefere Stufen öffnen sich nach und nach). Alle sehen ihre Karte und tauchen ab: laut, per Video oder schriftlich. Die anderen stimmen ab: „geschafft“. Geschafft: +🌊 für die Person, die taucht, und genauso viel für die, die die Karte gewählt hat, wenn auf dieser Stufe gespielt. Keine Lust? 🫧 eine sanftere Stufe, 🛟 ein Joker pro Spiel oder passen (−1).`,
+r_avd:`Wähle geheim eine Wahrheit 💬 oder Pflicht 🎬 für jemanden, dann deckt jeder seine auf. Keine Lust? Abmildern, Joker oder passen geht immer.`,
 r_avd2:`Zu zweit: Jede Runde wählst du heimlich für die andere Person eine Wahrheit 💬 oder eine Pflicht 🎬, flach oder tief 🌊 (tiefere Stufen öffnen sich nach und nach). Dann taucht ihr ab: laut, per Video oder schriftlich. Tauchgang: +🌊, und genauso viel für die, die gewählt hat, wenn auf dieser Stufe gespielt. Keine Abstimmung: ihr vertraut euch. Keine Lust? 🫧 sanfter, 🛟 ein Joker pro Spiel oder passen (−1).`,
 avV:`Wahrheit`,avA:`Pflicht`,avWc:`Die anderen wählen eine Karte…`,avFor:`Eine Karte für {n}`,
 avForD:`Auf der gewählten Stufe geschafft, bringt sie euch beiden gleich viel. Zu tief, und die andere Person taucht auf…`,
@@ -5157,7 +5157,7 @@ tu_avd5:`Keine Lust? 🫧 eine sanftere Stufe, 🛟 ein Joker pro Spiel oder pas
 tu_avd6:`Zu zweit: keine Abstimmung, ihr vertraut euch.`,
 lg_avdD:`{a} ist bis Stufe 🌊🌊🌊 abgetaucht`,lg_avdR:`{a} hat bei Wahrheit oder Pflicht unter Wasser alle Grenzen genau erkannt`,
 n_bal:`Der Maskenball`,d_bal:`Gewagte, anonyme Antworten: Wer steckt hinter der Maske?`,
-r_bal:`Eine gewagte Frage für alle. Alle antworten heimlich, in wenigen Worten. Die Antworten kommen maskiert und gemischt: Errate, wer was geschrieben hat (+1 pro Treffer). Jede Person, die bei deiner danebenliegt, bringt dir +1. 🎭 Keine Lust zu antworten? Behalte deine Maske auf: Raten darfst du trotzdem.`,
+r_bal:`Eine gewagte Frage, maskierte und gemischte Antworten: Rate, wer was schrieb. Täuschen bringt auch Punkte. Keine Lust? Behalte die Maske auf.`,
 r_bal2:`Zu zweit: Beide schreiben eine wahre und eine erfundene Antwort. Errate die wahre der anderen Person: +2 bei Treffer, sonst +2 für sie. 🎭 Keine Lust? Behalte die Maske diese Runde auf.`,
 blQ:`Die Frage des Abends`,blPh:`Deine Antwort, in wenigen Worten…`,blPhT:`Deine wahre Antwort…`,blPhF:`Eine glaubwürdige erfundene Antwort…`,blTrue:`Wahr`,blFake:`Erfunden`,
 blPs:`Maske aufbehalten`,blPsD:`Diese Runde keine Antwort: Du rätst trotzdem mit, nur ohne Punkte für deine Antwort.`,blPsd:`Maske bleibt diese Runde auf: Du musst nichts erklären.`,
@@ -5173,7 +5173,7 @@ tu_bal5:`Keine Lust zu antworten? 🎭 Behalte die Maske auf: Du rätst trotzdem
 tu_bal6:`Zu zweit: eine wahre Antwort, eine erfundene. Finde die wahre: +2, sonst +2 für die andere Person.`,
 lg_balM:`{a} hat beim Maskenball den ganzen Abend die Maske aufbehalten`,lg_balF:`{a} hat beim Maskenball fast alle entlarvt`,
 n_apn:`Ich hab noch nie… Luft anhalten`,d_apn:`Schon gemacht oder nie? Auf die Gruppe wetten, ohne zu verraten, wer`,
-r_apn:`Ein Satz „Ich hab noch nie…“. Heimlich: 🙋🏻 schon gemacht oder 🙅🏻 nie. Dann wetten: Wie viele der anderen haben es schon gemacht? Genau getroffen: +3 m Tauchtiefe; um eins daneben: +1 m. Standardmäßig wird nur die Zahl verraten, nie die Namen. 🤐 Joker unbegrenzt: Deine Antwort zählt nicht, deine Wette diese Runde auch nicht.`,
+r_apn:`„Ich habe noch nie …“: Antworte geheim und wette, wie viele es schon getan haben. Gezeigt wird die Zahl, nie die Namen.`,
 r_apn2:`Zu zweit: ein Satz „Ich hab noch nie…“. Heimlich: 🙋🏻 schon gemacht oder 🙅🏻 nie, und errate die Antwort der anderen Person: +3 m Tauchtiefe bei Treffer. Zu zweit ist Anonymität unmöglich: Ihr seht eure Antworten. 🤐 Joker unbegrenzt (0 diese Runde).`,
 apnNmT:`🫁 Auflösung`,apnNm:`Namen zeigen`,apnNmD:`Standardmäßig wird nur die Zahl verraten, nie wer: intimer, sicherer.`,apnNm0:`Nur die Zahl (anonym)`,
 apY:`Schon gemacht`,apN:`Nie`,apJ:`Joker: Das behalte ich für mich`,apJx:`Joker zurücknehmen`,apJD:`Joker: Deine Antwort zählt nicht, deine Wette diese Runde auch nicht.`,
@@ -5189,7 +5189,7 @@ tu_apn6:`Zu zweit: Errate, ob die andere Person es schon gemacht hat. Zu zweit i
 lg_apnE:`{a} hat die Gruppe bei Ich hab noch nie… Luft anhalten gelesen wie niemand sonst`});
 GAD('ru',{gcat_a:`18+ · Для взрослых`,a18:`18+: выберите тон «пикантный» или «треш»`,xRdy:`Готово`,
 n_avd:`Правда или действие под водой`,d_avd:`Тайно выбрать испытание для другого игрока — мельче или глубже`,
-r_avd:`Каждый раунд ты тайно выбираешь для кого-то правду 💬 или действие 🎬, мельче или глубже 🌊 (уровни открываются по ходу игры). Каждый видит свою карту и ныряет: вслух, по видео или письменно. Остальные голосуют: «засчитано». Засчитано: +🌊 нырнувшему и столько же тому, кто выбрал карту, если она сыграна на этом уровне. Не хочется? 🫧 уровень помягче, 🛟 один джокер за игру или пас (−1).`,
+r_avd:`Тайно выбери для кого-то правду 💬 или действие 🎬, потом каждый откроет своё. Не хочется? Смягчить, джокер или пропуск — всегда.`,
 r_avd2:`Вдвоём: каждый раунд ты тайно выбираешь для другого правду 💬 или действие 🎬, мельче или глубже 🌊 (уровни открываются по ходу игры). Потом оба ныряют: вслух, по видео или письменно. Нырок: +🌊 и столько же тому, кто выбрал, если сыграно на этом уровне. Без голосования: вы доверяете друг другу. Не хочется? 🫧 помягче, 🛟 один джокер за игру или пас (−1).`,
 avV:`Правда`,avA:`Действие`,avWc:`Остальные выбирают карту…`,avFor:`Карта для {n}`,
 avForD:`Если её сыграют на выбранном уровне, вы оба получите поровну. Слишком глубоко — и человек всплывёт…`,
@@ -5207,7 +5207,7 @@ tu_avd5:`Не хочется? 🫧 уровень помягче, 🛟 один 
 tu_avd6:`Вдвоём: без голосования, вы доверяете друг другу.`,
 lg_avdD:`{a}: нырок до уровня 🌊🌊🌊`,lg_avdR:`{a} точно угадывает чужие границы в «Правде или действии под водой»`,
 n_bal:`Бал-маскарад`,d_bal:`Смелые анонимные ответы: кто скрывается под маской?`,
-r_bal:`Один смелый вопрос для всех. Каждый тайно отвечает парой слов. Ответы приходят под масками и вперемешку: угадай, кто что написал (+1 за каждое попадание). Каждый, кто ошибся насчёт твоего ответа, приносит тебе +1. 🎭 Не хочется отвечать? Оставь маску: угадывать всё равно можно.`,
+r_bal:`Смелый вопрос и перемешанные ответы под масками: угадай, кто что написал. Обман тоже приносит очки. Не хочется? Останься в маске.`,
 r_bal2:`Вдвоём: каждый пишет один правдивый ответ и один выдуманный. Угадай правдивый ответ другого: +2 за попадание, иначе +2 ему. 🎭 Не хочется? Оставь маску в этом раунде.`,
 blQ:`Вопрос бала`,blPh:`Твой ответ, в паре слов…`,blPhT:`Твой правдивый ответ…`,blPhF:`Правдоподобный выдуманный ответ…`,blTrue:`Правда`,blFake:`Выдумка`,
 blPs:`Оставить маску`,blPsD:`В этом раунде без ответа: угадываешь всё равно, просто без очков за свой ответ.`,blPsd:`Маска остаётся в этом раунде: объяснять ничего не нужно.`,
@@ -5223,7 +5223,7 @@ tu_bal5:`Не хочется отвечать? 🎭 Оставь маску: у�
 tu_bal6:`Вдвоём: один ответ правдивый, другой выдуманный. Найди правдивый: +2, иначе +2 другому.`,
 lg_balM:`{a} весь вечер не снимает маску на Бале-маскараде`,lg_balF:`{a} разоблачает почти всех на Бале-маскараде`,
 n_apn:`Я никогда не… на задержке дыхания`,d_apn:`Уже было или никогда? Ставка на группу — без имён`,
-r_apn:`Фраза «Я никогда не…». Тайно: 🙋🏻 уже было или 🙅🏻 никогда. И ставка: сколько из остальных это делали? Точная ставка: +3 м задержки дыхания; ошибка на один: +1 м. По умолчанию раскрывается только число, никогда — имена. 🤐 Джокер без ограничений: твой ответ не считается, и ставка в этом раунде тоже.`,
+r_apn:`«Я никогда не…»: ответь тайно и угадай, сколько человек это делали. Откроется число, но не имена.`,
 r_apn2:`Вдвоём: фраза «Я никогда не…». Тайно: 🙋🏻 уже было или 🙅🏻 никогда, и угадай ответ другого: +3 м задержки дыхания за попадание. Вдвоём анонимность невозможна: вы увидите ответы друг друга. 🤐 Джокер без ограничений (0 в этом раунде).`,
 apnNmT:`🫁 Раскрытие`,apnNm:`Показывать имена`,apnNmD:`По умолчанию раскрывается только число, никогда — кто: так интимнее и безопаснее.`,apnNm0:`Только число (анонимно)`,
 apY:`Уже было`,apN:`Никогда`,apJ:`Джокер: оставлю это при себе`,apJx:`Отменить джокер`,apJD:`Джокер: твой ответ не считается, и ставка в этом раунде тоже.`,
@@ -5239,7 +5239,7 @@ tu_apn6:`Вдвоём: угадай, было ли это у другого. В�
 lg_apnE:`{a} читает группу как никто в «Я никогда не… на задержке дыхания»`});
 GAD('zh',{gcat_a:`18+ · 成年人专区`,a18:`18+：请选择暧昧或重口风格`,xRdy:`准备好了`,
 n_avd:`水下真心话大冒险`,d_avd:`偷偷为别人挑一个挑战，可浅可深`,
-r_avd:`每一轮，你偷偷为某人挑一张真心话 💬 或大冒险 🎬，可浅可深 🌊（深度随轮次逐步开放）。每个人翻开自己的卡就下潜：大声说、视频做或者打字。其他人投票“完成”。完成：下潜的人 +🌊，如果按选定深度完成，选卡的人也得同样分数。不想做？🫧 换浅一级，🛟 每局一次免死金牌，或者跳过（−1）。`,
+r_avd:`秘密为某人选真心话💬或大冒险🎬，然后各自揭晓。不想做？随时可以降低难度、用王牌或跳过。`,
 r_avd2:`两人局：每一轮，你偷偷为对方挑一张真心话 💬 或大冒险 🎬，可浅可深 🌊（深度随轮次逐步开放）。然后两人下潜：大声说、视频做或者打字。下潜 +🌊，按选定深度完成的话选卡的人也得同样分数。不投票：彼此信任。不想做？🫧 浅一级，🛟 每局一次免死金牌，或者跳过（−1）。`,
 avV:`真心话`,avA:`大冒险`,avWc:`其他人正在挑卡…`,avFor:`给 {n} 的一张卡`,
 avForD:`按你选的深度完成，你们俩得分一样多。太深的话，对方会浮上水面…`,
@@ -5257,7 +5257,7 @@ tu_avd5:`不想做？🫧 浅一级，🛟 每局一次免死金牌，或者跳�
 tu_avd6:`两人局：不投票，彼此信任。`,
 lg_avdD:`{a} 一路潜到了 🌊🌊🌊`,lg_avdR:`{a} 在水下真心话大冒险里把每个人的底线拿捏得刚刚好`,
 n_bal:`假面舞会`,d_bal:`大胆又匿名的回答：面具后面是谁？`,
-r_bal:`所有人回答同一个大胆的问题，每人偷偷写几个字。答案戴着面具、打乱出现：猜猜谁写了什么（猜对一个 +1）。每有一个人猜错你的答案，你 +1。🎭 不想回答？戴好面具：照样可以猜。`,
+r_bal:`一个大胆的问题，答案匿名打乱：猜猜谁写了什么。骗过别人也得分。不想答？戴着面具就好。`,
 r_bal2:`两人局：每人写一个真实答案和一个编的答案。猜出对方的真答案：猜对 +2，猜错对方 +2。🎭 不想回答？这一轮戴好面具。`,
 blQ:`舞会问题`,blPh:`你的答案，几个字就行…`,blPhT:`你的真实答案…`,blPhF:`一个编得像真的答案…`,blTrue:`真的`,blFake:`编的`,
 blPs:`戴好面具`,blPsD:`这一轮不回答：照样可以猜，只是你的答案不得分。`,blPsd:`这一轮戴着面具：不用解释。`,
@@ -5273,7 +5273,7 @@ tu_bal5:`不想回答？🎭 戴好面具：照样可以猜，只是你的答案
 tu_bal6:`两人局：一个真答案，一个编的。找出真的：+2，否则对方 +2。`,
 lg_balM:`{a} 在假面舞会上整晚都没摘下面具`,lg_balF:`{a} 在假面舞会上几乎揭穿了所有人`,
 n_apn:`我从来没有…憋气版`,d_apn:`做过还是从没？押注整个群体，不透露是谁`,
-r_apn:`一句“我从来没有…”。偷偷选：🙋🏻 做过，或 🙅🏻 从没。再押注：其他人里有几个做过？押中 +3 米憋气；差一个 +1 米。默认只公布人数，从不公布名字。🤐 免死金牌随便用：你的答案不计入，本轮押注也不算。`,
+r_apn:`“我从来没有……”：秘密作答，再猜有几个人做过。只公布人数，不公布名字。`,
 r_apn2:`两人局：一句“我从来没有…”。偷偷选：🙋🏻 做过，或 🙅🏻 从没，再猜对方的答案：猜对 +3 米憋气。两人局无法匿名：你们会看到彼此的答案。🤐 免死金牌随便用（本轮 0 分）。`,
 apnNmT:`🫁 揭晓方式`,apnNm:`显示名字`,apnNmD:`默认只公布人数，不公布是谁：更私密，更安心。`,apnNm0:`只显示人数（匿名）`,
 apY:`做过`,apN:`从没`,apJ:`免死金牌：这个我不说`,apJx:`取消免死金牌`,apJD:`免死金牌：你的答案不计入，本轮押注也不算。`,
@@ -5289,7 +5289,7 @@ tu_apn6:`两人局：猜对方有没有做过。两人局无法匿名。`,
 lg_apnE:`{a} 在“我从来没有…憋气版”里把大家看得最透`});
 GAD('he',{gcat_a:`18+ · בין מבוגרים`,a18:`18+: לבחור טון שובב או טראש`,xRdy:`מוכן`,
 n_avd:`אמת או חובה מתחת למים`,d_avd:`לבחור בסוד אתגר בשביל מישהו, רדוד או עמוק`,
-r_avd:`בכל סבב בוחרים בסוד בשביל מישהו אמת 💬 או חובה 🎬, רדודה או עמוקה 🌊 (הדרגות נפתחות לאורך המשחק). כל אחד מגלה את הקלף שלו וצולל: בקול, בווידאו או בכתב. האחרים מצביעים „בוצע“. בוצע: +🌊 למי שצולל, ואותו דבר למי שבחר את הקלף אם שוחק בדרגה שנבחרה. אין חשק? 🫧 דרגה עדינה יותר, 🛟 ג'וקר אחד למשחק, או לוותר (−1).`,
+r_avd:`בוחרים בסוד אמת 💬 או חובה 🎬 למישהו, ואז כל אחד מגלה את שלו. לא בא? תמיד אפשר לרכך, ג'וקר או לדלג.`,
 r_avd2:`בשניים: בכל סבב בוחרים בסוד בשביל השני אמת 💬 או חובה 🎬, רדודה או עמוקה 🌊 (הדרגות נפתחות לאורך המשחק). ואז שניכם צוללים: בקול, בווידאו או בכתב. צלילה: +🌊, ואותו דבר למי שבחר אם שוחק בדרגה שנבחרה. בלי הצבעה: סומכים זה על זה. אין חשק? 🫧 עדין יותר, 🛟 ג'וקר אחד למשחק, או לוותר (−1).`,
 avV:`אמת`,avA:`חובה`,avWc:`האחרים בוחרים קלף…`,avFor:`קלף בשביל {n}`,
 avForD:`אם יבוצע בדרגה שבחרתם, שניכם מקבלים אותו דבר. עמוק מדי – והצד השני יעלה לפני המים…`,
@@ -5307,7 +5307,7 @@ tu_avd5:`אין חשק? 🫧 דרגה עדינה יותר, 🛟 ג'וקר אחד
 tu_avd6:`בשניים: בלי הצבעה, סומכים זה על זה.`,
 lg_avdD:`{a}: צלילה עד דרגה 🌊🌊🌊`,lg_avdR:`{a}: קריאה מדויקת של הגבולות של כולם באמת או חובה מתחת למים`,
 n_bal:`נשף המסכות`,d_bal:`תשובות נועזות ואנונימיות: מי מסתתר מאחורי המסכה?`,
-r_bal:`שאלה נועזת אחת לכולם. כל אחד עונה בסוד, בכמה מילים. התשובות מגיעות עם מסכות ומעורבבות: לנחש מי כתב מה (+1 על כל ניחוש נכון). כל מי שטועה לגבי התשובה שלך נותן לך +1. 🎭 אין חשק לענות? להשאיר את המסכה: מנחשים בכל זאת.`,
+r_bal:`שאלה נועזת, תשובות במסכה ומעורבבות: מנחשים מי כתב מה. גם להטעות מזכה בנקודות. לא בא? נשארים עם המסכה.`,
 r_bal2:`בשניים: כל אחד כותב תשובה אמיתית אחת ותשובה מומצאת אחת. לנחש את האמיתית של השני: +2 אם צדקתם, אחרת +2 לשני. 🎭 אין חשק? להשאיר את המסכה בסבב הזה.`,
 blQ:`שאלת הנשף`,blPh:`התשובה שלך, בכמה מילים…`,blPhT:`התשובה האמיתית שלך…`,blPhF:`תשובה מומצאת ואמינה…`,blTrue:`אמיתית`,blFake:`מומצאת`,
 blPs:`להשאיר את המסכה`,blPsD:`בלי תשובה בסבב הזה: מנחשים בכל זאת, רק בלי נקודות על התשובה שלך.`,blPsd:`המסכה נשארת בסבב הזה: אין צורך להסביר.`,
@@ -5323,7 +5323,7 @@ tu_bal5:`אין חשק לענות? 🎭 להשאיר את המסכה: מנחשי
 tu_bal6:`בשניים: תשובה אחת אמיתית, אחת מומצאת. למצוא את האמיתית: +2, אחרת +2 לשני.`,
 lg_balM:`{a}: המסכה נשארה כל הערב בנשף המסכות`,lg_balF:`{a}: חשיפה של כמעט כולם בנשף המסכות`,
 n_apn:`אף פעם לא… בעצירת נשימה`,d_apn:`עשיתם או אף פעם? להמר על הקבוצה בלי לחשוף מי`,
-r_apn:`משפט „אף פעם לא…“. בסוד: 🙋🏻 כבר עשיתי או 🙅🏻 אף פעם. ולהמר: כמה מהאחרים כבר עשו את זה? הימור מדויק: ‎+3 מ׳ עצירת נשימה; בהפרש של אחד: ‎+1 מ׳. כברירת מחדל נחשף רק המספר, אף פעם לא השמות. 🤐 ג'וקר בלי הגבלה: התשובה שלך לא נספרת, וגם ההימור לא בסבב הזה.`,
+r_apn:`„אף פעם לא…”: עונים בסוד ומהמרים כמה כבר עשו את זה. חושפים את המספר, אף פעם לא את השמות.`,
 r_apn2:`בשניים: משפט „אף פעם לא…“. בסוד: 🙋🏻 כבר עשיתי או 🙅🏻 אף פעם, ולנחש את התשובה של השני: ‎+3 מ׳ עצירת נשימה אם צדקתם. בשניים אי אפשר להישאר אנונימיים: תראו את התשובות זה של זה. 🤐 ג'וקר בלי הגבלה (0 בסבב הזה).`,
 apnNmT:`🫁 חשיפה`,apnNm:`להציג שמות`,apnNmD:`כברירת מחדל נחשף רק המספר, אף פעם לא מי: אינטימי ובטוח יותר.`,apnNm0:`רק המספר (אנונימי)`,
 apY:`כבר עשיתי`,apN:`אף פעם`,apJ:`ג'וקר: את זה אשמור לעצמי`,apJx:`לבטל את הג'וקר`,apJD:`ג'וקר: התשובה שלך לא נספרת, וגם ההימור לא בסבב הזה.`,
@@ -5339,7 +5339,7 @@ tu_apn6:`בשניים: לנחש אם השני כבר עשה את זה. בשני�
 lg_apnE:`{a}: קריאה מושלמת של הקבוצה באף פעם לא… בעצירת נשימה`});
 GAD('pt',{gcat_a:`18+ · Entre adultos`,a18:`18+: escolha o tom picante ou trash`,xRdy:`Pronto`,
 n_avd:`Verdade ou Desafio debaixo d'água`,d_avd:`Escolher em segredo um desafio para alguém, mais raso ou mais fundo`,
-r_avd:`A cada rodada, em segredo, você escolhe para alguém uma verdade 💬 ou um desafio 🎬, mais raso ou mais fundo 🌊 (os níveis se abrem ao longo das rodadas). Cada um descobre sua carta e mergulha: em voz alta, por vídeo ou por escrito. Os outros votam «cumprido». Cumprido: +🌊 para quem mergulha, e o mesmo para quem escolheu a carta se jogada nesse nível. Sem vontade? 🫧 um nível mais leve, 🛟 um curinga por partida, ou passar (−1).`,
+r_avd:`Escolha em segredo uma verdade 💬 ou um desafio 🎬 para alguém; depois cada pessoa descobre o seu. Sem vontade? Suavizar, coringa ou passar, sempre.`,
 r_avd2:`A dois: a cada rodada você escolhe em segredo para a outra pessoa uma verdade 💬 ou um desafio 🎬, mais raso ou mais fundo 🌊 (os níveis se abrem ao longo das rodadas). Depois cada um mergulha: em voz alta, por vídeo ou por escrito. Mergulho: +🌊, e o mesmo para quem escolheu se jogado nesse nível. Sem voto: vocês confiam um no outro. Sem vontade? 🫧 mais leve, 🛟 um curinga por partida, ou passar (−1).`,
 avV:`Verdade`,avA:`Desafio`,avWc:`Os outros estão escolhendo uma carta…`,avFor:`Uma carta para {n}`,
 avForD:`Cumprida no nível escolhido, vale o mesmo para vocês dois. Fundo demais, e a pessoa volta à superfície…`,
@@ -5357,7 +5357,7 @@ tu_avd5:`Sem vontade? 🫧 um nível mais leve, 🛟 um curinga por partida, ou 
 tu_avd6:`A dois: sem voto, vocês confiam um no outro.`,
 lg_avdD:`{a} mergulhou até o nível 🌊🌊🌊`,lg_avdR:`{a} soube ler os limites de cada um em Verdade ou Desafio debaixo d'água`,
 n_bal:`O Baile de máscaras`,d_bal:`Respostas ousadas e anônimas: quem está por trás da máscara?`,
-r_bal:`Uma pergunta ousada para todo mundo. Cada um responde em segredo, em poucas palavras. As respostas chegam mascaradas e embaralhadas: adivinhe quem escreveu o quê (+1 por acerto). Cada pessoa que erra a sua te dá +1. 🎭 Sem vontade de responder? Fique de máscara: você adivinha mesmo assim.`,
+r_bal:`Uma pergunta ousada, respostas mascaradas e embaralhadas: adivinhe quem escreveu o quê. Enganar também pontua. Sem vontade? Fique de máscara.`,
 r_bal2:`A dois: cada um escreve uma resposta verdadeira e uma inventada. Adivinhe a verdadeira da outra pessoa: +2 se acertar, senão +2 para ela. 🎭 Sem vontade? Fique de máscara nesta rodada.`,
 blQ:`A pergunta do baile`,blPh:`Sua resposta, em poucas palavras…`,blPhT:`Sua resposta verdadeira…`,blPhF:`Uma resposta inventada e convincente…`,blTrue:`Verdadeira`,blFake:`Inventada`,
 blPs:`Ficar de máscara`,blPsD:`Sem resposta nesta rodada: você adivinha mesmo assim, só sem pontos pela sua resposta.`,blPsd:`De máscara nesta rodada: não precisa se justificar.`,
@@ -5373,7 +5373,7 @@ tu_bal5:`Sem vontade de responder? 🎭 Fique de máscara: você adivinha mesmo 
 tu_bal6:`A dois: uma resposta verdadeira, uma inventada. Ache a verdadeira: +2, senão +2 para a outra pessoa.`,
 lg_balM:`{a} ficou de máscara a noite toda no Baile de máscaras`,lg_balF:`{a} desmascarou quase todo mundo no Baile de máscaras`,
 n_apn:`Eu nunca… em apneia`,d_apn:`Já fez ou nunca? Aposte no grupo sem revelar quem`,
-r_apn:`Uma frase «Eu nunca…». Em segredo: 🙋🏻 já fiz ou 🙅🏻 nunca. E aposte: entre os outros, quantos já fizeram? Aposta exata: +3 m de apneia; por um: +1 m. Por padrão só o número é revelado, nunca os nomes. 🤐 Curinga à vontade: sua resposta não conta, nem sua aposta nesta rodada.`,
+r_apn:`“Eu nunca…”: responda em segredo e aposte quantas pessoas já fizeram. Revela-se o número, nunca os nomes.`,
 r_apn2:`A dois: uma frase «Eu nunca…». Em segredo: 🙋🏻 já fiz ou 🙅🏻 nunca, e adivinhe a resposta da outra pessoa: +3 m de apneia se acertar. A dois o anonimato é impossível: vocês verão as respostas um do outro. 🤐 Curinga à vontade (0 nesta rodada).`,
 apnNmT:`🫁 Revelação`,apnNm:`Mostrar os nomes`,apnNmD:`Por padrão só o número é revelado, nunca quem: mais íntimo, mais seguro.`,apnNm0:`Só o número (anônimo)`,
 apY:`Já fiz`,apN:`Nunca`,apJ:`Curinga: isso eu guardo para mim`,apJx:`Cancelar o curinga`,apJD:`Curinga: sua resposta não conta, nem sua aposta nesta rodada.`,
@@ -5654,7 +5654,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='f
 /* 🧶 / 🌶️ textes (9 langues) */
 const GFE=(l,o)=>Object.assign(GI18N[l].ui,o);
 GFE('fr',{n_fil:`Le Fil rouge`,d_fil:`Choisir, deviner les autres : qui sont les âmes sœurs de la soirée ?`,
-r_fil:`Chaque manche, un « plutôt ceci ou cela ? ». En secret, tu choisis pour toi ET tu devines le choix d'une à trois personnes. Lecture juste : +1. Vous deux seuls du même côté : duo rare, +1. Entre chaque paire se tisse un fil rouge, plus épais à chaque complicité. À la fin : les âmes sœurs de la soirée… et ceux qui ont tenu la chandelle.`,
+r_fil:`« Plutôt ceci ou cela ? » Choisis pour toi et devine le choix des autres. Chaque complicité tisse un fil rouge : qui seront les âmes sœurs ?`,
 r_fil2:`À deux : à quel point vous connaissez-vous ? Chaque manche, un « plutôt ceci ou cela ? ». Tu choisis pour toi et tu devines le choix de l'autre. Même choix : +1, chaque lecture juste : +1. Votre complicité se compte ensemble.`,
 coop_fil:`Votre complicité`,flQ:`Plutôt…`,flSp:`Les autres choisissent…`,flMe:`C'est ton choix. Maintenant, lis les autres :`,
 flP:`Et eux ? Devine leur choix`,flP2:`Et l'autre ? Devine son choix`,flPD:`Chaque lecture juste resserre votre fil.`,flDone:`C'est noté. Le fil se tisse en secret…`,
@@ -5671,7 +5671,7 @@ tu_fil3:`Mêmes choix, lectures justes : entre deux personnes, le fil rouge s'é
 tu_fil5:`À deux : chacun choisit et devine l'autre. Votre complicité se compte ensemble.`,
 lg_filS:`{a} & {b} : âmes sœurs de la soirée au Fil rouge`,lg_filR:`{a} a lu tout le monde au Fil rouge`,
 n_epi:`Équipage épicé`,d_epi:`Des questions osées taillées pour la composition de votre groupe`,
-r_epi:`Les questions dépendent de l'équipage : une fille et des garçons, l'inverse, parité, que des filles, que des garçons… Chaque manche, en secret : tu votes pour quelqu'un, ou tu devines le choix d'un groupe (« la seule fille choisit, les garçons devinent »). Vote du groupe : +1. Bien deviné : +2. 🫧 Passer : toujours possible, sans explication.`,
+r_epi:`Des questions taillées pour votre groupe. En secret : vote pour quelqu'un, ou devine un choix. Passer est toujours possible.`,
 r_epi2:`À deux : « qui de nous deux ? ». Chacun choisit en secret ; même choix : +1 chacun. 🫧 Passer : toujours possible.`,
 epCrew:`Équipage`,epV1:`{n} choisit en secret · les autres devinent`,epVs:`{n} choisissent en secret · les autres devinent`,
 epAll:`Tout le monde vote (soi compris)`,epAllF:`Tout le monde vote, parmi les filles`,epAllH:`Tout le monde vote, parmi les garçons`,
@@ -5683,7 +5683,7 @@ tu_epi3:`Révélation ! Bien deviné : +2. Le choix de l'équipage : +1.`,tu_epi
 tu_epi5:`Pas envie ? 🫧 Passer, sans explication. Personne n'est obligé de rien.`,
 lg_epiE:`{a} a fait chavirer l'Équipage épicé`,lg_epiG:`{a} a lu l'Équipage épicé comme personne`});
 GFE('en',{n_fil:`The Red Thread`,d_fil:`Choose, read the others: who are tonight's soulmates?`,
-r_fil:`Each round, a "this or that?". Secretly, you pick for yourself AND guess the choice of one to three people. Right read: +1. Just you two on one side: rare duo, +1. A red thread weaves between every pair, thicker with every bit of chemistry. At the end: tonight's soulmates… and those who played gooseberry.`,
+r_fil:`"This or that?" Choose for yourself and guess what others chose. Every match weaves a red thread: who will be soulmates?`,
 r_fil2:`For two: how well do you know each other? Each round, a "this or that?". You pick for yourself and guess the other's pick. Same pick: +1, each right read: +1. Your chemistry is scored together.`,
 coop_fil:`Your chemistry`,flQ:`Would you rather…`,flSp:`The others are choosing…`,flMe:`That's your pick. Now read the others:`,
 flP:`And them? Guess their pick`,flP2:`And the other? Guess their pick`,flPD:`Every right read tightens your thread.`,flDone:`Got it. The thread is weaving in secret…`,
@@ -5700,7 +5700,7 @@ tu_fil3:`Same picks, right reads: the red thread between two people grows thicke
 tu_fil5:`For two: each picks and guesses the other. Your chemistry is scored together.`,
 lg_filS:`{a} & {b}: tonight's soulmates in The Red Thread`,lg_filR:`{a} read everyone in The Red Thread`,
 n_epi:`Spicy Crew`,d_epi:`Daring questions tailored to who's in your group`,
-r_epi:`The questions depend on the crew: one woman and some men, the reverse, even split, all women, all men… Each round, secretly: you vote for someone, or you guess a group's pick ("the only woman picks, the men guess"). Group's pick: +1. Right guess: +2. 🫧 Pass: always possible, no explanation.`,
+r_epi:`Questions made for your group. In secret: vote for someone, or guess a choice. You can always pass.`,
 r_epi2:`For two: "which of us two?". Each picks in secret; same pick: +1 each. 🫧 Pass: always possible.`,
 epCrew:`Crew`,epV1:`{n} picks in secret · the others guess`,epVs:`{n} pick in secret · the others guess`,
 epAll:`Everyone votes (yourself included)`,epAllF:`Everyone votes, among the women`,epAllH:`Everyone votes, among the men`,
@@ -5712,7 +5712,7 @@ tu_epi3:`Reveal! Right guess: +2. The crew's pick: +1.`,tu_epi4:`When everyone v
 tu_epi5:`Not feeling it? 🫧 Pass, no explanation. Nobody has to do anything.`,
 lg_epiE:`{a} rocked the boat in Spicy Crew`,lg_epiG:`{a} read the Spicy Crew like nobody else`});
 GFE('es',{n_fil:`El Hilo Rojo`,d_fil:`Elegir, adivinar a los demás: ¿quiénes son las almas gemelas de la noche?`,
-r_fil:`Cada ronda, un «¿esto o aquello?». En secreto, eliges para ti Y adivinas la elección de una a tres personas. Lectura acertada: +1. Solo vosotros dos en un lado: dúo raro, +1. Entre cada pareja se teje un hilo rojo, más grueso con cada complicidad. Al final: las almas gemelas de la noche… y quienes sujetaron la vela.`,
+r_fil:`«¿Esto o aquello?» Elige y adivina lo que eligen otras personas. Cada complicidad teje un hilo rojo: ¿quiénes serán almas gemelas?`,
 r_fil2:`A dos: ¿cuánto os conocéis? Cada ronda, un «¿esto o aquello?». Eliges para ti y adivinas la elección de la otra persona. Misma elección: +1, cada lectura acertada: +1. Vuestra complicidad se cuenta juntos.`,
 coop_fil:`Vuestra complicidad`,flQ:`Prefieres…`,flSp:`Los demás eligen…`,flMe:`Esa es tu elección. Ahora, lee a los demás:`,
 flP:`¿Y ellos? Adivina su elección`,flP2:`¿Y la otra persona? Adivina su elección`,flPD:`Cada lectura acertada estrecha vuestro hilo.`,flDone:`Anotado. El hilo se teje en secreto…`,
@@ -5729,7 +5729,7 @@ tu_fil3:`Mismas elecciones, lecturas acertadas: el hilo rojo entre dos personas 
 tu_fil5:`A dos: cada cual elige y adivina a la otra persona. Vuestra complicidad se cuenta juntos.`,
 lg_filS:`{a} & {b}: almas gemelas de la noche en El Hilo Rojo`,lg_filR:`{a} leyó a todo el mundo en El Hilo Rojo`,
 n_epi:`Tripulación picante`,d_epi:`Preguntas atrevidas hechas a medida de vuestro grupo`,
-r_epi:`Las preguntas dependen de la tripulación: una chica y varios chicos, al revés, paridad, solo chicas, solo chicos… Cada ronda, en secreto: votas por alguien o adivinas la elección de un grupo («la única chica elige, los chicos adivinan»). Elección del grupo: +1. Bien adivinado: +2. 🫧 Pasar: siempre posible, sin explicaciones.`,
+r_epi:`Preguntas a medida de vuestro grupo. En secreto: vota por alguien o adivina una elección. Siempre se puede pasar.`,
 r_epi2:`A dos: «¿quién de los dos?». Cada cual elige en secreto; misma elección: +1 cada uno. 🫧 Pasar: siempre posible.`,
 epCrew:`Tripulación`,epV1:`{n} elige en secreto · los demás adivinan`,epVs:`{n} eligen en secreto · los demás adivinan`,
 epAll:`Todo el mundo vota (uno mismo incluido)`,epAllF:`Todo el mundo vota, entre las chicas`,epAllH:`Todo el mundo vota, entre los chicos`,
@@ -5741,7 +5741,7 @@ tu_epi3:`¡Revelación! Bien adivinado: +2. La elección de la tripulación: +1.
 tu_epi5:`¿Sin ganas? 🫧 Pasar, sin explicaciones. Nadie está obligado a nada.`,
 lg_epiE:`{a} hizo zozobrar a la Tripulación picante`,lg_epiG:`{a} leyó a la Tripulación picante como nadie`});
 GFE('it',{n_fil:`Il Filo Rosso`,d_fil:`Scegliere, indovinare gli altri: chi sono le anime gemelle della serata?`,
-r_fil:`Ogni manche, un «meglio questo o quello?». In segreto scegli per te E indovini la scelta di una, due o tre persone. Lettura giusta: +1. Solo voi due da una parte: duo raro, +1. Tra ogni coppia si tesse un filo rosso, più spesso a ogni intesa. Alla fine: le anime gemelle della serata… e chi ha retto il moccolo.`,
+r_fil:`«Questo o quello?» Scegli per te e indovina le scelte altrui. Ogni complicità tesse un filo rosso: chi saranno le anime gemelle?`,
 r_fil2:`In due: quanto vi conoscete? Ogni manche, un «meglio questo o quello?». Scegli per te e indovini la scelta dell'altra persona. Stessa scelta: +1, ogni lettura giusta: +1. La vostra intesa si conta insieme.`,
 coop_fil:`La vostra intesa`,flQ:`Meglio…`,flSp:`Gli altri scelgono…`,flMe:`Questa è la tua scelta. Ora leggi gli altri:`,
 flP:`E loro? Indovina la loro scelta`,flP2:`E l'altra persona? Indovina la sua scelta`,flPD:`Ogni lettura giusta stringe il vostro filo.`,flDone:`Fatto. Il filo si tesse in segreto…`,
@@ -5758,7 +5758,7 @@ tu_fil3:`Stesse scelte, letture giuste: il filo rosso tra due persone si ispessi
 tu_fil5:`In due: ognuno sceglie e indovina l'altra persona. La vostra intesa si conta insieme.`,
 lg_filS:`{a} & {b}: anime gemelle della serata nel Filo Rosso`,lg_filR:`{a} ha letto tutti nel Filo Rosso`,
 n_epi:`Equipaggio piccante`,d_epi:`Domande audaci su misura per il vostro gruppo`,
-r_epi:`Le domande dipendono dall'equipaggio: una ragazza e dei ragazzi, il contrario, parità, solo ragazze, solo ragazzi… Ogni manche, in segreto: voti per qualcuno o indovini la scelta di un gruppo («l'unica ragazza sceglie, i ragazzi indovinano»). Scelta del gruppo: +1. Indovinato: +2. 🫧 Passare: sempre possibile, senza spiegazioni.`,
+r_epi:`Domande su misura per il vostro gruppo. In segreto: vota qualcuno o indovina una scelta. Si può sempre passare.`,
 r_epi2:`In due: «chi di noi due?». Ognuno sceglie in segreto; stessa scelta: +1 a testa. 🫧 Passare: sempre possibile.`,
 epCrew:`Equipaggio`,epV1:`{n} sceglie in segreto · gli altri indovinano`,epVs:`{n} scelgono in segreto · gli altri indovinano`,
 epAll:`Votano tutti (anche per sé)`,epAllF:`Votano tutti, tra le ragazze`,epAllH:`Votano tutti, tra i ragazzi`,
@@ -5770,7 +5770,7 @@ tu_epi3:`Rivelazione! Indovinato: +2. La scelta dell'equipaggio: +1.`,tu_epi4:`Q
 tu_epi5:`Non ti va? 🫧 Passa, senza spiegazioni. Nessuno è obbligato a niente.`,
 lg_epiE:`{a} ha fatto ondeggiare l'Equipaggio piccante`,lg_epiG:`{a} ha letto l'Equipaggio piccante come nessuno`});
 GFE('de',{n_fil:`Der rote Faden`,d_fil:`Wählen, die anderen erraten: Wer sind die Seelenverwandten des Abends?`,
-r_fil:`Jede Runde ein „lieber dies oder das?“. Geheim wählst du für dich UND errätst die Wahl von ein bis drei Personen. Richtig gelesen: +1. Nur ihr zwei auf einer Seite: seltenes Duo, +1. Zwischen jedem Paar spannt sich ein roter Faden, mit jedem Gleichklang dicker. Am Ende: die Seelenverwandten des Abends… und wer das fünfte Rad am Wagen war.`,
+r_fil:`„Dies oder das?“ Wähle für dich und errate die Wahl der anderen. Jeder Treffer spinnt einen roten Faden: Wer sind die Seelenverwandten?`,
 r_fil2:`Zu zweit: Wie gut kennt ihr euch? Jede Runde ein „lieber dies oder das?“. Du wählst für dich und errätst die Wahl der anderen Person. Gleiche Wahl: +1, jedes richtige Lesen: +1. Euer Gleichklang zählt gemeinsam.`,
 coop_fil:`Euer Gleichklang`,flQ:`Lieber…`,flSp:`Die anderen wählen…`,flMe:`Das ist deine Wahl. Jetzt lies die anderen:`,
 flP:`Und sie? Errate ihre Wahl`,flP2:`Und die andere Person? Errate ihre Wahl`,flPD:`Jedes richtige Lesen zieht euren Faden enger.`,flDone:`Notiert. Der Faden spinnt sich im Geheimen…`,
@@ -5787,7 +5787,7 @@ tu_fil3:`Gleiche Wahl, richtig gelesen: Der rote Faden zwischen zwei Personen wi
 tu_fil5:`Zu zweit: Jede Person wählt und errät die andere. Euer Gleichklang zählt gemeinsam.`,
 lg_filS:`{a} & {b}: Seelenverwandte des Abends beim roten Faden`,lg_filR:`{a} hat beim roten Faden alle gelesen`,
 n_epi:`Scharfe Crew`,d_epi:`Gewagte Fragen, zugeschnitten auf eure Gruppe`,
-r_epi:`Die Fragen hängen von der Crew ab: eine Frau und mehrere Männer, umgekehrt, ausgeglichen, nur Frauen, nur Männer… Jede Runde, geheim: Du stimmst für jemanden oder errätst die Wahl einer Gruppe („die einzige Frau wählt, die Männer raten“). Wahl der Gruppe: +1. Richtig geraten: +2. 🫧 Passen: immer möglich, ohne Erklärung.`,
+r_epi:`Fragen, die zu eurer Gruppe passen. Geheim: Stimme für jemanden oder errate eine Wahl. Passen geht immer.`,
 r_epi2:`Zu zweit: „wer von uns beiden?“. Jede Person wählt geheim; gleiche Wahl: je +1. 🫧 Passen: immer möglich.`,
 epCrew:`Crew`,epV1:`{n} wählt geheim · die anderen raten`,epVs:`{n} wählen geheim · die anderen raten`,
 epAll:`Alle stimmen ab (auch für sich selbst)`,epAllF:`Alle stimmen ab, unter den Frauen`,epAllH:`Alle stimmen ab, unter den Männern`,
@@ -5799,7 +5799,7 @@ tu_epi3:`Auflösung! Richtig geraten: +2. Die Wahl der Crew: +1.`,tu_epi4:`Wenn 
 tu_epi5:`Keine Lust? 🫧 Passen, ohne Erklärung. Niemand muss irgendwas.`,
 lg_epiE:`{a} hat die Scharfe Crew zum Schaukeln gebracht`,lg_epiG:`{a} hat die Scharfe Crew gelesen wie niemand sonst`});
 GFE('ru',{n_fil:`Красная нить`,d_fil:`Выбирай, угадывай других: кто сегодня родственные души?`,
-r_fil:`Каждый раунд — «это или то?». Тайно выбираешь за себя И угадываешь выбор одного–трёх человек. Угадал(а): +1. Только вы двое на одной стороне: редкий дуэт, +1. Между каждой парой тянется красная нить, с каждым совпадением толще. В финале — родственные души вечера… и те, кто держал свечку.`,
+r_fil:`«То или это?» Выбери за себя и угадай выбор других. Каждое совпадение плетёт красную нить: кто же родственные души?`,
 r_fil2:`Вдвоём: насколько хорошо вы знаете друг друга? Каждый раунд — «это или то?». Выбираешь за себя и угадываешь выбор другого. Одинаковый выбор: +1, каждое верное угадывание: +1. Ваша близость считается вместе.`,
 coop_fil:`Ваша близость`,flQ:`Что лучше…`,flSp:`Остальные выбирают…`,flMe:`Это твой выбор. Теперь прочитай других:`,
 flP:`А они? Угадай их выбор`,flP2:`А другой человек? Угадай его выбор`,flPD:`Каждое верное угадывание натягивает вашу нить.`,flDone:`Принято. Нить плетётся втайне…`,
@@ -5816,7 +5816,7 @@ tu_fil3:`Одинаковый выбор, верные догадки: крас�
 tu_fil5:`Вдвоём: каждый выбирает и угадывает другого. Ваша близость считается вместе.`,
 lg_filS:`{a} & {b}: родственные души вечера в «Красной нити»`,lg_filR:`{a} прочитал(а) всех в «Красной нити»`,
 n_epi:`Острый экипаж`,d_epi:`Смелые вопросы под состав вашей компании`,
-r_epi:`Вопросы зависят от экипажа: одна девушка и несколько парней, наоборот, поровну, только девушки, только парни… Каждый раунд тайно: голосуешь за кого-то или угадываешь выбор группы («единственная девушка выбирает, парни угадывают»). Выбор группы: +1. Угадал(а): +2. 🫧 Пас: всегда можно, без объяснений.`,
+r_epi:`Вопросы под вашу компанию. Тайно: голосуй за кого-то или угадывай выбор. Пропустить можно всегда.`,
 r_epi2:`Вдвоём: «кто из нас двоих?». Каждый выбирает тайно; одинаковый выбор: по +1. 🫧 Пас: всегда можно.`,
 epCrew:`Экипаж`,epV1:`{n} выбирает тайно · остальные угадывают`,epVs:`{n} выбирают тайно · остальные угадывают`,
 epAll:`Голосуют все (можно за себя)`,epAllF:`Голосуют все, среди девушек`,epAllH:`Голосуют все, среди парней`,
@@ -5828,7 +5828,7 @@ tu_epi3:`Раскрытие! Угадал(а): +2. Выбор экипажа: +1
 tu_epi5:`Не хочется? 🫧 Пас, без объяснений. Никто никому ничего не должен.`,
 lg_epiE:`{a} раскачал(а) «Острый экипаж»`,lg_epiG:`{a} прочитал(а) «Острый экипаж» как никто`});
 GFE('zh',{n_fil:`红线`,d_fil:`自己选，再猜别人：今晚的灵魂伴侣是谁？`,
-r_fil:`每一轮都是“这个还是那个？”。你秘密地为自己选择，同时猜一到三个人的选择。猜对：+1。只有你们两人站在同一边：稀有二人组，+1。每一对之间都会织起一根红线，越默契越粗。最后揭晓：今晚的灵魂伴侣……以及当了电灯泡的人。`,
+r_fil:`“这个还是那个？”选你的，再猜别人的。每次默契都织出一根红线：谁是灵魂伴侣？`,
 r_fil2:`两人模式：你们有多了解彼此？每一轮都是“这个还是那个？”。你为自己选择，并猜对方的选择。选择相同：+1，每猜对一次：+1。默契值一起计算。`,
 coop_fil:`你们的默契`,flQ:`你更喜欢……`,flSp:`其他人正在选择……`,flMe:`这是你的选择。现在来猜猜别人：`,
 flP:`他们呢？猜猜他们的选择`,flP2:`对方呢？猜猜对方的选择`,flPD:`每猜对一次，你们的线就拉紧一点。`,flDone:`已记录。红线正在悄悄编织……`,
@@ -5845,7 +5845,7 @@ tu_fil3:`选择相同、猜得准：两人之间的红线就会变粗。`,tu_fil
 tu_fil5:`两人模式：各自选择并猜对方。默契值一起计算。`,
 lg_filS:`{a} & {b}：《红线》中今晚的灵魂伴侣`,lg_filR:`{a} 在《红线》中看透了所有人`,
 n_epi:`火辣船员`,d_epi:`根据你们这群人的组成量身定做的大胆问题`,
-r_epi:`问题取决于船员组成：一个女生和几个男生、反过来、男女相当、全是女生、全是男生……每一轮秘密进行：你投票给某人，或者猜一个群体的选择（“唯一的女生来选，男生们来猜”）。群体的选择：+1。猜对：+2。🫧 跳过：随时可以，无需解释。`,
+r_epi:`专为你们这群人准备的问题。秘密投票选人，或猜别人的选择。随时可以跳过。`,
 r_epi2:`两人模式：“我们俩谁更……？”。各自秘密选择；选择相同：各 +1。🫧 跳过：随时可以。`,
 epCrew:`船员`,epV1:`{n} 秘密选择 · 其他人来猜`,epVs:`{n} 秘密选择 · 其他人来猜`,
 epAll:`所有人投票（可以投自己）`,epAllF:`所有人投票，在女生中选`,epAllH:`所有人投票，在男生中选`,
@@ -5857,7 +5857,7 @@ tu_epi3:`揭晓！猜对：+2。船员的选择：+1。`,tu_epi4:`所有人投�
 tu_epi5:`不想玩？🫧 跳过，无需解释。没有人必须做任何事。`,
 lg_epiE:`{a} 让《火辣船员》翻了船`,lg_epiG:`{a} 把《火辣船员》看得最透`});
 GFE('he',{n_fil:`החוט האדום`,d_fil:`לבחור, לנחש את האחרים: מי הנשמות התאומות של הערב?`,
-r_fil:`בכל סבב: „זה או זה?”. בסוד בוחרים בשביל עצמך וגם מנחשים את הבחירה של אחד עד שלושה אנשים. ניחוש נכון: ‎+1. רק שניכם באותו צד: צמד נדיר, ‎+1. בין כל זוג נטווה חוט אדום, עבה יותר עם כל הבנה הדדית. בסוף: הנשמות התאומות של הערב… ומי שהחזיקו את הנר.`,
+r_fil:`„זה או זה?” בוחרים לעצמנו ומנחשים מה אחרים בחרו. כל התאמה טווה חוט אדום: מי יהיו הנפשות התאומות?`,
 r_fil2:`בשניים: כמה טוב אתם מכירים? בכל סבב: „זה או זה?”. בוחרים בשביל עצמך ומנחשים את הבחירה של השני. אותה בחירה: ‎+1, כל ניחוש נכון: ‎+1. ההבנה ההדדית נספרת ביחד.`,
 coop_fil:`ההבנה ההדדית שלכם`,flQ:`מה עדיף…`,flSp:`האחרים בוחרים…`,flMe:`זו הבחירה שלך. עכשיו לקרוא את האחרים:`,
 flP:`ומה איתם? לנחש את הבחירה שלהם`,flP2:`ומה עם השני? לנחש את הבחירה`,flPD:`כל ניחוש נכון מהדק את החוט ביניכם.`,flDone:`נרשם. החוט נטווה בסוד…`,
@@ -5874,7 +5874,7 @@ tu_fil3:`אותן בחירות, ניחושים נכונים: החוט האדום
 tu_fil5:`בשניים: כל אחד בוחר ומנחש את השני. ההבנה ההדדית נספרת ביחד.`,
 lg_filS:`{a} & {b}: הנשמות התאומות של הערב בחוט האדום`,lg_filR:`{a} קרא/ה את כולם בחוט האדום`,
 n_epi:`צוות פיקנטי`,d_epi:`שאלות נועזות שמותאמות להרכב של הקבוצה שלכם`,
-r_epi:`השאלות תלויות בצוות: בחורה אחת וכמה בחורים, ההפך, שוויון, רק בחורות, רק בחורים… בכל סבב, בסוד: מצביעים בשביל מישהו, או מנחשים את הבחירה של קבוצה („הבחורה היחידה בוחרת, הבחורים מנחשים”). בחירת הקבוצה: ‎+1. ניחוש נכון: ‎+2. 🫧 לדלג: תמיד אפשר, בלי הסברים.`,
+r_epi:`שאלות שמותאמות לקבוצה שלכם. בסוד: מצביעים למישהו או מנחשים בחירה. תמיד אפשר לדלג.`,
 r_epi2:`בשניים: „מי משנינו?”. כל אחד בוחר בסוד; אותה בחירה: ‎+1 לכל אחד. 🫧 לדלג: תמיד אפשר.`,
 epCrew:`צוות`,epV1:`{n} בוחר/ת בסוד · האחרים מנחשים`,epVs:`{n} בוחרים בסוד · האחרים מנחשים`,
 epAll:`כולם מצביעים (גם בשביל עצמם)`,epAllF:`כולם מצביעים, מבין הבחורות`,epAllH:`כולם מצביעים, מבין הבחורים`,
@@ -5886,7 +5886,7 @@ tu_epi3:`חשיפה! ניחוש נכון: ‎+2. בחירת הצוות: ‎+1.`,
 tu_epi5:`אין חשק? 🫧 לדלג, בלי הסברים. אף אחד לא חייב שום דבר.`,
 lg_epiE:`{a} טלטל/ה את הצוות הפיקנטי`,lg_epiG:`{a} קרא/ה את הצוות הפיקנטי כמו אף אחד`});
 GFE('pt',{n_fil:`O Fio Vermelho`,d_fil:`Escolher, adivinhar os outros: quem são as almas gêmeas da noite?`,
-r_fil:`Cada rodada, um «isto ou aquilo?». Em segredo, você escolhe por si E adivinha a escolha de uma a três pessoas. Leitura certa: +1. Só vocês dois de um lado: dupla rara, +1. Entre cada par se tece um fio vermelho, mais grosso a cada sintonia. No fim: as almas gêmeas da noite… e quem segurou vela.`,
+r_fil:`“Isto ou aquilo?” Escolha por você e adivinhe a escolha dos outros. Cada sintonia tece um fio vermelho: quem serão as almas gêmeas?`,
 r_fil2:`A dois: quanto vocês se conhecem? Cada rodada, um «isto ou aquilo?». Você escolhe por si e adivinha a escolha da outra pessoa. Mesma escolha: +1, cada leitura certa: +1. A sintonia de vocês conta junta.`,
 coop_fil:`A sintonia de vocês`,flQ:`Prefere…`,flSp:`Os outros estão escolhendo…`,flMe:`Essa é sua escolha. Agora, leia os outros:`,
 flP:`E eles? Adivinhe a escolha deles`,flP2:`E a outra pessoa? Adivinhe a escolha dela`,flPD:`Cada leitura certa aperta o fio de vocês.`,flDone:`Anotado. O fio se tece em segredo…`,
@@ -5903,7 +5903,7 @@ tu_fil3:`Mesmas escolhas, leituras certas: o fio vermelho entre duas pessoas eng
 tu_fil5:`A dois: cada um escolhe e adivinha o outro. A sintonia de vocês conta junta.`,
 lg_filS:`{a} & {b}: almas gêmeas da noite em O Fio Vermelho`,lg_filR:`{a} leu todo mundo em O Fio Vermelho`,
 n_epi:`Tripulação Picante`,d_epi:`Perguntas ousadas sob medida para o seu grupo`,
-r_epi:`As perguntas dependem da tripulação: uma garota e vários caras, o contrário, paridade, só garotas, só caras… Cada rodada, em segredo: você vota em alguém ou adivinha a escolha de um grupo («a única garota escolhe, os caras adivinham»). Escolha do grupo: +1. Acertou: +2. 🫧 Passar: sempre possível, sem explicação.`,
+r_epi:`Perguntas sob medida para o grupo. Em segredo: vote em alguém ou adivinhe uma escolha. Sempre dá para passar.`,
 r_epi2:`A dois: «quem de nós dois?». Cada um escolhe em segredo; mesma escolha: +1 cada. 🫧 Passar: sempre possível.`,
 epCrew:`Tripulação`,epV1:`{n} escolhe em segredo · os outros adivinham`,epVs:`{n} escolhem em segredo · os outros adivinham`,
 epAll:`Todo mundo vota (inclusive em si)`,epAllF:`Todo mundo vota, entre as garotas`,epAllH:`Todo mundo vota, entre os caras`,

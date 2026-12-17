@@ -501,7 +501,7 @@ GAMES.frg={icon:'🧩',min:2,max:8,dur:10,tags:['coop'],core:{fTwin,fCount,fSus,
  act(s,from,a){const g=s.game;if(g.st!='q'||!s.order.includes(from))return false;const z=g.z,v=String(a.v??'');const ok=g.t=='j'?(z.C[from]||[]).some(c=>fK(c)==v):g.t=='c'?z.O.includes(v):z.G.some(c=>fK(c)==v);if(!ok)return false;
   if(g.v[from]==v){delete g.v[from];delete g.done[from];return true}g.v[from]=v;g.x[from]&&g.x[from].l++;g.done[from]=1;return true},
  /* tout le monde doit être sûr : la manche se ferme quand toutes les réponses sont posées ; la majorité ne suffit pas */
- next(s){const g=s.game;if(g.st=='q'){const L=s.order.filter(n=>g.v[n]!=null),A=g.z.A,G=L.filter(n=>g.v[n]==A),al=s.order.filter(n=>X.gWt(s).includes(n)),win=al.length>0&&al.every(n=>g.v[n]==A);G.forEach(n=>{g.sc[n]++;g.x[n]&&g.x[n].o++});if(win){g.ok++;s.order.forEach(n=>g.sc[n]=(g.sc[n]||0)+1)}g.res={win,G};gWait(g,FZ.V,'r',1);return}
+ next(s){const g=s.game;if(g.st=='q'){const L=s.order.filter(n=>g.v[n]!=null),A=g.z.A,G=L.filter(n=>g.v[n]==A),al=s.order.filter(n=>(s.players.find(p=>p.name==n)||{}).online||g.v[n]!=null),win=al.length>0&&al.every(n=>g.v[n]==A);G.forEach(n=>{g.sc[n]++;g.x[n]&&g.x[n].o++});if(win){g.ok++;al.forEach(n=>g.sc[n]=(g.sc[n]||0)+1)}g.res={win,G};gWait(g,FZ.V,'r',1);return}
   g.r++;if(g.r>=g.n){g.r=g.n-1;g.over=1;return}this.go(s)},
  hide(g,n){if(g.st!='q')return g;const z=g.z,o={...z,A:null};if(z.C)o.C=z.C[n]?{[n]:z.C[n]}:z.C;if(z.P)o.P=z.P[n]?{[n]:z.P[n]}:z.P;/* on voit qui a répondu, jamais quoi */return{...g,z:o,v:Object.fromEntries(Object.entries(g.v).map(([p,v])=>[p,p==n?v:'?']))}},
  fin(s){const g=s.game;return{pts:g.sc,coop:{v:g.ok,max:g.n}}},
