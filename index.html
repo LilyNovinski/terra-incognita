@@ -51,7 +51,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&text=by&display=swap">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="icons.js?v=2"></script>
-<script src="worlds.js?v=2"></script>
+<script src="worlds.js?v=3"></script>
 <script src="i18n.js?v=20261216"></script>
 <script src="decks.js?v=5"></script>
 <script src="games.js?v=55"></script><!-- @games -->
@@ -248,8 +248,8 @@ button:active:not(:disabled){transform:translateY(3px) scale(.98)}
 .hint>div{animation:hintin .4s cubic-bezier(.2,.9,.3,1.2)}
 .hint.same>div{animation:none}
 @keyframes hintin{from{transform:translateY(18px);opacity:.3}}
-.wave-t span{display:inline-block;animation:letter .7s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes letter{from{transform:translateY(-22px) rotate(-8deg);opacity:0}}
+.wave-t span{display:inline-block;animation:letter .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes letter{from{transform:translateY(-14px) rotate(-8deg)}}
 .bigcode span{display:inline-block;animation:letter .6s cubic-bezier(.3,1.6,.5,1) both}
 .banner .serif{animation:titlepop .6s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes titlepop{from{transform:scale(.7);opacity:0}}
@@ -1499,7 +1499,7 @@ function icon(r,x,y,c){
 /* ---------- Carte peinte : zones calées sur l'illustration (1024×816) ---------- */
 const HOT={plaines:[465,245,168,72],foret:[268,398,122,118],source:[508,386,86,58],volcan:[742,352,98,128],montagnes:[590,528,172,82],grottes:[318,585,84,60],horizon:[900,708,84,54]};
 const RIV={cx:500,cy:412,rx:458,ry:352,icx:515,icy:420,irx:372,iry:262};
-const LBL={rivage:[500,104],plaines:[465,312],foret:[268,512],source:[508,430],volcan:[742,494],montagnes:[590,628],grottes:[318,664],horizon:[900,650]};
+const LBL={rivage:[500,104],plaines:[472,296],foret:[192,500],source:[574,428],volcan:[742,494],montagnes:[590,628],grottes:[318,664],horizon:[900,784]};
 function blob(cx,cy,rx,ry,seed,k=1,amp=1){const N=18,p=[];
  for(let i=0;i<N;i++){const a=i/N*Math.PI*2,f=1+amp*(.055*Math.sin(seed+i*2.3)+.035*Math.sin(seed*1.7+i*5.1));p.push([cx+Math.cos(a)*rx*k*f,cy+Math.sin(a)*ry*k*f])}
  let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
@@ -1543,11 +1543,13 @@ function edgeFor(r,on,clearing){const d=edgePath(r),ev=r=='rivage'?' fill-rule="
  return `<g class="edge unk${clearing?' clearing':''}"><path class="hz" d="${d}"${ev}/><path class="e3" d="${d}"${ev}/></g>`}
 function fogFor(r,clearing){
  const cls=`fog ${clearing?'clearing':'drift'}`,sty=clearing?'':` style="animation-delay:-${(performance.now()/1000%18).toFixed(2)}s"`;
- if(r=='rivage'){const a=[...Array(9)].map((_,i)=>{const t=i*Math.PI*2/9+.35;return[RIV.cx+Math.cos(t)*(RIV.rx-44),RIV.cy+Math.sin(t)*(RIV.ry-42)]}),e=(k,f)=>a.map(([x,y])=>`<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${54+k}" ry="${25+k}" fill="${f}"/><ellipse cx="${(x-14).toFixed(0)}" cy="${(y-18).toFixed(0)}" rx="${27+k}" ry="${22+k}" fill="${f}"/>`).join('');
-  return `<g class="${cls}"${sty}><path d="${RING}" fill-rule="evenodd" fill="#eaf5f9" opacity=".55"/>${e(4,'#2b2140')}${e(0,'#f6fbfd')}</g>`}
- const [x,y,rx,ry]=HOT[r],P=[[0,.12,.95,.72],[-.64,.08,.5,.54],[.62,.1,.5,.56],[-.34,-.42,.5,.5],[.28,-.48,.54,.54],[-.3,.52,.5,.44],[.34,.52,.5,.44]];
- const puff=(fill,dy,k)=>P.map(([a,b,s,s2])=>`<ellipse cx="${(x+a*rx).toFixed(0)}" cy="${(y+b*ry+dy).toFixed(0)}" rx="${(rx*s+k).toFixed(0)}" ry="${(ry*s2*1.1+k).toFixed(0)}" fill="${fill}"/>`).join('');
- return `<g class="${cls}"${sty}>${puff('#2b2140',4,4)}${puff('#cfdfee',4,0)}${puff('#ffffff',-5,-5)}</g>`}
+ /* chaque bouffée a sa lumière (blanc en haut, bleuté en bas) et elles sont empilées du fond vers l'avant */
+ const puff=(P,x,y,rx,ry)=>`<ellipse cx="${x.toFixed(0)}" cy="${(y+ry*.86).toFixed(0)}" rx="${(rx*.86).toFixed(0)}" ry="${(ry*.2).toFixed(0)}" fill="#0c4a5c" opacity=".16"/>`+P.slice().sort((p,q)=>p[1]+p[3]*.6-q[1]-q[3]*.6).map(([a,b,s,s2])=>`<ellipse cx="${(x+a*rx).toFixed(0)}" cy="${(y+b*ry).toFixed(0)}" rx="${(rx*s).toFixed(0)}" ry="${(ry*s2).toFixed(0)}" fill="url(#cg)"/>`).join('');
+ const W=[[0,.28,.5,.56],[-.6,.42,.36,.42],[.6,.42,.36,.42],[-.28,-.14,.36,.6],[.24,-.02,.32,.5]];
+ if(r=='rivage'){const a=[...Array(11)].map((_,i)=>{const t=i*Math.PI*2/11+.33,k=[.86,.6,.74][i%3];return[RIV.cx+Math.cos(t)*(RIV.rx-46),RIV.cy+Math.sin(t)*(RIV.ry-44),k]}).sort((p,q)=>p[1]-q[1]);
+  return `<g class="${cls}"${sty}><path d="${RING}" fill-rule="evenodd" fill="#eef7fa" opacity=".3"/><g opacity=".94">${a.map(([x,y,k])=>puff(W,x,y,72*k,36*k)).join('')}</g></g>`}
+ const [x,y,rx,ry]=HOT[r],P=[[-.2,-.5,.3,.34],[.2,-.6,.32,.34],[-.56,-.28,.3,.32],[.56,-.34,.3,.32],[0,-.18,.36,.36],[-.76,.1,.28,.3],[.76,.06,.28,.3],[-.36,.14,.34,.34],[.38,.12,.34,.34],[0,.34,.36,.34],[-.6,.48,.3,.28],[.62,.46,.3,.28],[-.24,.64,.32,.28],[.28,.66,.32,.28]];
+ return `<g class="${cls}"${sty}><g opacity=".93">${puff(P,x,y,rx,ry)}</g></g>`}
 const GLY={ink:'<path d="M-8,0 l5,6 l11,-12" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>',
  sur:'<path d="M-5,11 V-11" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M-4,-11 h13 l-3.5,5.5 l3.5,5.5 h-13z" fill="#fff"/>',
  ear:'<circle cx="-7" cy="0" r="3.2" fill="#fff"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M-2,-6 a8,8 0 0 1 0,12"/><path d="M3,-11 a14,14 0 0 1 0,22"/></g>',
@@ -1559,7 +1561,7 @@ function pinsFor(list,r){
  return L.map((l,i)=>{let x,y;
   if(r=='rivage'){const a=-Math.PI/2+(i%2?1:-1)*(0.3+Math.floor(i/2)*0.32);x=RIV.cx+Math.cos(a)*(RIV.rx-42);y=RIV.cy+Math.sin(a)*(RIV.ry-40)}
   else{const [cx,cy,rx,ry]=HOT[r],a=-2.4+i*0.8;x=cx+Math.cos(a)*rx*.62;y=cy+Math.sin(a)*ry*.58}
-  const nm=lmName(l),c=PINC[l.kind],lab=l.kind=='sur'&&nm&&L.length<=4?short(nm):'',full=KN(l.kind)+(nm?' · '+nm:'');
+  const nm=lmName(l),c=PINC[l.kind],lab=l.kind=='sur'&&nm&&L.length<=4&&Z==1?short(nm):'',full=KN(l.kind)+(nm?' · '+nm:'');
   const fs=18*Z,w=[...lab].reduce((s,ch)=>s+(/[\u2e80-\u9fff]/.test(ch)?fs:fs*.56),0)+18*Z;
   return `<g class="pin k-${l.kind}${l.gold?' g4gold':''}" data-t="${esc(full)}" role="img" aria-label="${esc(full)}" style="animation-delay:${i*.06}s" opacity="${isOld(l)?.5:1}"><g transform="translate(${x.toFixed(0)} ${(y+14).toFixed(0)}) scale(${Z})"><g class="pm">
    <ellipse cx="0" cy="1" rx="9" ry="3.5" fill="#0a4652" opacity=".28"/>
@@ -1569,23 +1571,23 @@ function pinsFor(list,r){
 function mapLabel(r,on,open,s,interactive){
  if(!on&&!s.door&&!(interactive&&open))return '';
  const unk=!on&&!s.door;
- const [x,y]=LBL[r],txt=unk?'?':on?RN(r)+(s.n>1?' · '+s.n:''):'⊘',w=[...txt].reduce((a,ch)=>a+(/[\u2e80-\u9fff\uac00-\ud7af]/.test(ch)?22:12),0)+34;
+ const ph=innerWidth<560,txt=unk?'?':on?RN(r)+(s.n>1?' · '+s.n:''):'⊘',w=[...txt].reduce((a,ch)=>a+(/[\u2e80-\u9fff\uac00-\ud7af]/.test(ch)?22:12),0)+34,[lx,ly]=unk&&r!='rivage'?HOT[r]:LBL[r],hw=w*(ph?1.45:1)/2+8,x=Math.max(hw,Math.min(1024-hw,lx)),y=ly-(ph&&!unk&&(r=='source'||r=='plaines')?18:0);
  return `<g class="lbl ${unk?'q':''} ${interactive&&!open&&!on?'lock':''} ${interactive&&open?'can':''}" pointer-events="none"><g transform="translate(${x} ${y}) scale(${innerWidth<560?1.45:1}) translate(${-x} ${-y})"><rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="18" filter="url(#ps)"/><text x="${x}" y="${y+7}" text-anchor="middle">${txt}</text></g></g>`}
 document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('.pin[data-t]');if(p){e.stopPropagation();e.preventDefault();toast(p.dataset.t)}},true);
 function svgMap(c,t,opt={}){
  const s=status(c,t),op=opt.interactive?openSet(c,t):{},list=mapOf(c,t),k=c+'>'+t,prev=seenOpen[k]||{},now={};
- let defs=`<defs>${EDGE_DEFS}<filter id="fb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter><filter id="fc" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="55" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="3.5"/></filter><filter id="fs" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter><filter id="ps" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0a4652" flood-opacity=".35"/></filter>`;
- let fogs='',hots='',pins='',labels='',eOn='',eUnk='';
+ let defs=`<defs>${EDGE_DEFS}<linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f7fbfe"/><stop offset="1" stop-color="#c3d9ea"/></linearGradient><filter id="fb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter><filter id="fc" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="55" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="3.5"/></filter><filter id="fs" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter><filter id="ps" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#0a4652" flood-opacity=".35"/></filter>`;
+ let fogs=[],hots='',pins='',labels='',eOn='';
  for(const r of ORDER){const on=s[r].n>0;now[r]=on;const clearing=on&&prev[r]===false;
   defs+=`<mask id="mk-${r}" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1224" height="1016"><g fill="#fff" filter="url(#fb)">${regShape(r,'',1.12)}</g></mask>`;
-  if(!on||clearing)fogs+=fogFor(r,clearing);
-  if(!on||clearing)eUnk+=edgeFor(r,false,clearing);
+  if(!on||clearing)fogs.push([r=='rivage'?-1:HOT[r][1],fogFor(r,clearing)]);
+  
   hots+=`<g class="reg ${on?'on':''} ${op[r]?'open':''} ${opt.pick==r?'pick':''}" data-r="${r}">${regShape(r,'hot')}</g>`;
   pins+=pinsFor(list,r);labels+=mapLabel(r,on,op[r],s[r],opt.interactive)}
  seenOpen[k]=now;
  const bg=`<image href="${WORLD.map()}" width="1024" height="816"/>`;
  const am=ambient(s),bursts=ORDER.filter(r=>now[r]&&prev[r]===false&&r!='rivage').map(r=>{const [x,y,rx,ry]=HOT[r];return `<path class="burst" d="${blob(x,y,rx,ry,SEED[r])}" fill="none" stroke="#ffd76a" stroke-width="8"/>`}).join('');
- return `<svg viewBox="0 0 1024 816">${defs}</defs>${bg}<g class="amb">${am.under}</g>${foam()}${fogs}${eUnk}<g filter="url(#es)">${eOn}</g><g class="amb">${am.over}${bursts}</g>${hots}${pins}${labels}</svg>`}
+ return `<svg viewBox="0 0 1024 816">${defs}</defs>${bg}<g class="amb">${am.under}</g>${foam()}${fogs.sort((a,b)=>a[0]-b[0]).map(f=>f[1]).join('')}<g filter="url(#es)">${eOn}</g><g class="amb">${am.over}${bursts}</g>${hots}${pins}${labels}</svg>`}
 function regionBadge(r,size=48){return WORLD.badge(r,r=='bouteille'?'#45d4cf':R[r].c,size)}
 function lmList(list){
  const L=list.slice().sort((a,b)=>ORDER.indexOf(a.r)-ORDER.indexOf(b.r));
