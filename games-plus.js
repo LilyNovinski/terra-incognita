@@ -214,11 +214,12 @@ const C=W.GCru={
  next(s){if(!C.more(s))return false;const c=s.cru;c.i=C.nxt(s);s.gsel=c.L[c.i];return true},
  lab:s=>{const k=s.cru.L[C.nxt(s)];return GT('crN',{g:GAMES[k].icon+' '+GT('n_'+k)})},
  rail:c=>`<div class="crr">${c.L.map((k,i)=>`<span class="crs ${i<c.i||c.d===i?'ok':''} ${i==c.i?'on':''}" data-tip="${esc(GT('n_'+k))}"><i>${GAMES[k].icon}</i><small>${esc(GT('n_'+k))}</small></span>`).join('')}</div>`,
- btn:s=>s.cru||cFit(s).length<2?'':`<button class="gcrb" data-gcru="1"><span class="gvi" aria-hidden="true">🎪</span><span><b>${GT('crT')}</b><small>${GT('crD')}</small></span><i aria-hidden="true">›</i></button>`,
+ btn:s=>s.cru||cFit(s).length<2?'':`<button class="txg txh" data-gcru="1"><span class="txi"><img src="${WORLD.url('cru')}" alt="" decoding="sync"></span><b>${GT('crT')}</b><small>${GT('crD')}</small></button>`,
  card:(s,host)=>s.cru?`<div class="crc"><p class="crh">🎪 <b>${GT('crT')}</b> · ${GT('crSt',{a:s.cru.i+1,b:s.cru.L.length})}</p>${C.rail(s.cru)}${host?`<p class="crb"><button class="ghost" data-gcru="1">🎲 ${GT('crRe')}</button><button class="ghost" data-gcru="0">✕ ${GT('crOff')}</button></p>`:''}</div>`:'',
  end(s){const c=s.cru;if(!c||c.d!==c.i)return'';const L=Object.entries(c.p).filter(([n])=>P(n)).sort((a,b)=>b[1]-a[1]),more=C.nxt(s)>=0,top=L.filter(x=>x[1]==L[0][1]).map(x=>x[0]);let rk=0,pv=null;
   return `<div class="card crc2 ${more?'':'crw'}"><p class="crh">🎪 <b>${GT('crT')}</b> · ${GT('crSt',{a:c.i+1,b:c.L.length})}</p>${C.rail(c)}${more?'':`<h2 class="crwt">🏆 ${GT(top.length>1?'crE':'crW',{n:NMS(top)})}</h2>`}<div class="gsc">${L.map(([n,v],i)=>{if(v!==pv){rk=i;pv=v}return `<div class="grow ${n==meN()?'me':''}"><span class="gmd">${gMedal(rk)}</span>${X.DT(n)}<span class="gnm">${B(n)}</span>${c.e&&c.e[n]?`<small class="cre" dir="ltr">+${c.e[n]}</small>`:''}<b class="gpt">${v}</b></div>`}).join('')}</div></div>`}};
 
+if(W.GI18N)Object.entries({fr:'Tous',en:'All',es:'Todos',it:'Tutti',de:'Alle',ru:'Все',zh:'全部',he:'הכול',pt:'Todos'}).forEach(([l,v])=>{if(GI18N[l])GI18N[l].ui.catAll=v});
 /* ---------- salon ---------- */
 W.GWish=function(id){const w=st.gwish||{},L=st.players.filter(p=>p.online&&w[p.name]==id);return L.length?`<span class="gwis">${L.slice(0,5).map(p=>X.DT(p.name)).join('')}💭</span>`:''};
 W.GLobBind=function(){document.querySelectorAll('[data-gwish]').forEach(b=>{const f=()=>send({t:'gwish',v:b.dataset.gwish});b.onclick=f;b.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}});
@@ -226,7 +227,7 @@ W.GLobBind=function(){document.querySelectorAll('[data-gwish]').forEach(b=>{cons
  const d=document.querySelector('.gset');if(d)d.ontoggle=()=>GV.gso=d.open;
  const go=document.getElementById('gogo'),s=document.getElementById('start');if(go){go.disabled=!s||s.disabled;go.onclick=()=>{const q=document.getElementById('start');q&&q.click()}}
  /* nouveau jeu choisi : on remonte à sa vitrine */
- const k=st.gsel||'';if(GV.ls!=null&&GV.ls!==k){const v=document.querySelector('.gvit');if(v&&v.getBoundingClientRect().top<0)setTimeout(()=>v.scrollIntoView({behavior:'smooth',block:'start'}),60)}GV.ls=k};
+ const k=st.gsel||'';if(GV.ls!=null&&GV.ls!==k){const v=document.querySelector('.txd');if(v&&v.getBoundingClientRect().top<0)setTimeout(()=>v.scrollIntoView({behavior:'smooth',block:'start'}),60)}GV.ls=k};
 
 /* ---------- finitions ---------- */
 const rm=()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}};
