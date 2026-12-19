@@ -109,7 +109,7 @@ body[data-scr=lobby] #app{max-width:1240px}
 /* jeu */
 body[data-scr=play] #app,body[data-scr=fin] #app{max-width:760px}
 :root .ghd{position:relative;gap:10px;margin:2px 0 12px;padding:8px 10px 8px 12px;border:2.5px solid var(--line);border-radius:20px;background:var(--tl);border-color:transparent;color:#fff;box-shadow:0 4px 0 var(--deep2);text-shadow:0 1px 2px #0a465280}[dir=rtl] .ghd{padding:8px 12px 8px 10px}
-.ghd .gic{display:grid;place-items:center;width:42px;height:42px;margin:-3px 0;font-size:27px;background:var(--paper);border-radius:13px;text-shadow:none}.ghd .gic ic-i{vertical-align:0}.ghd b{color:inherit}:root .ghd .grd{background:#ffffff2b;color:inherit;border-radius:99px;padding:3px 11px;font-size:14px}:root .ghd .gstop{background:#ffffff2b;border:0;color:inherit;box-shadow:none;text-shadow:none}
+.ghd .gic{display:grid;place-items:center;width:42px;height:42px;margin:-3px 0;font-size:27px;background:var(--paper);border-radius:13px;text-shadow:none}.ghd .gic ic-i{vertical-align:0}.ghd b{color:inherit}:root .ghd .grd{background:#0a465259;color:inherit;border-radius:99px;padding:3px 11px;font-size:14px}:root .ghd .gstop{background:#0a465259;border:0;color:inherit;box-shadow:none;text-shadow:none}
 :root .opt{border-width:2.5px}
 :root .grow{background:var(--paper2);border-radius:16px}:root .grow .dav{width:30px;height:30px}:root .gbr0{background:color-mix(in srgb,var(--acc) 20%,transparent)}
 :root .gsab>i{background:var(--acc)}
@@ -130,7 +130,7 @@ body[data-scr=play] #app,body[data-scr=fin] #app{max-width:760px}
 /* « Balance ! » : palette de jour */
 :root:not([data-theme=dark]) .bnc :is(.bnh b,.bnst.hot,.bnun .hot){color:#c4285f}:root:not([data-theme=dark]) .bnc .bnevp{color:#a82753}
 :root:not([data-theme=dark]) .bnc :is(.bnv,.bnin textarea){background:var(--paper2);border-color:#2b214033}:root:not([data-theme=dark]) .bnc .bnv.sel{background:#ffdbe7;border-color:#e0457b}:root:not([data-theme=dark]) .bnc .bnv.fav{background:#fff0c4;border-color:#e0a92c}:root:not([data-theme=dark]) .bnbars i{background:#2b21401a}
-:root .bnduo .gopt.bad.sel{background:#b3264f;color:#fff}
+:root .bnduo .gopt.bad.sel{background:#b3264f!important;color:#fff!important}
 /* Toc Toc se joue toujours dans le noir : jetons de nuit dans sa carte, même de jour */
 :root .tcc0{--txt:#efe5d2;--mut:#a99f90;--paper:#241d18;--paper2:#1c1713;--edge:#3a3027;--edge2:#4a3d31;--deep:#efe5d2;--line:#4a3d31;--sh:#0008;border-color:#0b0a09}
 :root .tcc0 .ghost{color:#f2cf6a;background:#2a221b;border:2px solid #4a3d31}
@@ -151,3 +151,8 @@ body[data-scr=play] #app,body[data-scr=fin] #app{max-width:760px}
 @media(max-width:340px){.txb .g2tones{gap:6px}.txb .g2tones .gmet{padding:7px 6px;overflow:hidden}.txb .g2tones .gmh{flex-wrap:wrap}}
 .avli .avc,.avli{background-color:var(--paper)}
 .txgh>:only-of-type{grid-column:1/-1}.txgh>p{grid-column:1/-1;margin:0}
+:root .prch em{opacity:1}:root .prch em :is(span,b){filter:none}.tpcl.z{opacity:.7}:root .cqa.no,:root .cqa .no{opacity:.85}
+.bmtr .on ic-i{width:24px;height:24px;margin:0;vertical-align:0}
+.prch.off{opacity:.85}@media(max-width:400px){:root .gtf{padding-inline:3px;border-width:2px;font-size:12.5px}}
+:root:not([data-theme=dark]) .cqa .no{color:#b23a2c}:root[data-theme=dark] .cqa .no{color:#ff9d8f;opacity:1}
+@media(max-width:360px){:root .gseg button{padding-inline:3px;font-size:13.5px}:root .flpv{font-size:11.5px;padding-inline:2px}}
