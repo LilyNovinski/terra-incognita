@@ -79,6 +79,7 @@ function avatar(n,c,c2){const k=n+c;if(AV[k])return AV[k];const r=rnd('ile'+n),s
   `<path d="M${x-3.6} 30L${x-2.6} 13H${x+2.6}L${x+3.6} 30z" fill="#fff" stroke="#2b2140" stroke-width="1.9" stroke-linejoin="round"/><path d="M${x-3} 19h6l.4 5h-6.8z" fill="#e23c4c"/><path d="M${x-4} 13.5Q${x} 6 ${x+4} 13.5z" fill="#ffcf4a" stroke="#2b2140" stroke-width="1.9" stroke-linejoin="round"/>`,
   `<path d="M${x} 30V22" stroke="#2b2140" stroke-width="4.6"/><path d="M${x} 10Q${x+10} 11 ${x+8} 19Q${x+5} 26 ${x} 25Q${x-5} 26 ${x-8} 19Q${x-10} 11 ${x} 10z" fill="#5fd787" stroke="#2b2140" stroke-width="1.9"/>`][t];
  return AV[k]=`<svg class="av" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.4" fill="${sk[0]}"/><circle cx="24" cy="24" r="22.4" fill="${sk[1]}" opacity=".55"/><circle cx="${b%2?36:11}" cy="12" r="4.2" fill="#fff6cf"/><path d="M${24-w} 32Q${24-w+2} 25 24 25T${24+w} 32z" fill="#f4d3a0" stroke="#2b2140" stroke-width="1.9"/>${top}<path d="M2 31Q8 28 13 31T24 31T35 31T46.2 31A22.4 22.4 0 0 1 2 31z" fill="${c}"/><path d="M2 31Q8 28 13 31T24 31T35 31T46 31" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/><path d="M8 38Q12 36 16 38T24 38T32 38" fill="none" stroke="#fff" stroke-width="1.8" opacity=".5" stroke-linecap="round"/><circle cx="24" cy="24" r="22.4" fill="none" stroke="${c}" stroke-width="3"/></svg>`}
+const AI={};function avImg(n,c){const k=n+c;if(AI[k])return AI[k];const i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(avatar(n,c).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" '));return AI[k]=i}
 /* carte de l'Expédition : une île entière dessinée, zone par zone (les contours viennent des tracés du jeu) */
 let MU='';
 function map(){if(MU)return MU;gid=0;defs='';const O='stroke="#2b2140" stroke-width="5" stroke-linejoin="round"',ob=(d,fl,at='')=>`<path d="${d}" fill="${fl}" ${O} ${at}/>`,c=(k,sc=1)=>{const[x,y,a,b]=HOT[k];return coast(x,y,a,b,SEED[k],sc,1)},
@@ -102,5 +103,5 @@ function map(){if(MU)return MU;gid=0;defs='';const O='stroke="#2b2140" stroke-wi
 /* médaillon d'une zone */
 const BI={rivage:'🐚',plaines:'🌼',foret:'🌲',source:'💧',volcan:'🌋',montagnes:'🏔️',grottes:'🕯️',horizon:'🌅',bouteille:'🍾'};
 const badge=(r,c,z)=>`<svg class="badge" width="${z}" height="${z}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="${c}" stroke="var(--inkc,#2b2140)" stroke-width="2.6"/><circle cx="24" cy="24" r="17.6" fill="#fff" opacity=".42"/><svg x="8.5" y="8" width="31" height="31" viewBox="-3 -3 54 54">${ICO.raw(BI[r]||'❓')}</svg></svg>`;
-window.WORLD={map,badge,keys:Object.keys(D),has:k=>!!D[k],svg,url,avatar,acc:k=>(D[k]||D.home).slice(0,4)};
+window.WORLD={avImg,map,badge,keys:Object.keys(D),has:k=>!!D[k],svg,url,avatar,acc:k=>(D[k]||D.home).slice(0,4)};
 })();

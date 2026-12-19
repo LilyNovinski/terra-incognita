@@ -874,7 +874,12 @@ function walk(n){if(n.nodeType==3)return fix(n);if(n.nodeType!=1||SKIP[n.nodeNam
 /* image pour les jeux dessinés sur canvas */
 const imgs={};function img(t){const k=find(t);if(!k)return null;if(imgs[k])return imgs[k];const i=new Image();
  i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="${NS}" width="162" height="162" viewBox="-3 -3 54 54" color="#fff"><style>.ol{fill:${IC_INK};stroke:${IC_INK}}</style><defs>${icDefs()}</defs>${IC.svg(k)}</svg>`);return imgs[k]=i}
+/* texte + pictogrammes sur canvas : même alignement et même taille que fillText ; renvoie faux tant qu'un dessin n'est pas chargé */
+function ct(x,s,X,Y){const L=[];let i=0;for(const m of String(s).matchAll(RE)){const g=img(m[0]);if(!g)continue;if(m.index>i)L.push(s.slice(i,m.index));L.push(g);i=m.index+m[0].length}if(i<s.length)L.push(s.slice(i));
+ const z=(parseFloat((x.font.match(/([\d.]+)px/)||[])[1])||16)*1.16,w=L.map(p=>p.src?z:x.measureText(p).width),W=w.reduce((a,b)=>a+b,0),al=x.textAlign,rtl=x.direction=='rtl',mid=x.textBaseline=='middle';let p0=al=='center'?X-W/2:al=='right'||al==(rtl?'start':'end')?X-W:X,ok=true;
+ x.textAlign='left';(rtl?L.map((p,k)=>[p,w[k]]).reverse():L.map((p,k)=>[p,w[k]])).forEach(([p,q])=>{if(p.src){if(p.complete&&p.naturalWidth)x.drawImage(p,p0,mid?Y-z/2:Y-z*.82,z,z);else ok=false}else x.fillText(p,p0,Y);p0+=q});x.textAlign=al;return ok}
+const ready=s=>Promise.all([...String(s).matchAll(RE)].map(m=>img(m[0])).filter(Boolean).map(i=>i.decode().catch(()=>{})));
 function start(){walk(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type=='characterData')fix(m.target);else if(m.type=='attributes')attr(m.target);else m.addedNodes.forEach(x=>x.isConnected&&walk(x))}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATT})}
 const raw=k=>{const n=norm(k);return IC.raw(n)};
-window.ICO={raw,defs:icDefs,html:ico,img,walk,start,has:t=>!!find(t),keys:IC.keys};
+window.ICO={raw,defs:icDefs,html:ico,img,ct,ready,walk,start,has:t=>!!find(t),keys:IC.keys};
 })();
