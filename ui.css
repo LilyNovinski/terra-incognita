@@ -51,7 +51,7 @@ body[data-scr=lobby] #codebtn{display:none}
 .hm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px;align-items:center;min-height:calc(100vh - 120px);min-height:calc(100dvh - 120px)}
 body[data-scr=home] #app{max-width:1080px;padding-bottom:20px}
 :root .hm .hero,:root[data-theme=dark] .hm .hero{background:none;box-shadow:none;border-radius:0;padding:0;margin:0;overflow:visible}
-:root .hm .hero h1{font-size:clamp(38px,5vw,62px);margin:14px 0 0;color:#fff;-webkit-text-stroke:0;text-shadow:0 4px 0 var(--inkc),2px 2px 0 var(--inkc),-2px 2px 0 var(--inkc),2px -2px 0 var(--inkc),-2px -2px 0 var(--inkc),0 10px 24px #2b214066;line-height:1.04}
+:root .hm .hero h1{font-size:clamp(38px,5vw,62px);margin:14px 0 0;color:#fff;-webkit-text-stroke:0;text-shadow:0 3px 0 #0a4652,0 2px 14px #0a46528c,0 0 3px #0a465266;/* comme avant la refonte : lettres nettes, ombre portée, pas de contour */line-height:1.04}
 :root .hm .hero .tagline{display:block;width:fit-content;max-width:100%;margin:14px auto 0;padding:6px 16px;border-radius:99px;background:var(--paper);border:2.5px solid var(--line);color:var(--txt);font-weight:700}
 :root .hm .hero .sig{display:table;margin:10px auto 0;padding:3px 18px 4px;border-radius:99px;background:var(--inkc);text-shadow:none}
 .hm #how{margin:12px auto 0;display:block;background:color-mix(in srgb,var(--paper) 80%,transparent);border-radius:99px}
