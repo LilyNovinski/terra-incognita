@@ -501,7 +501,7 @@ GAMES.rad={icon:'🛟',min:2,max:8,dur:7,tags:['social','skill'],tone:true,
  hide(g,n){return g.st=='v'?{...g,c:hideOwn(g.c,n),b:hideOwn(g.b,n)}:g},
  view(s){const g=s.game,m=meN(),two=gDuo(s),o=two&&s.order.find(x=>x!=m),op=GC('rad',g.q[g.r]).split('~');
   if(g.st=='v')return{html:`<div class="card c"><div class="gab">${[0,1].map(i=>`<button class="gopt ga ${g.c[m]===i?'sel':''}" ${dl(i)} data-gc="${i}">${esc(op[i]||'')}</button>`).join(`<span class="gor">${GT('or')}</span>`)}</div>
-   <p class="gq2">${two?GT('rbet2',{n:B(o)}):GT('rbet')}</p><div class="gpk">${[0,1].map(i=>`<button class="ga ${g.b[m]===i?'sel':''}" ${dl(i,.2)} data-gb="${i}">${esc(op[i]||'')}</button>`).join('')}</div></div>`,
+   <p class="gq2">${two?GT('rbet2',{n:B(o)}):GT('rbet')}</p><div class="gpk ${/[^\s\u00ad-]{13}/.test(op.join(' '))?'g1c':''}">${[0,1].map(i=>`<button class="ga ${g.b[m]===i?'sel':''}" ${dl(i,.2)} data-gb="${i}">${esc(op[i]||'')}</button>`).join('')}</div></div>`,
    bind(){$$('[data-gc]').forEach(x=>x.onclick=()=>gs({c:+x.dataset.gc}));$$('[data-gb]').forEach(x=>x.onclick=()=>gs({b:+x.dataset.gb}))}};
   const r=g.res[g.r]||{c:{},b:{}};const okB=n=>two?r.b[n]!=null&&r.b[n]===r.c[s.order.find(x=>x!=n)]:r.mj>=0&&r.b[n]===r.mj;
   return{html:`<div class="card"><div class="gcamps">${[0,1].map(i=>`<div class="gcamp ga ${r.mj===i?'maj':''}" ${dl(i)}><p class="gopt2">${esc(op[i]||'')}${r.mj===i?` <span class="gtag ok">${GT('rmaj')}</span>`:''}</p>${s.order.filter(n=>r.c[n]===i).map((n,j)=>`<span class="gchip ga" ${dl(j,.25+i*.2)}>${DT(n)}${esc(n)}${okB(n)?' ✓':''}</span>`).join('')}</div>`).join('')}</div>
@@ -1728,7 +1728,7 @@ div.gtile{cursor:default}
 .gseed{font-size:30px;color:var(--deep)}
 .gq2{font:700 15px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);margin:16px 0 8px;text-align:center}
 .gpk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.gpk>button{flex:1 1 42%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;min-width:0;font-size:16px;overflow-wrap:anywhere}:lang(de) .gpk>button{hyphens:auto}
+.gpk>button{flex:1 1 42%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;min-width:0;font-size:16px;overflow-wrap:anywhere}:lang(de) .gpk>button{hyphens:auto}.gpk.g1c>button{flex-basis:100%}
 .gpk>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* la barre de réactions garde le comportement de l'Expédition (charge .chg/.rdy pendant l'appui long) */
 .gw button:not(.reacts>button){transition:transform .15s var(--gease),box-shadow .15s,background .2s,border-color .2s}

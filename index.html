@@ -52,13 +52,13 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="icons.js?v=5"></script>
 <script src="worlds.js?v=4"></script>
-<script src="i18n.js?v=20261216"></script>
+<script src="i18n.js?v=20261217"></script>
 <script src="decks.js?v=5"></script>
-<script src="games.js?v=58"></script><!-- @games -->
+<script src="games.js?v=59"></script><!-- @games -->
 <script src="games-pools.js?v=9"></script><!-- @games -->
-<script src="games-dmr.js?v=4"></script><!-- @games : Les Deux Mers -->
-<script src="games-drv.js?v=11"></script><!-- @games : La Dérive -->
-<script src="games-cmp.js?v=3"></script><!-- @games : Les Comptoirs de l'Archipel -->
+<script src="games-dmr.js?v=5"></script><!-- @games : Les Deux Mers -->
+<script src="games-drv.js?v=12"></script><!-- @games : La Dérive -->
+<script src="games-cmp.js?v=4"></script><!-- @games : Les Comptoirs de l'Archipel -->
 <script src="games-rdx.js?v=3"></script><!-- @games : Le Radeau penché -->
 <script src="games-oce.js?v=2"></script><!-- @games : L'Océan partagé -->
 <script src="games-coe.js?v=3"></script><!-- @games : Le Cœur de l'océan -->
@@ -66,8 +66,8 @@
 <script src="games-bmo.js?v=2"></script><!-- @games : La Baleine-Monde -->
 <script src="games-crq.js?v=3"></script><!-- @games : Le Cirque des Merveilles -->
 <script src="games-luc.js?v=2"></script><!-- @games : Les Lucioles -->
-<script src="games-cab.js?v=2"></script><!-- @games : La Cabane sous la Pluie -->
-<script src="games-toc.js?v=2"></script><!-- @games : Toc Toc -->
+<script src="games-cab.js?v=3"></script><!-- @games : La Cabane sous la Pluie -->
+<script src="games-toc.js?v=3"></script><!-- @games : Toc Toc -->
 <script src="games-bln.js?v=3"></script><!-- @games : Balance ! -->
 <script src="games-plus.js?v=13"></script><!-- @games : salon, marées surprises, Croisière, finitions -->
 <style>
@@ -124,7 +124,7 @@ button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .icon{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:16px;background:#ffffff1f;border:2px solid #ffffff40;color:#fff;box-shadow:none}
 .icon:hover{background:#ffffff33;border-color:#fff}
 .players{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:6px}
-.players.many{gap:5px;max-height:104px;overflow-y:auto;overscroll-behavior:contain;padding:2px}.players.many .chip{font-size:12.5px;padding-block:4px}
+.players.many{gap:5px;max-height:104px;overflow-y:auto;overscroll-behavior:contain;padding:2px}.players.many .chip{font-size:12.5px;padding-block:4px}@media(min-width:561px){.players.many{max-height:112px;padding-bottom:14px;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}}
 /* barre d'indication */
 .hint{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));pointer-events:none;z-index:5}
 .hint>div{max-width:668px;margin:0 auto;background:var(--paper);border:2px solid var(--edge);border-radius:20px;padding:12px 16px;display:flex;align-items:center;gap:12px;pointer-events:auto;box-shadow:0 4px 0 var(--edge2),0 12px 30px #0e586640;font-weight:600}
@@ -370,7 +370,7 @@ input,textarea{transition:border-color .25s,box-shadow .25s}
 textarea{resize:none}
 button:focus-visible,.reg:focus-visible,select:focus-visible{outline:3px solid #ff8a3d88;outline-offset:2px}
 ::selection{background:#ffcf9e;color:#3b2a1b}
-*{scrollbar-width:thin;scrollbar-color:#e2c99a transparent}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#e2c99a transparent}}
 ::-webkit-scrollbar{width:10px;height:8px}
 ::-webkit-scrollbar-thumb{background:#e2c99a;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
 ::-webkit-scrollbar-track{background:transparent}
@@ -919,7 +919,7 @@ body::before{display:none}
 .g2top{border-color:#f3b6c9}.g2top h3{font-size:17px}.g2top li{align-items:center}
 .g2n{flex:none;font:800 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:#c2335e}
 /* souvenirs au-dessus des drapeaux */
-.g2mem{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin:2px 0 4px;scrollbar-width:thin}
+.g2mem{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin:2px 0 4px}
 .g2mc{flex:none;display:flex;align-items:center;gap:6px;max-width:220px;padding:5px 10px 5px 6px;border-radius:12px;background:#fff7ea;border:1.5px solid var(--edge);font:700 13px Nunito,Rubik,sans-serif;color:var(--txt)}
 .g2mc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .g2mc .badge,.g2mc svg{flex:none;width:20px;height:20px;box-shadow:none;animation:none}
@@ -1286,7 +1286,7 @@ html:not([data-theme=dark]) .banner .mut{display:inline-block;max-width:100%;pad
 @keyframes chbt{0%{transform:translate(-50%,4px) scale(.5);opacity:0}25%{opacity:1}100%{transform:translate(-80%,-22px) scale(1.1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ch-typ .bb i,.ch-tab.typ::before,.ch-tab.typ::after{animation-duration:4s}}
 </style>
-<link rel="stylesheet" href="ui.css?v=6">
+<link rel="stylesheet" href="ui.css?v=7">
 </head>
 <body>
 <main id="app"></main>
@@ -2939,7 +2939,7 @@ function view(){
 function vLobby(){
  const host=me.name==st.host,my=st.votes[me.name]??1,on=st.players.filter(p=>p.online).length;
  return {mine:host&&on>=2,
- hint:host?(on<2?T('hostShare'):st.gsel?`<b>${GAMES[st.gsel].icon} ${GT('n_'+st.gsel)}</b>`:T('hostReady')):st.gsel?GT('waitHost')+'.':T('waitHost',{n:`<b>${esc(st.host)}</b>`}),/* @games */
+ hint:host?(on<2?T('hostShare'):on>(st.gsel?GAMES[st.gsel].max:8)?GT('needP',{a:st.gsel?GAMES[st.gsel].min:2,b:st.gsel?GAMES[st.gsel].max:8}):st.gsel?`<b>${GAMES[st.gsel].icon} ${GT('n_'+st.gsel)}</b>`:T('hostReady')):st.gsel?GT('waitHost')+'.':T('waitHost',{n:`<b>${esc(st.host)}</b>`}),/* @games */
  hintBtn:host&&on>=2?`<button class="pri gokb" id="gogo">${GT('goB')}</button>`:'',html:gLobbyBody(host,my,on),
  bind(){window.GLobBind&&GLobBind();$('#copy').onclick=copyInvite;$('#ownq')&&($('#ownq').onclick=ownDlg);$$('[data-vote]').forEach(b=>b.onclick=()=>send({t:'vote',v:+b.dataset.vote}));
   $$('[data-len]').forEach(b=>b.onclick=()=>send({t:'length',v:+b.dataset.len}));
@@ -2959,7 +2959,7 @@ function gLobbyBody(host,my,on){
  return GLobby(host,on,E,{E,ok:on>=2&&!on8,err:on8?GT('needP',{a:2,b:8}):'',
  top:`<div class="txms">${host?['exp','esc','por','mir'].filter(m=>m!='mir'||on==2).map(mode).join(''):mode(md)}</div><p class="gsub">${T(md=='mir'&&on!=2?'mirOnly':'mo_'+md+'D')}</p>
   <h3 class="gh">${T('meteoT')}</h3>
-  <div class="gmets txw">${[0,1,2].map(i=>`<button data-vote="${i}" class="gmet ${my==i?'sel':''}"><span class="gmh"><b>${MN(i)}</b><span class="wbars" aria-hidden="true">${[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span></span><span class="gline">${T('mq'+i)}</span><span class="txv">${st.players.filter(p=>p.online&&(st.votes[p.name]??1)==i).map(p=>DOT(p.name)).join('')}</span></button>`).join('')}</div>
+  <div class="gmets txw">${[0,1,2].map(i=>`<button data-vote="${i}" class="gmet ${my==i?'sel':''}"><span class="gmh"><b>${MN(i)}</b><span class="wbars" aria-hidden="true">${[0,1,2].map(j=>`<i class="${j<=i?'on':''}"></i>`).join('')}</span></span><span class="gline">${T('mq'+i)}</span><span class="txv">${(L=>(L.length>8?L.slice(0,7):L).map(p=>DOT(p.name)).join('')+(L.length>8?`<b class="txvn">+${L.length-7}</b>`:''))(st.players.filter(p=>p.online&&(st.votes[p.name]??1)==i))}</span></button>`).join('')}</div>
   <p class="gby">${T('tonight',{m:`<b>${MN(mt)}</b>`})}</p>`,
  set:`<h3 class="gh">${T('lenT')}</h3>
   ${isEsc?'':host?seg([3,5,7].map(v=>[v,T('len'+v)]),st.length,'data-len'):`<p class="gval">${T('len'+st.length)}</p>`}

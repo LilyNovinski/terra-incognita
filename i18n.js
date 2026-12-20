@@ -411,7 +411,7 @@ de:{modeT:"Spielmodus",mo_exp:"Expedition",mo_expD:"Das klassische Spiel",mo_esc
  sameCap:"Gleicher Kurs",sameCapD:"Nochmal, gleiche Einstellungen",newCap:"Kurs ändern",newCapD:"Zurück in die Lobby, weitere Leute können an Bord",review:"📜 Rückblick ansehen",
  pfT:"Porträt: {n}",pfD:"Was wir gerade entdeckt haben",pfEmpty:"Manche Türen blieben zu, und das ist völlig in Ordnung.",bottleAnon:"🍾 Eine anonyme Flaschenpost"},
 ru:{modeT:"Режим игры",mo_exp:"Экспедиция",mo_expD:"Классическая игра",mo_esc:"Стоянка",mo_escD:"Быстро: 2 зоны, без флагов",mo_por:"Портрет",mo_porD:"Один остров за раз, его исследуют все",mo_mir:"Зеркало",mo_mirD:"Вдвоём: каждый вопрос возвращается",mirOnly:"Только вдвоём",chosenBy:"Выбор: {n}",
- mq0:"Лёгкие вопросы, чтобы познакомиться",mq1:"Вкусы, воспоминания, немного о себе",mq2:"Мечты, страхи, сокровенное",tonight:"Сегодня: {m} — побеждает самый мягкий голос",zonesPP:v=>"{z} "+ruP(v.z,"зона","зоны","зон")+" на человека",
+ mq0:"Лёгкие вопросы для начала",mq1:"Вкусы, детство, немного о себе",mq2:"Мечты, страхи, сокровенное",tonight:"Сегодня: {m} — побеждает самый мягкий голос",zonesPP:v=>"{z} "+ruP(v.z,"зона","зоны","зон")+" на человека",
  timerT:"Песочные часы",tm0:"Без",tm1:"Мягко",tm2:"Обычно",tm3:"Быстро",timerD:"Когда песок закончится, ход перейдёт сам",timer0D:"Без ограничения времени",
  anonT:"Анонимные ответы",anonD:"Никто не видит, кто что написал",anonOff:"Имена видны",people:v=>"{n} "+ruP(v.n,"человек","человека","человек"),startEst:"Отплыть · ≈ {t} мин",
  wind:"🌬️ Эту зону выбрал ветер",mirLine:"🪞 Вопрос возвращается в обратную сторону",pauseTip:"Пауза для всех",resume:"Продолжить",paused:"⏸ Пауза: {n}",resumed:"▶ Продолжаем",
