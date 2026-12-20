@@ -11,6 +11,8 @@
 (function(){
 const W=window,GAMES=W.GAMES,GI18N=W.GI18N,GT=W.GT,X=W.GKit;if(!GAMES||!X)return;
 const {gFit,gPl,meN,GV,gMedal}=X;
+/* salon : jeux jouables à N / pas encore jouables */
+Object.entries({fr:['Jouables à {n}',"Pas jouables pour l'instant"],en:['Playable with {n}','Not playable right now'],es:['Disponibles para {n}','No disponibles por ahora'],it:['Giocabili in {n}','Non giocabili per ora'],de:['Zu {n} spielbar','Gerade nicht spielbar'],ru:['Игры для {n} игроков','Пока недоступны'],zh:['{n} 人可玩','暂时不能玩'],he:['משחקים ל-{n} שחקנים','לא זמינים כרגע'],pt:['Para jogar em {n}','Indisponíveis por enquanto']}).forEach(([l,v])=>Object.assign(GI18N[l].ui,{canN:v[0],cantN:v[1]}));
 const KS='goB setB wiD tdX2 tdX2d tdUp tdUpd tdEc tdEcd crT crD crGo crOff crRe crSt crN crW crE gcat_r'.split(' ');
 const TX={
 fr:`Jouer
