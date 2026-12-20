@@ -4,7 +4,7 @@
  --btn1:#c8500f;--btn2:#a8400a;--btnl:#8a3207;--line:#d8bd88;--sh:#d8bd88;--tl:radial-gradient(120% 140% at 15% 0%,#2aa3b3 0%,#127083 38%,#0b4d5b 100%)}
 :root[data-theme=dark]{--wl:#0f2335;--inkc:#0a2442;--paper:#132a3e;--paper2:#0f2335;--edge:#26475f;--edge2:#2d5069;--txt:#ece3cf;--mut:#a0b4c1;--acc:#ff8a3d;--acc-d:#ffa066;--acc2:#ffad5c;--deep:#8fd6dc;--deep2:#030b17;--sur:#ffa066;--gold:#f5c76c;
  --line:#2d5069;--sh:#06121f;--tl:radial-gradient(120% 140% at 15% 0%,#22618a 0%,#143f62 40%,#0a2442 100%)}
-.ltx{font-style:normal;font-size:20px;line-height:1;display:inline-grid;place-items:center;vertical-align:-4px}
+.lht{width:29px;height:29px;vertical-align:-7px}
 :root[data-theme=dark] :is(#igD,#irD,#ihD) stop:first-child{stop-color:#8894b8}:root[data-theme=dark] :is(#igD,#irD,#ihD) stop:last-child{stop-color:#5c688f}:root[data-theme=dark] :is(#igk,#irk,#ihk) stop{stop-color:#0b1024}
 /* pictogrammes */
 ic-i{display:inline-block;width:1.22em;height:1.22em;vertical-align:-.27em;line-height:1;flex:none;font-style:normal}

@@ -50,7 +50,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&text=by&display=swap">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="icons.js?v=3"></script>
+<script src="icons.js?v=4"></script>
 <script src="worlds.js?v=4"></script>
 <script src="i18n.js?v=20261216"></script>
 <script src="decks.js?v=5"></script>
@@ -1188,7 +1188,7 @@ html[data-theme=dark]{color-scheme:dark}
 /* @css-qa */
 /* champs qui grandissent avec le texte : jamais de 2e barre de défilement dans la page */
 textarea{field-sizing:content;overflow:hidden;resize:none}
-.hostico{display:inline-flex;vertical-align:-5px;margin:-4px 0}.hostico svg{display:block;width:24px;height:24px}
+.hostico{display:inline-flex;vertical-align:-5px;margin:-4px 0}.hostico svg{display:block}
 .players .chip.pc{border-inline-start:5px solid var(--pc)}
 .lmkw{display:inline-block;margin-inline-start:4px;padding:1px 8px;border-radius:99px;background:#fff1db;font-size:12px;font-weight:700;color:var(--acc-d)}
 [data-theme=dark] .lmkw{background:#ffffff14}
@@ -1286,7 +1286,7 @@ html:not([data-theme=dark]) .banner .mut{display:inline-block;max-width:100%;pad
 @keyframes chbt{0%{transform:translate(-50%,4px) scale(.5);opacity:0}25%{opacity:1}100%{transform:translate(-80%,-22px) scale(1.1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ch-typ .bb i,.ch-tab.typ::before,.ch-tab.typ::after{animation-duration:4s}}
 </style>
-<link rel="stylesheet" href="ui.css?v=4">
+<link rel="stylesheet" href="ui.css?v=5">
 </head>
 <body>
 <main id="app"></main>
@@ -2849,7 +2849,7 @@ const B=n=>`<b style="color:${INK(n)}">${esc(n)}</b>`;
 const BW=n=>`<b style="color:${INK(n)};font-weight:500">${esc(n)}</b>`;
 const NS=n=>`<span style="color:${INK(n)}">${esc(n)}</span>`;
 /* symbole de l'hôte : le phare (guide l'expédition dans la brume) */
-const LIGHT='<i class="ltx">🗼</i>';
+const LIGHT=`<svg class="lht" viewBox="-1.5 -1.5 51 51" aria-hidden="true">${ICO.raw('_hote')}</svg>`;
 const AVA=(n,c)=>`<span class="dot dav" style="--pc:${c}">${WORLD.avatar(n,c)}</span>`;
 const DOT=n=>AVA(n,col(n));
 
