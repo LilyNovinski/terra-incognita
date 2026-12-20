@@ -62,7 +62,7 @@
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="icons.js?v=6"></script>
 <script src="worlds.js?v=4"></script>
-<script src="i18n.js?v=20261218"></script>
+<script src="i18n.js?v=20261219"></script>
 <script src="decks.js?v=5"></script>
 <script src="games.js?v=61"></script><!-- @games -->
 <script src="games-pools.js?v=9"></script><!-- @games -->
@@ -2159,7 +2159,7 @@ function persist(){if(!st||!st.order||!st.order.length)return;if(!['map','landed
  LS.set(k,{maps:st.maps,used:st.used,qseen:st.qseen||{},log:st.log,updatedAt:st.updatedAt})}
 
 function createGame(){
- if(typeof Peer=='undefined')return toast(T('noNet'));
+ if(typeof Peer=='undefined')return toast(T('noNet'));if(!window.RTCPeerConnection&&!window.webkitRTCPeerConnection)return toast(T('noRtc'));/* sans WebRTC, rien ne pourra se connecter : on le dit tout de suite */
  isHost=true;const code=genCode();chatLog=[];
  const mine=peer=new Peer(hid(code,0),{debug:0});setTimeout(()=>{if(peer===mine&&!st){toast(T('srvDown'));leave()}},25000);
  /* une seule fois : « open » revient à chaque reconnexion au serveur, et ne doit surtout pas recréer la partie */
@@ -2226,7 +2226,7 @@ function connectTo(id,onFail,ms=25000){
  c.on('close',()=>{if(hostConn!==c)return;if(!got)return fail();hostConn=null;if(st&&!migrating)migrate()})}
 
 function joinGame(code){
- if(typeof Peer=='undefined')return toast(T('noNet'));
+ if(typeof Peer=='undefined')return toast(T('noNet'));if(!window.RTCPeerConnection&&!window.webkitRTCPeerConnection)return toast(T('noRtc'));/* sans WebRTC, rien ne pourra se connecter : on le dit tout de suite */
  isHost=false;migrating=false;migSeq++;joinCode=code;chatLog=[];g2Wait=false;if(peer)try{peer.destroy()}catch(e){}peer=null;
  app.innerHTML=`<div class="banner"><p class="serif">${T('rowing',{code:esc(code)})}</p><p class="mut" style="margin-top:8px">${T('joining')}</p></div>`;
  clientPeer(()=>{const mine=peer,live=()=>peer===mine&&!st&&!g2Wait;
