@@ -276,7 +276,7 @@ W.GLobby=function(host,on,E,xp){const s0=st;const sel=st.gsel&&GAMES[st.gsel]?st
  /* jouables tout de suite à N (seul·e : on montre ce qui se jouera à 2) ; le reste est replié dessous, avec la raison sur chaque carte */
  const N=Math.max(2,on),can=id=>N>=GAMES[id].min&&N<=GAMES[id].max&&!gAd(st,GAMES[id]),IDS=CT.filter(c=>!cat||c[0]==cat).flatMap(c=>c[1]).filter(i=>GAMES[i]),YES=IDS.filter(can),NO=IDS.filter(i=>!can(i));if(N>8&&!cat)NO.unshift('');
  const tile=id=>{const G=GAMES[id],ok=on<=(id?G.max:8),miss=id&&G.min>N?G.min-on:0,tag=host?'button':'div',a18=id&&gAd(st,G),f=hot(id),c=id?CT.find(c=>c[1].includes(id))[0]:'';
-  return `<${tag} class="txg ${id?'':'txh'} ${sel==id?'sel':''} ${miss||!ok||a18?'few':''}" data-cat="${c}" ${host?`data-gsel="${id}" ${ok?'':'disabled'}`:id?`data-gwish="${id}" role="button" tabindex="0"`:''}><span class="txi"><img src="${WORLD.url(id||'exp')}" alt="" decoding="sync">${a18?`<em>🔞 ${GT('a18')}</em>`:miss?`<em>${GT(miss>1?'missN':'miss1',{n:miss})}</em>`:!ok?`<em>${GT('needP',{a:id?G.min:2,b:id?G.max:8})}</em>`:''}${id&&G.adult?'<span class="g2_18">18+</span>':''}${f?`<span class="txf" role="img" aria-label="${esc(GT(f=='h'?'plH':'pl0'))}">${f=='h'?'🔥':'✨'}</span>`:''}${W.GWish?W.GWish(id):''}</span><b>${id?GT('n_'+id):GT('exp')}</b><small>${id?GT('d_'+id):GT('expD')}</small><span class="txn" dir="ltr"><span>⏱ ${id?G.dur:xp&&E||'30–90'}</span><span>👥 ${id?G.min:2}–${id?G.max:8}</span></span></${tag}>`};
+  return `<${tag} class="txg ${id?'':'txh'} ${sel==id?'sel':''} ${miss||!ok||a18?'few':''}" data-cat="${c}" ${host?`data-gsel="${id}" ${ok?'':'disabled'}`:id?`data-gwish="${id}" role="button" tabindex="0"`:''}><span class="txi"><img src="${WORLD.url(id||'exp')}" alt="" decoding="sync">${a18?`<em>🔞 ${GT('a18')}</em>`:miss?`<em>${GT(miss>1?'missN':'miss1',{n:miss})}</em>`:!ok?`<em>${GT('needP',{a:id?G.min:2,b:id?G.max:8})}</em>`:''}${id&&G.adult&&!a18?'<span class="g2_18">18+</span>':''}${f?`<span class="txf" role="img" aria-label="${esc(GT(f=='h'?'plH':'pl0'))}">${f=='h'?'🔥':'✨'}</span>`:''}${W.GWish?W.GWish(id):''}</span><b>${id?GT('n_'+id):GT('exp')}</b><small>${id?GT('d_'+id):GT('expD')}</small><span class="txn" dir="ltr"><span>⏱ ${id?G.dur:xp&&E||'30–90'}</span><span>👥 ${id?G.min:2}–${id?G.max:8}</span></span></${tag}>`};
  /* 📜 livre de bord : l'hôte le recalcule pour les personnes présentes (envoyé au prochain bump) */
  if(host&&typeof localStorage!='undefined')try{const c=gClog(st);if(JSON.stringify(c)!==JSON.stringify(st.clog||[])){st.clog=c;setTimeout(()=>{try{bump()}catch(e){}},0)}}catch(e){}
  const CL=(st.clog||[]).filter(e=>GAMES[e.g]);
@@ -552,7 +552,7 @@ GAMES.pec={bag:PBAG,icon:'🦪',rx:RX,min:2,max:8,dur:7,tags:['chance'],
    :ev.it=='m'?`<div class="gev ga jel"><span class="gbig">🪼</span><b>${GT('pjel')}</b>${ev.t.length?`<span>${ev.t.map(NM).join(', ')} −½</span>`:''}</div>`
    :`<div class="gev ga shk ${g.sh>=2?'dead':''}"><span class="gbig">🦈</span><b>${g.sh>=2?GT('pdead'):GT('pshark')} (${g.sh}/2)</b></div>`;
   const divers=`<div class="gdv">${g.ps.filter(n=>g.fil[n]!=null).map((n,i)=>{const d=g.down.includes(n);return `<span class="gchip ${d?'dn':'up'} ${n==m?'me':''}" data-rxp="${esc(n)}">${d?'🤿':'⛵'} ${DT(n)}${n=='~'?'🐟':esc(n)} <b>${d?g.fil[n]:g.upv[n]!=null?gPs(g.upv[n]):g.lost[n]?'✗':''}</b></span>`}).join('')}</div>`;
-  const cof=!s.order.includes(m)?'':`<p class="gcof">🔒 ${GT('pcof')} : <b>${g.cof[m]??0}</b> <span class="mut">· ${GT('psecret')}</span></p>`;
+  const cof=!s.order.includes(m)?'':`<p class="gcof">🔒 ${GT('pcof')}${LANG=='fr'?' :':':'} <b>${g.cof[m]??0}</b> <span class="mut">· ${GT('psecret')}</span></p>`;
   if(g.st=='e'){const h=g.mh.at(-1)||{upv:{},lost:{}};return{html:`<div class="card c">${evh}<h3>${GT('pmanche')}</h3><div class="gdv">${g.ps.map((n,i)=>`<span class="gchip ga" ${dl(i,.2)}>${DT(n)}${n=='~'?'🐟':esc(n)} <b>${h.upv[n]!=null?gPs(h.upv[n]):h.lost[n]?'✗ '+GT('pLostN',{v:h.lost[n]}):gPs(0)}</b></span>`).join('')}</div>${cof}</div>`}}
   return{html:`<div class="card c">${evh}${divers}${down?`<p class="gfil">${GT('pfil')} : <b>${g.fil[m]}</b></p><div class="gpk">${[['u','pup','⛵'],['d','pdown','🤿']].map(([v,k,ic],i)=>`<button class="ga gdec ${g.ch[m]==v?'sel':''}" ${dl(i)} data-gd="${v}">${ic} ${GT(k)}</button>`).join('')}</div>`:`<p class="gnote">${g.upv[m]!=null?GT('pyouup',{v:g.upv[m]}):g.lost[m]?GT('pdead'):''}</p>`}${bag}${cof}</div>`,
    bind(){$$('[data-gd]').forEach(x=>x.onclick=()=>gs({v:x.dataset.gd}))}}},
@@ -1104,7 +1104,7 @@ function miMount(){const box=document.getElementById('micv');if(!box)return;
  MI.cv.setAttribute('aria-label',GT('n_mim'));box.appendChild(MI.cv);
  const fit=()=>{const w=box.clientWidth;if(!w)return;const vh=innerHeight||700,h=Math.round(miCl(Math.min(w*(w<500?.95:.72),vh-320),200,w));MI.dpr=Math.min(2,devicePixelRatio||1);
   if(MI.w!==w||MI.h!==h||MI.cv.width!==Math.round(w*MI.dpr)){MI.w=w;MI.h=h;MI.cv.style.height=h+'px';MI.cv.width=Math.round(w*MI.dpr);MI.cv.height=Math.round(h*MI.dpr)}};
- fit();try{MI.ro&&MI.ro.disconnect();MI.ro=new ResizeObserver(fit);MI.ro.observe(box)}catch(e){}
+ fit();try{MI.ro&&MI.ro.disconnect();MI.fit=fit;/* la hauteur change avec la largeur : on ajuste au début de l'image suivante, juste avant de dessiner (ni boucle d'observation ni image blanche) */MI.ro=new ResizeObserver(()=>{MI.rf=1});MI.ro.observe(box)}catch(e){}
  if(!MI.raf&&!document.hidden)MI.raf=requestAnimationFrame(miDraw)}
 if(typeof document!='undefined')document.addEventListener('visibilitychange',()=>{if(document.hidden)return;MI.buf=MI.buf.slice(-1);MI.sp=null;MI.ft=0;if(MI.cv&&MI.cv.isConnected&&!MI.raf)MI.raf=requestAnimationFrame(miDraw)});
 const miRnd=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -1130,7 +1130,7 @@ function miSample(now){const B=MI.buf;if(!B.length)return null;const rt=now-MI.o
  for(const e of b.d){const k=key(e),p=A.get(k);if(p){const far=Math.abs(p[1]-e[1])+Math.abs(p[2]-e[2])>90;out.push({n:e[0],x:far?e[1]:p[1]+(e[1]-p[1])*al,y:far?e[2]:p[2]+(e[2]-p[2])*al,f:e[3],o:1});A.delete(k)}
   else out.push({n:e[0],x:e[1],y:e[2],f:e[3],o:al})}
  for(const p of A.values())out.push({n:p[0],x:p[1],y:p[2],f:p[3],o:1-al});return{ds:out,pl:b.p}}
-function miDraw(){MI.raf=0;const cv=MI.cv,s=st,g=s&&s.game;if(!cv||!cv.isConnected||!g||g.id!='mim'||g.st!='p'||document.hidden)return;MI.raf=requestAnimationFrame(miDraw);
+function miDraw(){MI.raf=0;const cv=MI.cv,s=st,g=s&&s.game;if(!cv||!cv.isConnected||!g||g.id!='mim'||g.st!='p'||document.hidden)return;MI.raf=requestAnimationFrame(miDraw);if(MI.rf){MI.rf=0;MI.fit&&MI.fit()}
  const x=MI.ctx,cw=MI.w,ch=MI.h,L=MI.last,now=Date.now(),rm=RM(),T=now/1000;if(!cw)return;const dt=MI.ft?Math.min(.1,(now-MI.ft)/1000):0;MI.ft=now;
  x.setTransform(MI.dpr,0,0,MI.dpr,0,0);x.globalAlpha=1;x.fillStyle='#03101a';x.fillRect(0,0,cw,ch);
  if(!L||L.k!==g.k){x.fillStyle='#bfe3ea';x.font='600 14px Nunito,Rubik,sans-serif';x.textAlign='center';x.fillText('…',cw/2,ch/2);return}
@@ -1655,11 +1655,11 @@ W.GTut=function(id){const G=GAMES[id];if(!G||!G.tut||typeof document=='undefined
   $$('.gtu .steps .tud').forEach((el,k)=>{el.className='tud'+(k==j?' on':k<j?' done':'');el.setAttribute('aria-current',k==j?'step':'false')});
   const last=j==L.length-1;$('#tunx').textContent=last?GT('tuOk'):T('next')+(document.dir=='rtl'?' ◀':' ▶');$('#tupv').disabled=!j;
   if(!RM())GTU.t=setTimeout(()=>{if($('.gtu')&&GTU.i==j)show(j)},(S.d||5)*1000)};/* la scène rejoue en boucle */
- const close=()=>{clearTimeout(GTU.t);document.removeEventListener('keydown',key,true);const m=$('.gtu');if(!m)return;m.classList.add('closing');setTimeout(()=>{if($('.gtu'))$('#modal').textContent=''},240)};
- const key=e=>{if(!$('.gtu')){document.removeEventListener('keydown',key,true);return}
+ const close=()=>{clearTimeout(GTU.t);const m=$('.gtu');if(!m)return;m.classList.add('closing');setTimeout(()=>(m.closest('.modal')||m).remove(),240)};
+ const key=e=>{
   if(e.key=='Escape'){e.preventDefault();close()}else if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const rtl=document.dir=='rtl'||document.documentElement.dir=='rtl',fw=(e.key=='ArrowRight')!=rtl;
    if(fw&&GTU.i<L.length-1)show(GTU.i+1);else if(!fw&&GTU.i>0)show(GTU.i-1)}};
- document.addEventListener('keydown',key,true);
+ $('.gtu')._key=key;
  $$('.gtu .steps .tud').forEach(el=>el.onclick=()=>show(+el.dataset.s));
  $('#tuag').onclick=()=>{const b=$('#tuag');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');show(GTU.i)};
  $('#tupv').onclick=()=>{if(GTU.i>0)show(GTU.i-1)};
@@ -1752,7 +1752,7 @@ div.gtile{cursor:default}
 .gtag{display:inline-block;font:800 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;padding:2px 9px;border-radius:99px;background:#dff5ec;color:var(--ink)}
 .gtag.f,.gtag.no{background:#ffe6d2;color:var(--acc-d)}
 .gwr{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
-.gwr textarea{min-height:64px;flex:1}
+.gwr{flex-wrap:wrap;row-gap:0}.gwr textarea{min-height:64px;flex:1;min-width:0}.gwr .gauge{flex:1 1 100%}
 .gtf{flex:none;width:92px;font-size:13px;padding:6px;background:#dff5ec;border-color:#8fd8bd;color:var(--ink)}
 .gtf.f{background:#ffe6d2;border-color:#f3b88c;color:var(--acc-d)}
 .gres{margin:6px 0 14px}.gres p{margin:8px 0 0;text-align:center;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
@@ -1972,7 +1972,7 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 .mimk{position:relative;overflow:hidden;isolation:isolate}
 .mimk::before{content:'';position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,#8c5cf2 26%,transparent);transform-origin:left;transform:scaleX(var(--cd,0));transition:transform .12s linear}
 [dir=rtl] .mimk::before{transform-origin:right}.mimk.on{border-color:#8c5cf2;color:#6a3fd0}
-.mipk{margin-top:8px}.mipk .gpk>button{flex:1 1 30%;padding:8px;font-size:14px}
+.mipk{margin-top:8px}.mipk .gpk>button{flex:1 1 30%;padding:8px;font-size:14px}@media(max-width:430px){.mipk .gpk>button{flex-basis:42%;gap:6px}}
 .mifd{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:start}
 .mifd li{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;background:var(--paper2);font:600 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;min-width:0}
 .mifd li>i{font-style:normal}.mifd li span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -2081,7 +2081,7 @@ button.prch{cursor:pointer;width:auto}button.prch:hover{border-color:var(--edge2
 .tpsi{font-size:12px;color:var(--mut);margin:2px 0 10px}
 .tpcrew{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;margin-bottom:12px}
 .tpm{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;padding:6px 9px;border:1.5px solid var(--edge);border-radius:12px;background:var(--paper2);font-size:13px;text-align:start;min-width:0}
-.tpm.me{border-color:var(--acc)}.tpm.out{opacity:.55}.tpnm{display:flex;align-items:center;gap:5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 60px}
+.tpm.me{border-color:var(--acc)}.tpm.out{opacity:.55}.tpnm{display:flex;align-items:center;gap:5px;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 100%}
 .tpk{font-size:11px;letter-spacing:-2px}.tpbd{font-size:11px;font-weight:700;padding:0 6px;border-radius:99px;background:color-mix(in srgb,var(--gold) 24%,transparent)}
 .tpcq{font-size:12px}.tpok{position:absolute;top:-4px;inset-inline-end:-4px;width:10px;height:10px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
 .tphand{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 12px}
@@ -2150,7 +2150,7 @@ button.prch{cursor:pointer;width:auto}button.prch:hover{border-color:var(--edge2
 [data-theme=dark] .cqbid.w{background:#123d33}[data-theme=dark] .cqs{filter:drop-shadow(0 1px 2px #0009)}
 @media (prefers-reduced-motion:reduce){.cqlot.big .cqs,.cqbig,.cqbid{animation:none!important}.cqsl{transition:none}}
 @media (max-width:420px){.cqcr{grid-template-columns:1fr 1fr}.cqlot.big .cqs{width:38px;height:38px}.cqsp small{font-size:9.5px}}
-@media (max-width:420px){.grow2{flex-direction:column}.gq{font-size:19px}.gseed{font-size:26px}.gbr{grid-template-columns:minmax(0,7em) 1fr 1.6em}.gtf{width:78px}.gcamps{gap:6px}}
+@media (max-width:420px){.grow2{flex-direction:column}.gq{font-size:19px}.gseed{font-size:26px}.gbr{grid-template-columns:minmax(0,7em) 1fr 1.6em}.gtf{width:78px}.gcamps{gap:6px}.gcamp{padding:8px 7px}.gcamp .gchip{padding:3px 7px 3px 4px;gap:4px;font-size:12.5px}[dir=rtl] .gcamp .gchip{padding:3px 4px 3px 7px}}
 @media (prefers-reduced-motion:reduce){.gw .ga,.gw .gbar,.gfloat,.gev .gbig,.grx,.arcb *,.gw.gnx>.card,.mkl{animation:none!important}.gsab i{animation-duration:0s!important;display:none}}
 `;(document.head||document.documentElement).appendChild(c)}
 
@@ -3658,7 +3658,7 @@ r_coq:`Chaque lot va à la plus haute offre secrète, mais deux offres égales s
 r_coq2:`À deux, chacun connaît deux cotes. Chaque lot va à la plus haute offre secrète, payée en écus 🪙 ; offres égales : le lot reste et grossit. Annonce, vrai ou faux : +1 si c'est vrai. À la fin : cotes, collection et écus restants.`,
 cqN:`Saint-Jacques|Conque|Porcelaine|Turritelle|Ormeau`,cqCarry:`personne, le lot reste`,cqTide:`Marée {v}/{n}`,cqLot:`lot {v}/{n}`,cqStall:`L'étal de la marée`,
 cqAnQ:`Ton annonce publique (vraie ou fausse)`,cqUp:`Précieuse`,cqDn:`Sans valeur`,cqMute:`Rien à dire`,cqAnD:`+1 à la fin si c'est vrai : 📈 = cote 3 ou plus, 📉 = cote 1 ou moins.`,
-cqBid:`Ton offre secrète (bourse : {v} 🪙)`,cqAuto:`0 = tu passes. Sans choix, tu passes.`,cqTie:`Modifiable jusqu'à la fin. Offres égales en tête : elles s'annulent.`,
+cqBid:`Ton offre secrète (bourse : {v} 🪙)`,cqAuto:`0 = tu passes. Sans choix, tu passes.`,cqTie:`Modifiable jusqu'à la fin. Offres égales en tête : elles s'annulent.`,
 cqOut:`La marée découvre une cote : {s} = {v}`,cqNoAn:`Personne n'avait rien annoncé sur cette espèce.`,cqInc:`Nouvelle marée : +{v} 🪙 pour chacun`,cqSea:`Le dernier lot, sans preneur, retourne à la mer.`,
 cqMk:`Le grand marché`,cqSh:`coquillages × cote`,cqSet:`collection (3 espèces +2, 4 +4, 5 +7)`,cqAnn:`annonces vraies`,cqLeft:`½ point par écu restant`,
 tu_coq1:`Cinq espèces de coquillages. Chacune a une cote cachée : 0, 1, 2, 3 ou 5. Toi, tu en connais une en secret.`,
@@ -3675,7 +3675,7 @@ r_coq:`Each lot goes to the highest secret bid, but equal bids cancel out! You k
 r_coq2:`For two, each of you knows two prices. Each lot goes to the highest secret bid, paid in coins 🪙; tied bids: the lot stays and grows. Make a claim, true or false: +1 if it's true. At the end: prices, collection and leftover coins.`,
 cqN:`Scallop|Conch|Cowrie|Auger|Abalone`,cqCarry:`nobody, the lot stays`,cqTide:`Tide {v}/{n}`,cqLot:`lot {v}/{n}`,cqStall:`This tide's stall`,
 cqAnQ:`Your public claim (true or false)`,cqUp:`Precious`,cqDn:`Worthless`,cqMute:`Nothing to say`,cqAnD:`+1 at the end if true: 📈 = price 3 or more, 📉 = price 1 or less.`,
-cqBid:`Your secret bid (purse: {v} 🪙)`,cqAuto:`0 = you pass. No choice, you pass.`,cqTie:`You can change it until the end. Tied top bids cancel out.`,
+cqBid:`Your secret bid (purse: {v} 🪙)`,cqAuto:`0 = you pass. No choice, you pass.`,cqTie:`You can change it until the end. Tied top bids cancel out.`,
 cqOut:`The tide reveals a price: {s} = {v}`,cqNoAn:`Nobody had made a claim about this species.`,cqInc:`New tide: +{v} 🪙 each`,cqSea:`The last lot, unsold, goes back to the sea.`,
 cqMk:`The grand market`,cqSh:`shells × price`,cqSet:`collection (3 species +2, 4 +4, 5 +7)`,cqAnn:`true claims`,cqLeft:`½ point per leftover coin`,
 tu_coq1:`Five species of shells. Each has a hidden price: 0, 1, 2, 3 or 5. You secretly know one.`,
@@ -3692,7 +3692,7 @@ r_coq:`Cada lote es para la oferta secreta más alta, ¡pero dos ofertas iguales
 r_coq2:`A dos, cada uno conoce dos precios. Cada lote va a la puja secreta más alta, pagada en monedas 🪙; pujas iguales: el lote se queda y crece. Anuncia, verdad o mentira: +1 si es verdad. Al final: precios, colección y monedas sobrantes.`,
 cqN:`Vieira|Caracola|Cauri|Turritela|Oreja de mar`,cqCarry:`nadie, el lote se queda`,cqTide:`Marea {v}/{n}`,cqLot:`lote {v}/{n}`,cqStall:`El puesto de esta marea`,
 cqAnQ:`Tu anuncio público (verdadero o falso)`,cqUp:`Valiosa`,cqDn:`Sin valor`,cqMute:`Nada que decir`,cqAnD:`+1 al final si es verdad: 📈 = precio 3 o más, 📉 = precio 1 o menos.`,
-cqBid:`Tu puja secreta (bolsa: {v} 🪙)`,cqAuto:`0 = pasas. Sin elección, pasas.`,cqTie:`Puedes cambiarla hasta el final. Pujas iguales en cabeza: se anulan.`,
+cqBid:`Tu puja secreta (bolsa: {v} 🪙)`,cqAuto:`0 = pasas. Sin elección, pasas.`,cqTie:`Puedes cambiarla hasta el final. Pujas iguales en cabeza: se anulan.`,
 cqOut:`La marea descubre un precio: {s} = {v}`,cqNoAn:`Nadie había anunciado nada sobre esta especie.`,cqInc:`Nueva marea: +{v} 🪙 para cada uno`,cqSea:`El último lote, sin comprador, vuelve al mar.`,
 cqMk:`El gran mercado`,cqSh:`conchas × precio`,cqSet:`colección (3 especies +2, 4 +4, 5 +7)`,cqAnn:`anuncios verdaderos`,cqLeft:`½ punto por moneda sobrante`,
 tu_coq1:`Cinco especies de conchas. Cada una tiene un precio oculto: 0, 1, 2, 3 o 5. Tú conoces uno en secreto.`,
@@ -3709,7 +3709,7 @@ r_coq:`Ogni lotto va all'offerta segreta più alta, ma due offerte uguali si ann
 r_coq2:`In due, ognuno conosce due prezzi. Ogni lotto va all'offerta segreta più alta, pagata in monete 🪙; offerte uguali: il lotto resta e cresce. Annuncia, vero o falso: +1 se è vero. Alla fine: prezzi, collezione e monete rimaste.`,
 cqN:`Capasanta|Conca|Porcellana|Turritella|Orecchia di mare`,cqCarry:`nessuno, il lotto resta`,cqTide:`Marea {v}/{n}`,cqLot:`lotto {v}/{n}`,cqStall:`Il banco di questa marea`,
 cqAnQ:`Il tuo annuncio pubblico (vero o falso)`,cqUp:`Preziosa`,cqDn:`Senza valore`,cqMute:`Niente da dire`,cqAnD:`+1 alla fine se è vero: 📈 = prezzo 3 o più, 📉 = prezzo 1 o meno.`,
-cqBid:`La tua offerta segreta (borsa: {v} 🪙)`,cqAuto:`0 = passi. Senza scelta, passi.`,cqTie:`Puoi cambiarla fino alla fine. Offerte uguali in testa: si annullano.`,
+cqBid:`La tua offerta segreta (borsa: {v} 🪙)`,cqAuto:`0 = passi. Senza scelta, passi.`,cqTie:`Puoi cambiarla fino alla fine. Offerte uguali in testa: si annullano.`,
 cqOut:`La marea scopre un prezzo: {s} = {v}`,cqNoAn:`Nessuno aveva annunciato niente su questa specie.`,cqInc:`Nuova marea: +{v} 🪙 a testa`,cqSea:`L'ultimo lotto, invenduto, torna al mare.`,
 cqMk:`Il grande mercato`,cqSh:`conchiglie × prezzo`,cqSet:`collezione (3 specie +2, 4 +4, 5 +7)`,cqAnn:`annunci veri`,cqLeft:`½ punto per moneta rimasta`,
 tu_coq1:`Cinque specie di conchiglie. Ognuna ha un prezzo nascosto: 0, 1, 2, 3 o 5. Tu ne conosci uno in segreto.`,
@@ -3726,7 +3726,7 @@ r_coq:`Jedes Los geht ans höchste geheime Gebot, aber gleiche Gebote heben sich
 r_coq2:`Zu zweit kennt ihr je zwei Preise. Jedes Los geht an das höchste geheime Gebot, bezahlt in Münzen 🪙; bei Gleichstand bleibt das Los liegen und wächst. Sag etwas an, wahr oder falsch: +1, wenn es stimmt. Am Ende zählen Preise, Sammlung und übrige Münzen.`,
 cqN:`Jakobsmuschel|Flügelschnecke|Kauri|Turmschnecke|Seeohr`,cqCarry:`niemand, das Los bleibt`,cqTide:`Gezeit {v}/{n}`,cqLot:`Los {v}/{n}`,cqStall:`Der Stand dieser Gezeit`,
 cqAnQ:`Deine öffentliche Ansage (wahr oder falsch)`,cqUp:`Wertvoll`,cqDn:`Wertlos`,cqMute:`Nichts zu sagen`,cqAnD:`+1 am Ende, wenn es stimmt: 📈 = Preis 3 oder mehr, 📉 = Preis 1 oder weniger.`,
-cqBid:`Dein geheimes Gebot (Börse: {v} 🪙)`,cqAuto:`0 = du passt. Ohne Wahl passt du.`,cqTie:`Änderbar bis zum Schluss. Gleiche Höchstgebote heben sich auf.`,
+cqBid:`Dein geheimes Gebot (Börse: {v} 🪙)`,cqAuto:`0 = du passt. Ohne Wahl passt du.`,cqTie:`Änderbar bis zum Schluss. Gleiche Höchstgebote heben sich auf.`,
 cqOut:`Die Gezeit enthüllt einen Preis: {s} = {v}`,cqNoAn:`Niemand hatte etwas über diese Art angesagt.`,cqInc:`Neue Gezeit: +{v} 🪙 für alle`,cqSea:`Das letzte Los ohne Käufer geht zurück ins Meer.`,
 cqMk:`Der große Markt`,cqSh:`Muscheln × Preis`,cqSet:`Sammlung (3 Arten +2, 4 +4, 5 +7)`,cqAnn:`wahre Ansagen`,cqLeft:`½ Punkt je übrige Münze`,
 tu_coq1:`Fünf Muschelarten. Jede hat einen verborgenen Preis: 0, 1, 2, 3 oder 5. Du kennst heimlich einen.`,
@@ -3743,7 +3743,7 @@ r_coq:`Лот достаётся самой высокой тайной став
 r_coq2:`Вдвоём каждый знает две цены. Каждый лот уходит к самой высокой тайной ставке в монетах 🪙; при равных ставках лот остаётся и растёт. Делай заявление, правдивое или ложное: +1, если оно верно. В конце: цены, коллекция и оставшиеся монеты.`,
 cqN:`Гребешок|Стромбус|Каури|Башенка|Морское ушко`,cqCarry:`никто, лот остаётся`,cqTide:`Прилив {v}/{n}`,cqLot:`лот {v}/{n}`,cqStall:`Прилавок этого прилива`,
 cqAnQ:`Твоё публичное заявление (правда или ложь)`,cqUp:`Ценная`,cqDn:`Ничего не стоит`,cqMute:`Нечего сказать`,cqAnD:`+1 в конце, если это правда: 📈 = цена 3 и выше, 📉 = цена 1 и ниже.`,
-cqBid:`Твоя тайная ставка (кошелёк: {v} 🪙)`,cqAuto:`0 = пас. Без выбора — пас.`,cqTie:`Можно менять до конца. Равные лучшие ставки сгорают.`,
+cqBid:`Твоя тайная ставка (кошелёк: {v} 🪙)`,cqAuto:`0 = пас. Без выбора — пас.`,cqTie:`Можно менять до конца. Равные лучшие ставки сгорают.`,
 cqOut:`Прилив открывает цену: {s} = {v}`,cqNoAn:`Об этом виде никто ничего не заявлял.`,cqInc:`Новый прилив: +{v} 🪙 каждому`,cqSea:`Последний лот без покупателя уходит обратно в море.`,
 cqMk:`Большой рынок`,cqSh:`ракушки × цена`,cqSet:`коллекция (3 вида +2, 4 +4, 5 +7)`,cqAnn:`верные заявления`,cqLeft:`½ очка за каждую оставшуюся монету`,
 tu_coq1:`Пять видов ракушек. У каждого скрытая цена: 0, 1, 2, 3 или 5. Одну из них ты тайно знаешь.`,
@@ -3777,7 +3777,7 @@ r_coq:`כל חבילה הולכת להצעה הסודית הגבוהה, אבל �
 r_coq2:`בשניים, כל צד יודע שני מחירים. כל חבילה הולכת להצעה הסודית הגבוהה ביותר, בתשלום במטבעות 🪙; בהצעות שוות החבילה נשארת וגדלה. מכריזים, אמת או שקר: ⁦+1⁩ אם זה נכון. בסוף: מחירים, אוסף ומטבעות שנשארו.`,
 cqN:`מסרקית|קונכייה|קאורי|צריחון|אוזן־ים`,cqCarry:`אין זוכה, החבילה נשארת`,cqTide:`גאות {v}/{n}`,cqLot:`חבילה {v}/{n}`,cqStall:`הדוכן של הגאות הזאת`,
 cqAnQ:`ההכרזה הפומבית שלך (אמת או שקר)`,cqUp:`יקרת ערך`,cqDn:`חסרת ערך`,cqMute:`אין מה לומר`,cqAnD:`⁦+1⁩ בסוף אם זה נכון: 📈 = מחיר 3 ומעלה, 📉 = מחיר 1 ומטה.`,
-cqBid:`ההצעה הסודית שלך (ארנק: {v} 🪙)`,cqAuto:`0 = ויתור. בלי בחירה — ויתור.`,cqTie:`אפשר לשנות עד הסוף. הצעות שוות בראש מבטלות זו את זו.`,
+cqBid:`ההצעה הסודית שלך (ארנק: {v} 🪙)`,cqAuto:`0 = ויתור. בלי בחירה — ויתור.`,cqTie:`אפשר לשנות עד הסוף. הצעות שוות בראש מבטלות זו את זו.`,
 cqOut:`הגאות חושפת מחיר: {s} = {v}`,cqNoAn:`לא הייתה שום הכרזה על המין הזה.`,cqInc:`גאות חדשה: ⁦+{v}⁩ 🪙 לכולם`,cqSea:`החבילה האחרונה, בלי קונה, חוזרת לים.`,
 cqMk:`השוק הגדול`,cqSh:`צדפים × מחיר`,cqSet:`אוסף (3 מינים ⁦+2⁩, 4 ⁦+4⁩, 5 ⁦+7⁩)`,cqAnn:`הכרזות נכונות`,cqLeft:`חצי נקודה לכל מטבע שנשאר`,
 tu_coq1:`חמישה מיני צדפים. לכל אחד מחיר נסתר: 0, 1, 2, 3 או 5. אחד מהם ידוע לך בסוד.`,
@@ -3794,7 +3794,7 @@ r_coq:`Cada lote vai para o maior lance secreto, mas lances iguais se anulam! Vo
 r_coq2:`A dois, cada um conhece dois preços. Cada lote vai para o lance secreto mais alto, pago em moedas 🪙; lances iguais: o lote fica e cresce. Anuncie, verdade ou mentira: +1 se for verdade. No fim: preços, coleção e moedas que sobraram.`,
 cqN:`Vieira|Búzio|Cauri|Turritela|Orelha-do-mar`,cqCarry:`ninguém, o lote fica`,cqTide:`Maré {v}/{n}`,cqLot:`lote {v}/{n}`,cqStall:`A banca desta maré`,
 cqAnQ:`Seu anúncio público (verdadeiro ou falso)`,cqUp:`Valiosa`,cqDn:`Sem valor`,cqMute:`Nada a dizer`,cqAnD:`+1 no fim se for verdade: 📈 = preço 3 ou mais, 📉 = preço 1 ou menos.`,
-cqBid:`Seu lance secreto (bolsa: {v} 🪙)`,cqAuto:`0 = você passa. Sem escolha, você passa.`,cqTie:`Dá para mudar até o fim. Lances iguais no topo se anulam.`,
+cqBid:`Seu lance secreto (bolsa: {v} 🪙)`,cqAuto:`0 = você passa. Sem escolha, você passa.`,cqTie:`Dá para mudar até o fim. Lances iguais no topo se anulam.`,
 cqOut:`A maré revela um preço: {s} = {v}`,cqNoAn:`Ninguém tinha anunciado nada sobre esta espécie.`,cqInc:`Nova maré: +{v} 🪙 para cada um`,cqSea:`O último lote, sem comprador, volta para o mar.`,
 cqMk:`O grande mercado`,cqSh:`conchas × preço`,cqSet:`coleção (3 espécies +2, 4 +4, 5 +7)`,cqAnn:`anúncios verdadeiros`,cqLeft:`½ ponto por moeda que sobrou`,
 tu_coq1:`Cinco espécies de conchas. Cada uma tem um preço oculto: 0, 1, 2, 3 ou 5. Você conhece um em segredo.`,
@@ -4694,13 +4694,13 @@ GAMES.avd={icon:'🤿',min:2,max:8,dur:15,tags:['social'],tone:true,adult:1,ties
   if(g.st=='v'){const L=g.vl[m]||[],vt=g.vt[m]||{};
    if(!L.length)return{html:`<div class="card c"><div class="gbig ga gfloat">🗳️</div><p class="mut">${GT('avWv')}</p></div>`};
    if(g.done[m]&&!xEd(g))return xWait(g,'🗳️',GT('avDoneV'));
-   return{html:`<div class="card avcard"><p class="gpre ga">${GT('avVq')}</p>${L.map((b,i)=>`<div class="avvi ga" ${dl(i,.1)} data-rxp="${esc(b)}"><div class="avvh">${DT(b)}<b>${esc(b)}</b><span>${AVD.OP[g.op[b]]||''}</span></div>${avCard(g,g.cd[b].c,'sm')}${g.tx[b]?`<p class="avans">« ${esc(g.tx[b])} »</p>`:''}
+   return{html:`<div class="card avcard"><p class="gpre ga">${GT('avVq')}</p>${L.map((b,i)=>`<div class="avvi ga" ${dl(i,.1)} data-rxp="${esc(b)}"><div class="avvh">${DT(b)}<b>${esc(b)}</b><span>${AVD.OP[g.op[b]]||''}</span></div>${avCard(g,g.cd[b].c,'sm')}${g.tx[b]?`<p class="avans">${QQ(esc(g.tx[b]))}</p>`:''}
     <div class="avyn"><button class="avy ${vt[b]!==1?'sel':''}" data-avv="${esc(b)}" data-x="0">✓ ${GT('avY')}</button><button class="avn ${vt[b]===1?'sel':''}" data-avv="${esc(b)}" data-x="1">✗ ${GT('avN')}</button></div></div>`).join('')}${xRdy('avok')}</div>`,
     bind(){$$('[data-avv]').forEach(x=>x.onclick=()=>gs({v:{t:x.dataset.avv,x:+x.dataset.x}}));$('#avok').onclick=()=>{GV.ed=null;gs({rdy:1})}}}}
   /* révélation */
   const E=Object.entries(R||{});
   return{html:`<div class="card avcard">${E.map(([b,r],i)=>`<div class="avri ga ${r.ok?'ok':''} ${b==m?'me':''}" ${dl(i,.1)} data-rxp="${esc(b)}"><div class="avvh">${DT(b)}<b>${xNm(b)}</b><span class="avo">${AVD.OP[r.o]} ${GT('avO'+r.o)}</span><b class="avpt ${r.pt<0?'no':r.pt?'':'z'}" dir="ltr">${gPs(r.pt)}</b></div>
-   ${r.o=='d'||r.o=='s'?avCard(g,r.c,'sm'):''}${r.tx?`<p class="avans">« ${esc(r.tx)} »</p>`:''}
+   ${r.o=='d'||r.o=='s'?avCard(g,r.c,'sm'):''}${r.tx?`<p class="avans">${QQ(esc(r.tx))}</p>`:''}
    <p class="avrv">${r.o=='d'||r.o=='s'?(r.y+r.n?`<span class="${r.ok?'ok':'no'}">✓ ${r.y} · ✗ ${r.n}</span> `:''):''}${r.by?`🎴 ${GT('avBy',{n:B(r.by)})}${r.cp?` <b class="avpt" dir="ltr">${gPs(r.cp)}</b>`:''}`:''}</p></div>`).join('')}</div>`,
    bind(){const r=R&&R[m];if(r&&r.ok&&r.o=='d'&&r.d0==3&&!RM())try{sparkles($('.avri.me'),12)}catch(e){}}}},
  endView(s){const g=s.game,m=meN();
@@ -4898,7 +4898,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 .avpk .avc{height:100%;transition:transform .15s,border-color .15s}
 .avpk.sel .avc{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
 .avsub{margin:2px 0 6px}
-.avops{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0 4px}
+.avops{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0 4px}.avops:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 .avop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;font:700 13.5px Nunito,Rubik,sans-serif}
 .avop b{font-size:24px;line-height:1.1}.avop small{font:800 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}
 .avop.sel,.blan.sel,.blc.sel,.apb.sel,.apn.sel,.apjk.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--paper))}

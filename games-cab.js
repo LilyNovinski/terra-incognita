@@ -1790,14 +1790,14 @@ function cbUI(){
  const IT=i=>`<b>${CBI[i]}</b><span>${esc(GT('cbI'+i))}</span>`;
  /* la cabane : fenêtre (météo du soir), feu, animaux sur le tapis, décorations gagnées */
  const scene=(s,o={})=>{const g=s.game,L=cbOrd(s),me=meN(),n=L.length,w=Math.min(.42,.06+g.wm*.025),dc=Math.min(g.wm,CBS.length);
-  const who=L.map((p,i)=>{const x=n==1?50:14+i*(52/Math.max(1,n-1)),hot=g.f==p;return `<div class="cbw ${hot?'hot':''} ${p==me?'me':''}" style="left:${x.toFixed(1)}%;bottom:${i%2?5:10}%" data-rxp="${esc(p)}"><i>${g.an[p]}</i><small>${esc(p)}</small></div>`}).join('');
+  const who=L.map((p,i)=>{const x=n==1?50:14+i*(52/Math.max(1,n-1)),hot=g.f==p;return `<div class="cbw ${hot?'hot':''} ${p==me?'me':''}" style="left:${x.toFixed(1)}%;bottom:${n>4?(i%2?3:24):i%2?5:10}%;max-width:${Math.min(26,(n>4?2:1)*52/Math.max(1,n-1)).toFixed(1)}%;z-index:${i%2?4:3}" data-rxp="${esc(p)}"><i>${g.an[p]}</i><small data-nofit>${esc(p)}</small></div>`}).join('');
   const vis=g.vs.map((v,i)=>{const nw=o.nv&&i==g.vs.length-1;return `<div class="cbw vis ${nw?'nw':''}" style="left:${(70+(i%4)*5.5).toFixed(1)}%;bottom:${(4+(i>>2)*5)%14}%"><i>${CBV[v]}</i></div>`}).join('');
   return `<div class="cbsc wt${g.wt}" style="--w:${w.toFixed(3)}" aria-hidden="true">${dc>=1?'<div class="cbli">'+Array.from({length:24},(_,j)=>`<i style="left:${(j*4.1+1.5).toFixed(1)}%;top:${(40+Math.sin(j*.8)*22).toFixed(0)}%;--c:${['#ffd36b','#ff8f7a','#9fe3a1','#8fc3ff'][j%4]};animation-delay:${(-j*.3).toFixed(1)}s"></i>`).join('')+'</div>':''}
    <div class="cbwin"><div class="cbwx"></div></div><div class="cbsill"></div><div class="cbfire"><div><span>🔥</span><span>🔥</span><span>🔥</span></div></div><div class="cbdoor ${o.nv?'op':''}"></div><div class="cbfl"></div><div class="cbrug"></div>
    ${g.dc.slice(1,dc).map((d,j)=>`<span class="cbdc" style="left:${CBS[j][0]}%;top:${CBS[j][1]}%">${CBD[d]}</span>`).join('')}${who}${vis}</div>`};
  const head=g=>`<div class="cbh"><span>☕ ${Math.min(g.ri+1,g.pl.length)}/${g.pl.length}</span><span>${GT('cbT_'+g.ty)}</span><span data-tip="${esc(GT('cbWarm'))}">🔥 ${g.wm}</span></div>`;
  const grid=(g,o)=>`<div class="cbg">${g.it.map((it,i)=>{const sel=o.sel===i,x=(o.x||[]).includes(i),off=o.off&&o.off.includes(i);return `<button class="cbit ${sel?'sel':''} ${x?'x':''}" ${dl(i,.05)} data-ci="${i}" data-cr="${o.r}" ${off||o.dis?'disabled':''}>${IT(it)}${x?'<em>✕</em>':''}</button>`}).join('')}</div>`;
- const Q=g=>`<p class="cbq">« ${esc(g.ty=='D'?GT('cbD'+g.q,{n:g.f}):GT('cbQ'+g.q))} »</p>`;
+ const Q=g=>`<p class="cbq">${QQ(esc(g.ty=='D'?GT('cbD'+g.q,{n:g.f}):GT('cbQ'+g.q)))}</p>`;
  return{
  view(s){const g=s.game,m=meN(),pl=!!g.an[m]&&s.order.includes(m),F=m==g.f,L=cbOrd(s),dn=!!g.done[m];
   if(g.st=='r'){const R=g.res||{},t=g.ty;let body='';
@@ -1861,7 +1861,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='c
 .cbdc{position:absolute;font-size:clamp(12px,3vw,22px);z-index:1;filter:drop-shadow(0 2px 2px #0006);animation:cbin .8s cubic-bezier(.3,1.6,.5,1) both}@keyframes cbin{from{transform:scale(.2);opacity:0}}
 .cbli{position:absolute;left:2%;right:2%;top:2%;height:9%;z-index:1}.cbli i{position:absolute;width:1.2%;aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);animation:cbtw 2.4s ease-in-out infinite alternate}
 .cbw{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translateX(-50%);z-index:3;max-width:18%}.cbw i{font-style:normal;font-size:clamp(20px,5.4vw,40px);line-height:1;filter:drop-shadow(0 3px 2px #0007)}
-.cbw small{font-size:clamp(9px,2vw,12px);font-weight:800;color:#fff;background:#0007;padding:0 6px;border-radius:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbw small{unicode-bidi:plaintext;font-size:clamp(9px,2vw,12px);font-weight:800;color:#fff;background:#0007;padding:0 6px;border-radius:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:430px){.cbw small{padding:0 4px;font-size:9.5px}}
 .cbw.hot i{animation:cbhop 1.6s ease-in-out infinite}.cbw.hot small{background:#e8a33a;color:#3b1d0e}.cbw.me small{outline:1.5px solid #ffd86b}@keyframes cbhop{50%{transform:translateY(-5px)}}
 .cbw.vis i{font-size:clamp(14px,3.6vw,26px)}.cbw.vis.nw{animation:cbvi 1.8s ease both}@keyframes cbvi{from{left:92%;bottom:30%;opacity:0}30%{opacity:1}}
 .cbh{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}.cbh>span{padding:3px 11px;border-radius:99px;background:var(--paper2);font-weight:800;font-size:13.5px}

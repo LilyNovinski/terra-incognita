@@ -1503,12 +1503,13 @@ GAMES.toc={icon:'🕯️',min:4,max:8,dur:15,tags:['social'],
  ...tcUI()};
 /* ---------- son : tout est fabriqué ici, uniquement sur l'appareil concerné ---------- */
 const TS={on:0,amb:null,last:0,gid:null};
-function tcA(){try{if(muted)return null;actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state=='suspended')actx.resume();return actx}catch(e){return null}}
+function tcA(){try{return muted?null:audCtx()}catch(e){return null}}
 function tcNz(A){if(!TS.nb){TS.nb=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const d=TS.nb.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=(b+.02*(Math.random()*2-1))/1.02;d[i]=b*3.5}}const s=A.createBufferSource();s.buffer=TS.nb;return s}
 function tcOut(A,pan,v){const g=A.createGain();g.gain.value=v;if(A.createStereoPanner){const p=A.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(A.destination)}else g.connect(A.destination);return g}
 function tcTh(A,t,o,f,d,v){const s=tcNz(A),bp=A.createBiquadFilter(),g=A.createGain();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=1.4;s.connect(bp);bp.connect(g);g.connect(o);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+d);s.start(t,Math.random());s.stop(t+d+.05);
  const os=A.createOscillator(),og=A.createGain();os.frequency.setValueAtTime(f*.45,t);os.frequency.exponentialRampToValueAtTime(40,t+d);os.connect(og);og.connect(o);og.gain.setValueAtTime(v*.8,t);og.gain.exponentialRampToValueAtTime(.001,t+d);os.start(t);os.stop(t+d)}
-function tcSnd(k){const A=tcA();if(!A)return;const t=A.currentTime+.05,pan=Math.random()*1.6-.8;
+function tcSnd(k){aud(A=>tcSn(A,k))}
+function tcSn(A,k){const t=A.currentTime+.05,pan=Math.random()*1.6-.8;
  if(k=='kn'){const o=tcOut(A,pan,1);[0,.34,.62].forEach(x=>tcTh(A,t+x,o,170,.22,1.6))}
  else if(k=='sl'){tcTh(A,t,tcOut(A,pan,1),90,.7,2.4)}
  else if(k=='gg'){const o=tcOut(A,0,.5);[0,1.6].forEach(x=>{const s=A.createOscillator(),g=A.createGain();s.type='sine';s.frequency.value=98;s.connect(g);g.connect(o);g.gain.setValueAtTime(.5,t+x);g.gain.exponentialRampToValueAtTime(.001,t+x+2.4);s.start(t+x);s.stop(t+x+2.5)})}

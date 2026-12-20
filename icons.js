@@ -868,10 +868,11 @@ function textSvg(p,n){/* <text> d'un dessin : pictogramme seul → même place, 
  const g=document.createElementNS(NS,'g');for(const a of p.attributes)if(!/^(x|y|font-size|text-anchor|dominant-baseline|dy|dx|fill|stroke|font-family)$/.test(a.name))g.setAttribute(a.name,a.value);
  g.classList.add('ict');const dy=parseFloat(p.getAttribute('dy'))||0;
  ks.forEach((k,i)=>{const u=document.createElementNS(NS,'use');u.setAttribute('href','#'+sym(k));u.setAttribute('x',x0+i*w);u.setAttribute('y',y0+(/em/.test(p.getAttribute('dy')||'')?dy*fs:dy));u.setAttribute('width',w);u.setAttribute('height',w);g.append(u)});p.replaceWith(g)}
+/* « mot 🪙) » et « 🌊 mot » */const GLU=/(^|[\s(])([\p{L}\p{N}+\-−’'.,:%]{1,10}) (<ic-i [^>]*>(?:(?!<\/ic-i>).)*<\/ic-i>(?=[).,!?]|$))/gu,GLV=/(<ic-i [^>]*>(?:(?!<\/ic-i>).)*<\/ic-i>) ([\p{L}\p{N}+\-−’']{1,10})(?=[\s).,!?:…]|$)/gu;
 function fix(n){const p=n.parentNode,v=n.nodeValue;if(!p||!v||!T.test(v)||SKIP[p.nodeName])return;
  if(p.namespaceURI==NS){if(p.nodeName=='text')textSvg(p,n);return}
  if(p.closest('textarea,select,[contenteditable],ic-i'))return;
- const h=v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(RE,html);if(!h.includes('<ic-i'))return;
+ const h=v.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(RE,html).replace(GLU,v.trim().split(/\s+/).length>2?'$1$2 $3':'$&').replace(GLV,v.trim().split(/\s+/).length>2?'<ic-n>$1 $2</ic-n>':'$&');if(!h.includes('<ic-i'))return;
  const t=document.createElement('template');t.innerHTML=h;
  if(t.content.childNodes.length==1)n.replaceWith(t.content);else{const w=document.createElement('ic-t');w.append(t.content);n.replaceWith(w)}}
 const ATT=['placeholder','data-tip','title','aria-label'];
