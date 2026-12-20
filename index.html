@@ -61,7 +61,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&text=by&display=swap">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="icons.js?v=6"></script>
-<script src="worlds.js?v=4"></script>
+<script src="worlds.js?v=5"></script>
 <script src="i18n.js?v=20261219"></script>
 <script src="decks.js?v=5"></script>
 <script src="games.js?v=61"></script><!-- @games -->
@@ -682,11 +682,11 @@ h3.gh{margin-top:18px;font-size:17px}
 /* --- fond marin cartoon doux : formes SVG rondes, aplats pastel, tout animé en transform/opacity (compositeur) ---
    Pas de canvas ni de requestAnimationFrame : le décor continue de vivre pendant le défilement tactile. */
 :root{--w0:#c9f5ec;--w1:#9fe3da;--w2:#6fcbcf;--w3:#4fb0bd;--orb:#fff7dc;--orb2:#fff1c2;--ray:#fffbe6;--rayo:.42;--sf:#e9fff9;--sfo:.55;
- --d1:#9ed9cf;--d2:#f3dcb8;--d3:#f8e9cc;--dh:#fff7e6;--pb:#e6c9a2;--pb2:#d9b48c;--sh:#ffb9a6;--sh2:#ff9f8a;
+ --d1:#9ed9cf;--d2:#f3dcb8;--d3:#f8e9cc;--dh:#fff7e6;--pb:#e6c9a2;--pb2:#d9b48c;--cq1:#ffb9a6;--cq2:#f58f7c;
  --c1:#ff9f8f;--c1b:#ffc2b4;--c2:#ffc59e;--c2b:#ffe0c6;--c3:#bba8ec;--c3b:#d9ccff;--c4:#ffd98c;--c4b:#fff0c4;--stf:#ff9a7a;
  --g1:#67c99b;--g2:#93debb;--f1:#ffa877;--f2:#ffd36b;--fe:#ffffff;--fp:#3a4a5a;--jl:#ffc9de;--jl2:#ffe6f0;--gl:#fffbe0;--glo:.35;--mgo:0}
 [data-theme=dark]{--w0:#33467f;--w1:#27356b;--w2:#1e2858;--w3:#171d44;--orb:#f4efd2;--orb2:#c9d4ff;--ray:#b8c6ff;--rayo:.2;--sf:#5a6fb0;--sfo:.45;
- --d1:#2c3a72;--d2:#39437f;--d3:#434c8c;--dh:#5a63a6;--pb:#545c9a;--pb2:#474e8a;--sh:#8b78c6;--sh2:#7563b5;
+ --d1:#2c3a72;--d2:#39437f;--d3:#434c8c;--dh:#5a63a6;--pb:#545c9a;--pb2:#474e8a;--cq1:#c4a6ec;--cq2:#9c7fd6;
  --c1:#7b63b8;--c1b:#9a86d6;--c2:#5d6fbf;--c2b:#8191dd;--c3:#8a5fae;--c3b:#b083cf;--c4:#4f80b8;--c4b:#77a6d6;--stf:#a46cb0;
  --g1:#2f7a8c;--g2:#43979f;--f1:#6f8fe0;--f2:#9a7fe0;--fe:#e8f0ff;--fp:#1a2050;--jl:#c7b6ff;--jl2:#efe6ff;--gl:#8ff4ff;--glo:1;--mgo:1}
 html,body{overscroll-behavior-y:none}
@@ -1830,7 +1830,9 @@ window.visualViewport&&['resize','scroll'].forEach(k=>visualViewport.addEventLis
  const tubes=(x,y,c,cb)=>[[0,62],[24,84],[48,50]].map(([d,h])=>`<rect x="${x+d-11}" y="${y-h}" width="22" height="${h+6}" rx="11" ${F(c)}/><ellipse cx="${x+d}" cy="${y-h+6}" rx="6.5" ry="4" ${F(cb)}/>`).join('');
  const star=(x,y)=>`<path d="M${x} ${y-13}l4 8.5 9.4 1-7 6.4 2 9.3-8.4-4.8-8.4 4.8 2-9.3-7-6.4 9.4-1z" style="fill:var(--stf);stroke:var(--stf)" stroke-width="5" stroke-linejoin="round"/>`;
  const pebble=(x,y,rx,ry,c='--pb')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" ${F(c)}/><ellipse cx="${x-rx*.3}" cy="${y-ry*.35}" rx="${rx*.35}" ry="${ry*.22}" ${F('--dh')} opacity=".6"/>`;
- const shell=(x,y)=>`<path d="M${x-11} ${y}a11 11 0 0 1 22 0q-11 5-22 0z" ${F('--sh')}/><path d="M${x} ${y+1}l-5-9M${x} ${y+1}V${y-10}M${x} ${y+1}l5-9" fill="none" style="stroke:var(--sh2)" stroke-width="1.8" stroke-linecap="round"/>`;
+ /* coquillages : Saint-Jacques festonnée ou spirale, en alternance */
+ let SHN=0;const SHA=`<path d="M-6.5 1.5L-4.5 -3.5H4.5L6.5 1.5Q0 3.2 -6.5 1.5Z" style="fill:var(--cq2)"/><path d="M0 0L-13.9 -4.9A3.1 3.1 0 0 1 -12 -10.2A3.1 3.1 0 0 1 -8.2 -14.3A3.1 3.1 0 0 1 -3.1 -16.6A3.5 3.5 0 0 1 3.1 -16.6A3.1 3.1 0 0 1 8.2 -14.3A3.1 3.1 0 0 1 12 -10.2A3.1 3.1 0 0 1 13.9 -4.9Z" style="fill:var(--cq1)" stroke-linejoin="round"/><path d="M0 -1L-10.3 -9.2M0 -1L-7.1 -12.7M0 -1L-2.7 -14.7M0 -1L2.7 -14.7M0 -1L7.1 -12.7M0 -1L10.3 -9.2" fill="none" style="stroke:var(--cq2)" stroke-width="1.5" stroke-linecap="round" opacity=".75"/><path d="M-10.5 -8Q-9 -13.5 -4.5 -15.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/>`,SHB=`<path d="M-12 0C-15 -6 -11 -14 -3 -15C-1 -19 4 -21 7 -19C9 -22 13 -22 14 -19.5L16.5 -22.5L15.5 -17C16 -13 12 -10 9 -10.5C9 -5 5 -1 -1 0.5Q-7 2 -12 0Z" style="fill:var(--cq1)" stroke-linejoin="round"/><path d="M-3 -15C3 -13.5 6 -10 5 -5.5M7 -19C10.5 -18 11.5 -14 9 -10.5" fill="none" style="stroke:var(--cq2)" stroke-width="1.7" stroke-linecap="round"/><path d="M-12 0C-12.5 -5 -8.5 -8 -5 -6.5C-2.5 -5.5 -2.5 -1.5 -4.5 0.8Q-8.5 1.8 -12 0Z" style="fill:var(--cq2)"/><path d="M-10.3 -1.2C-10.4 -4 -8 -5.4 -6.3 -4.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><path d="M-8 -11.5Q-5 -14 -1.5 -14" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>`;
+ const shell=(x,y)=>`<g transform="translate(${x} ${y+2})">${SHN++%2?SHB:SHA}</g>`;
  const mound=d=>`<path d="${d}" fill="url(#dgm)"/>`;
  const L=mound('M-10 270V206C60 176 170 182 236 210S340 246 410 270Z')+fan(150,206,62,'--c3','--c3b')+tubes(30,214,'--c4','--c4b')+branch(110,222,1,'--c1','--c1b')+ball(206,224,24,'--c2','--c2b')+branch(250,240,.62,'--c4','--c4b')+star(300,250)+pebble(345,256,14,8)+shell(176,246);
  const Rr=mound('M410 270V200C340 174 236 182 170 212S66 248 -10 270Z')+fan(262,202,70,'--c1','--c1b')+tubes(330,214,'--c3','--c3b')+branch(204,226,.9,'--c2','--c2b')+ball(130,236,20,'--c4','--c4b')+ball(366,212,14,'--c2','--c2b')+pebble(80,256,12,7)+shell(248,248)+star(100,252);
