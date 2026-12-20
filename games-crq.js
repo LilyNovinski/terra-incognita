@@ -26,11 +26,11 @@ const TX={
 "cqNx": "Ensuite",
 "cqPg": "Programme",
 "cqTr": "Troupe",
-"cqMk": "Engager",
-"cqUp": "Agrandir le chapiteau : +1 place",
+"crqMk": "Engager",
+"crqUp": "Agrandir le chapiteau : +1 place",
 "cqHi": "Touche un artiste pour l'ajouter. Touche un numéro pour le déplacer.",
 "cqSw": "Touche une autre place pour échanger, ou la même pour retirer",
-"cqOut": "La troupe est pleine : touche qui s'en va",
+"crqOut": "La troupe est pleine : touche qui s'en va",
 "cqCx": "Annuler",
 "cqTir": "A joué hier : −2",
 "cqOk": "Lever de rideau",
@@ -94,11 +94,11 @@ const TX={
 "cqNx": "Next",
 "cqPg": "Show",
 "cqTr": "Troupe",
-"cqMk": "Hire",
-"cqUp": "Enlarge the big top: +1 slot",
+"crqMk": "Hire",
+"crqUp": "Enlarge the big top: +1 slot",
 "cqHi": "Tap a performer to add them. Tap an act to move it.",
 "cqSw": "Tap another slot to swap, or the same one to remove",
-"cqOut": "The troupe is full: tap who leaves",
+"crqOut": "The troupe is full: tap who leaves",
 "cqCx": "Cancel",
 "cqTir": "Played yesterday: −2",
 "cqOk": "Curtain up",
@@ -162,11 +162,11 @@ const TX={
 "cqNx": "Después",
 "cqPg": "Programa",
 "cqTr": "Compañía",
-"cqMk": "Contratar",
-"cqUp": "Ampliar la carpa: +1 número",
+"crqMk": "Contratar",
+"crqUp": "Ampliar la carpa: +1 número",
 "cqHi": "Toca un artista para añadirlo. Toca un número para moverlo.",
 "cqSw": "Toca otro hueco para cambiar, o el mismo para quitar",
-"cqOut": "La compañía está llena: toca quién se va",
+"crqOut": "La compañía está llena: toca quién se va",
 "cqCx": "Cancelar",
 "cqTir": "Actuó ayer: −2",
 "cqOk": "Que suba el telón",
@@ -230,11 +230,11 @@ const TX={
 "cqNx": "Dopo",
 "cqPg": "Programma",
 "cqTr": "Compagnia",
-"cqMk": "Ingaggiare",
-"cqUp": "Ingrandire il tendone: +1 numero",
+"crqMk": "Ingaggiare",
+"crqUp": "Ingrandire il tendone: +1 numero",
 "cqHi": "Tocca un artista per aggiungerlo. Tocca un numero per spostarlo.",
 "cqSw": "Tocca un altro posto per scambiare, o lo stesso per togliere",
-"cqOut": "La compagnia è piena: tocca chi se ne va",
+"crqOut": "La compagnia è piena: tocca chi se ne va",
 "cqCx": "Annulla",
 "cqTir": "Si è esibito ieri: −2",
 "cqOk": "Si alzi il sipario",
@@ -298,11 +298,11 @@ const TX={
 "cqNx": "Danach",
 "cqPg": "Programm",
 "cqTr": "Truppe",
-"cqMk": "Anheuern",
-"cqUp": "Zelt vergrößern: +1 Platz",
+"crqMk": "Anheuern",
+"crqUp": "Zelt vergrößern: +1 Platz",
 "cqHi": "Tippe auf einen Artisten, um ihn hinzuzufügen. Tippe auf eine Nummer, um sie zu verschieben.",
 "cqSw": "Tippe auf einen anderen Platz zum Tauschen oder denselben zum Entfernen",
-"cqOut": "Die Truppe ist voll: Tippe, wer geht",
+"crqOut": "Die Truppe ist voll: Tippe, wer geht",
 "cqCx": "Abbrechen",
 "cqTir": "Gestern aufgetreten: −2",
 "cqOk": "Vorhang auf",
@@ -366,11 +366,11 @@ const TX={
 "cqNx": "Дальше",
 "cqPg": "Программа",
 "cqTr": "Труппа",
-"cqMk": "Нанять",
-"cqUp": "Расширить шапито: +1 номер",
+"crqMk": "Нанять",
+"crqUp": "Расширить шапито: +1 номер",
 "cqHi": "Коснись артиста, чтобы добавить. Коснись номера, чтобы переставить.",
 "cqSw": "Коснись другого места, чтобы поменять, или того же, чтобы убрать",
-"cqOut": "Труппа полна: выбери, кто уйдёт",
+"crqOut": "Труппа полна: выбери, кто уйдёт",
 "cqCx": "Отмена",
 "cqTir": "Выступал вчера: −2",
 "cqOk": "Поднять занавес",
@@ -434,11 +434,11 @@ const TX={
 "cqNx": "下一站",
 "cqPg": "节目单",
 "cqTr": "剧团",
-"cqMk": "招募",
-"cqUp": "扩建大帐篷：+1 个节目位",
+"crqMk": "招募",
+"crqUp": "扩建大帐篷：+1 个节目位",
 "cqHi": "点艺人加入节目，点节目调整位置",
 "cqSw": "点另一个位置交换，点同一个位置移除",
-"cqOut": "剧团满员：点选要离开的人",
+"crqOut": "剧团满员：点选要离开的人",
 "cqCx": "取消",
 "cqTir": "昨天演过：−2",
 "cqOk": "拉开帷幕",
@@ -502,11 +502,11 @@ const TX={
 "cqNx": "אחר כך",
 "cqPg": "התוכנית",
 "cqTr": "להקה",
-"cqMk": "לשכור",
-"cqUp": "להגדיל את האוהל: ‎+1 מקום",
+"crqMk": "לשכור",
+"crqUp": "להגדיל את האוהל: ‎+1 מקום",
 "cqHi": "נוגעים באמן כדי להוסיף אותו, ובמספר כדי להזיז אותו",
 "cqSw": "נוגעים במקום אחר כדי להחליף, או באותו מקום כדי להסיר",
-"cqOut": "הלהקה מלאה: לבחור מי עוזב",
+"crqOut": "הלהקה מלאה: לבחור מי עוזב",
 "cqCx": "ביטול",
 "cqTir": "הופיע אתמול: ‎−2",
 "cqOk": "להרים את המסך",
@@ -570,11 +570,11 @@ const TX={
 "cqNx": "Depois",
 "cqPg": "Programa",
 "cqTr": "Trupe",
-"cqMk": "Contratar",
-"cqUp": "Ampliar a lona: +1 número",
+"crqMk": "Contratar",
+"crqUp": "Ampliar a lona: +1 número",
 "cqHi": "Toque num artista para adicioná-lo. Toque num número para movê-lo.",
 "cqSw": "Toque noutro lugar para trocar, ou no mesmo para tirar",
-"cqOut": "A trupe está cheia: toque em quem sai",
+"crqOut": "A trupe está cheia: toque em quem sai",
 "cqCx": "Cancelar",
 "cqTir": "Apresentou-se ontem: −2",
 "cqOk": "Abrir as cortinas",
@@ -696,8 +696,8 @@ function cqUI(){
  view(s){const g=s.game,m=meN(),pl=!!g.v[m]&&s.order.includes(m),L=qOrd(s),dk=g.r+g.st+s.gid;
   if(GV.cqk!==dk){GV.cqk=dk;GV.cqs=null;GV.cqb=null}
   if(pl&&g.st=='d'&&GV.cqsv!==dk){GV.cqsv=dk;try{localStorage.setItem(SVQ,JSON.stringify({t:Date.now(),o:L,g:{...g,rs:null}}))}catch(e){}}
-  const B=qBoard(s),chips=`<div class="bmch">${B.map((p,i)=>`<span class="cqc ${p==m?'me':''}" data-rxp="${esc(p)}">${DT(p)}<span>${esc(p)}</span><b dir="ltr">${g.v[p].f}⭐</b>${g.st=='d'&&g.done[p]?'<i>✓</i>':''}</span>`).join('')}</div>`;
-  if(g.st=='f'){const R=g.rs;return{html:`<div class="card c">${trip(g)}<h3>🎪 ${GT('cqShow')}</h3>${town(g.T[g.r])}<div class="cqrv">${B.filter(p=>R[p]).sort((a,b)=>R[a].r-R[b].r).map((p,j)=>{const x=R[p];return `<div class="cqrow ${p==m?'me':''}" data-rxp="${esc(p)}"><span class="n">${x.r<3&&x.b>0?X.gMedal(x.r):''}${DT(p)}<span>${esc(p)}</span></span><span class="acts" dir="ltr">${x.S.map((k,i)=>`<span class="ga" ${dl(i+1+j*.3,.3)}><i>${QP[k][0]}</i><b class="${x.t[i]?'tir':''}">${x.V[i]}</b></span>`).join('')||'<em>—</em>'}</span><span class="tot ga" ${dl(x.S.length+2+j*.3,.3)}><b>${x.b}</b>${x.a?`<small>${num(x.a)} 🏆</small>`:''}<small dir="ltr">+${x.c} 🪙</small></span></div>`}).join('')}</div></div>`,hint:GT('cqApl')}}
+  const B=qBoard(s),chips=`<div class="bmch">${B.map((p,i)=>`<span class="qrc ${p==m?'me':''}" data-rxp="${esc(p)}">${DT(p)}<span>${esc(p)}</span><b dir="ltr">${g.v[p].f}⭐</b>${g.st=='d'&&g.done[p]?'<i>✓</i>':''}</span>`).join('')}</div>`;
+  if(g.st=='f'){const R=g.rs;return{html:`<div class="card c">${trip(g)}<h3>🎪 ${GT('cqShow')}</h3>${town(g.T[g.r])}<div class="qrrv">${B.filter(p=>R[p]).sort((a,b)=>R[a].r-R[b].r).map((p,j)=>{const x=R[p];return `<div class="cqrow ${p==m?'me':''}" data-rxp="${esc(p)}"><span class="n">${x.r<3&&x.b>0?X.gMedal(x.r):''}${DT(p)}<span>${esc(p)}</span></span><span class="acts" dir="ltr">${x.S.map((k,i)=>`<span class="ga" ${dl(i+1+j*.3,.3)}><i>${QP[k][0]}</i><b class="${x.t[i]?'tir':''}">${x.V[i]}</b></span>`).join('')||'<em>—</em>'}</span><span class="tot ga" ${dl(x.S.length+2+j*.3,.3)}><b>${x.b}</b>${x.a?`<small>${num(x.a)} 🏆</small>`:''}<small dir="ltr">+${x.c} 🪙</small></span></div>`}).join('')}</div></div>`,hint:GT('cqApl')}}
   const v=g.v[m],slots=pl?qSlots(g,v):0,me2=pl?v.sh.filter(i=>i<v.t.length).slice(0,slots):[],V=pl?qVal(g,v,me2):[],sel=GV.cqs,buy=GV.cqb,nx=g.T[g.r+1],dn=!!g.done[m];
   if(!pl)return{html:`<div class="card c">${trip(g)}${town(g.T[g.r])}${chips}<p class="gsub">${GT('cqLook')}</p></div>`,hint:GT('cqLook')};
   const prog=`<div class="cqpg" style="--n:${slots}" dir="ltr">${[...Array(slots).keys()].map(i=>{const k=me2[i]!=null?v.t[me2[i]]:null;return `<button class="cqsl ${k==null?'em':''} ${sel===i?'sel':''}" data-sl="${i}" ${k==null&&sel==null?'disabled':''} aria-label="${i+1}${k!=null?' '+esc(GT('cqN'+k)):''}">${k!=null?`<i>${QP[k][0]}</i><b class="${v.ls.includes(me2[i])?'tir':''}">${V[i]}</b>`:`<small>${i+1}</small>`}</button>`}).join('')}</div>`;
@@ -705,8 +705,8 @@ function cqUI(){
   const troupe=`<div class="cqls">${v.t.map((k,i)=>{const on=me2.includes(i);return `<button class="cqa ${on?'on':''} ${buy!=null?'out':''}" data-tr="${i}">${card(k)}${v.ls.includes(i)?`<span class="zz" data-tip="${esc(GT('cqTir'))}">😴</span>`:''}${on?`<span class="no">${me2.indexOf(i)+1}</span>`:''}</button>`}).join('')}</div>`;
   const mk=`<div class="cqls mk">${g.M[g.r].map(k=>{const p=qPrice(g,k),no=v.c<p;return `<button class="cqa ${buy===k?'sel':''}" data-mk="${k}" ${no?'disabled':''}>${card(k)}<span class="pr" dir="ltr">${p} 🪙</span></button>`}).join('')}</div>`;
   return{html:`<div class="card c cqc0">${trip(g)}<div class="cqtop">${town(g.T[g.r])}${nx?`<span class="cqnx">${GT('cqNx')} ${town(nx,1)}</span>`:''}</div>${chips}
-   <div class="cqg"><div><div class="cqh"><span>🎪 ${GT('cqPg')}</span><b dir="ltr">${qSum(V)} 👏</b></div>${prog}<p class="gsub cqhi">${GT(buy!=null?'cqOut':sel!=null?'cqSw':'cqHi')}</p>${buy!=null?`<button class="ghost" id="cqnb">✕ ${GT('cqCx')}</button>`:''}<div class="cqh"><span>🎭 ${GT('cqTr')} <small dir="ltr">${v.t.length}/${QM.R}</small></span></div>${troupe}</div>
-   <div><div class="cqh"><span>🛒 ${GT('cqMk')}</span><b dir="ltr">${v.c} 🪙</b></div>${mk}${tent!=null?`<button class="ghost cqup" id="cqup" ${v.c<tent?'disabled':''}>🎪 ${GT('cqUp')} <span dir="ltr">${tent} 🪙</span></button>`:''}<div class="bmend"><button class="${dn?'ghost':'pri'}" id="cqok">${dn?'✓ '+GT('bmDn'):GT('cqOk')}</button></div></div></div></div>`,mine:!dn,hint:dn?GT('bmW'):GT('cqH'),
+   <div class="cqg"><div><div class="qrh"><span>🎪 ${GT('cqPg')}</span><b dir="ltr">${qSum(V)} 👏</b></div>${prog}<p class="gsub cqhi">${GT(buy!=null?'crqOut':sel!=null?'cqSw':'cqHi')}</p>${buy!=null?`<button class="ghost" id="cqnb">✕ ${GT('cqCx')}</button>`:''}<div class="qrh"><span>🎭 ${GT('cqTr')} <small dir="ltr">${v.t.length}/${QM.R}</small></span></div>${troupe}</div>
+   <div><div class="qrh"><span>🛒 ${GT('crqMk')}</span><b dir="ltr">${v.c} 🪙</b></div>${mk}${tent!=null?`<button class="ghost cqup" id="cqup" ${v.c<tent?'disabled':''}>🎪 ${GT('crqUp')} <span dir="ltr">${tent} 🪙</span></button>`:''}<div class="bmend"><button class="${dn?'ghost':'pri'}" id="cqok">${dn?'✓ '+GT('bmDn'):GT('cqOk')}</button></div></div></div></div>`,mine:!dn,hint:dn?GT('bmW'):GT('cqH'),
    bind(){const A=a=>gs(a),setS=S=>A({sh:S});
     $$('[data-sl]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sl,S=me2.slice();if(sel==null){if(S[i]==null)return;GV.cqs=i;render();return}
      if(sel===i){S.splice(i,1);GV.cqs=null;setS(S);return}if(S[i]==null){const x=S.splice(sel,1)[0];S.push(x)}else[S[sel],S[i]]=[S[i],S[sel]];GV.cqs=null;setS(S)});
@@ -727,13 +727,13 @@ GAMES.crq.tut=[
  {k:'tu_cq5',d:7,s:()=>[0,1,2].map(i=>TU.e(70,45+45*i,TU.av(i,false),0)+TU.e(150,45+45*i,['🤸🏻 🤡 🦁','🎩 🐘','🎺 🐻 🦭'][i],.3+.3*i,'p')+TU.e(232,45+45*i,TU.pt(['+28','+19','+22'][i]),1.4+.3*i,'p')).join('')+TU.e(292,45,'🏆',2.6,'p')}];
 if(typeof document!='undefined'){const c=document.createElement('style');c.id='crq-css';c.textContent=`
 .cqtop{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;margin-bottom:8px}.cqtw{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:5px}.cqtw>span{padding:5px 11px;border-radius:99px;font-weight:800;font-size:15px;background:var(--paper2)}.cqtw .lk{background:color-mix(in srgb,#e8557a 22%,var(--paper2))}.cqtw .gl{background:color-mix(in srgb,#e8a33a 26%,var(--paper2))}.cqtw.sm>span{padding:2px 8px;font-size:12.5px}.cqnx{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--mut)}
-.cqc{display:inline-flex;align-items:center;gap:5px;max-width:170px;padding:4px 10px;border-radius:99px;background:var(--paper2);font:700 13px Nunito,sans-serif}.cqc>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cqc.me{outline:2px solid var(--gold,#e8a33a)}.cqc i{font-style:normal;color:#2aa36b}
-.cqh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 2px 6px;font-weight:800;font-size:15px}.cqh b{font:600 19px Fredoka,Nunito,sans-serif}.cqh small{font-weight:700;color:var(--mut)}
-.cqpg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}.gw .cqpg button{display:grid;place-items:center;align-content:center;gap:1px;width:100%;margin:0;padding:6px 0;min-height:64px;border-radius:14px;border:3px solid transparent;background:var(--paper2);color:var(--txt);box-shadow:0 2px 0 #0002}.cqpg i{font-style:normal;font-size:26px;line-height:1.1}.cqpg b{font:600 16px Fredoka,Nunito,sans-serif;color:#167a5d}[data-theme=dark] .cqpg b{color:#5fd6b4}.cqpg b.tir,.cqrv b.tir{color:var(--mut)}.cqpg b.tir::after,.cqrv b.tir::after{content:'Z';font-size:.62em;margin-inline-start:1px;vertical-align:super}.gw .cqpg .em{border:2px dashed var(--edge2);background:none;box-shadow:none;color:var(--mut)}.gw .cqpg .sel{border-color:var(--gold,#e8a33a);transform:translateY(-3px)}
-.cqhi{margin:6px 0 0;font-size:13px}.cqls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.gw .cqls button{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:7px;width:100%;margin:0;padding:7px 9px;min-height:0;text-align:start;border-radius:13px;border:2px solid transparent;background:var(--paper2);color:var(--txt);box-shadow:0 2px 0 #0002;font:700 13.5px/1.2 Nunito,sans-serif}.gw .cqls .on{border-color:#2fa894;background:color-mix(in srgb,#2fa894 16%,var(--paper2))}.gw .cqls .sel{border-color:var(--gold,#e8a33a)}.gw .cqls .out{border-style:dashed;border-color:var(--bad,#d9534f)}
-.cqi{font-size:24px}.cqt{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere;hyphens:auto}.cqt small{font-weight:600;font-size:11.5px;color:var(--mut)}.cqt b small{font-size:12px}.cqls .pr{font-weight:800;white-space:nowrap}.cqls .zz{position:absolute;top:0;inset-inline-end:2px;font-size:14px}.cqls .no{position:absolute;top:2px;inset-inline-start:2px;display:grid;place-items:center;width:18px;height:18px;font-size:11px!important;border-radius:50%;background:#2fa894;color:#fff;font:600 13px Fredoka,Nunito,sans-serif}
-.gw .cqup{width:100%;margin:8px 0 0}.cqrv{display:grid;gap:6px;margin-top:10px}.cqrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) auto;align-items:center;gap:6px;padding:7px 10px;border-radius:13px;background:var(--paper2)}.cqrow.me{outline:2px solid var(--gold,#e8a33a);outline-offset:-2px}.cqrow .n{display:flex;align-items:center;gap:5px;min-width:0;font-weight:700;font-size:14px}.cqrow .n>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cqrow .acts{display:flex;flex-wrap:wrap;gap:3px}.cqrow .acts>span{display:grid;justify-items:center;min-width:27px;line-height:1.05}.cqrow .acts i{font-style:normal;font-size:20px}.cqrow .acts b{font:600 13px Fredoka,Nunito,sans-serif}.cqrow .tot{display:grid;justify-items:end;line-height:1.15}.cqrow .tot>b{font:600 22px Fredoka,Nunito,sans-serif}.cqrow small{font-size:12px;font-weight:700}.cqn{font-weight:800;color:#167a5d}[data-theme=dark] .cqn{color:#5fd6b4}
+.qrc{display:inline-flex;align-items:center;gap:5px;max-width:min(220px,100%);padding:4px 10px;border-radius:99px;background:var(--paper2);font:700 13px Nunito,Rubik,sans-serif}.qrc>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qrc.me{outline:2px solid var(--gold,#e8a33a)}.qrc>b{flex:none;white-space:nowrap}.qrc i{font-style:normal;color:#2aa36b}
+.qrh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 2px 6px;font-weight:800;font-size:15px}.qrh b{font:600 19px Fredoka,Nunito,Rubik,sans-serif}.qrh small{font-weight:700;color:var(--mut)}
+.cqpg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:5px}.gw .cqpg button{display:grid;place-items:center;align-content:center;gap:1px;width:100%;margin:0;padding:6px 0;min-height:64px;border-radius:14px;border:3px solid transparent;background:var(--paper2);color:var(--txt);box-shadow:0 2px 0 #0002}.cqpg i{font-style:normal;font-size:26px;line-height:1.1}.cqpg b{font:600 16px Fredoka,Nunito,Rubik,sans-serif;color:#167a5d}[data-theme=dark] .cqpg b{color:#5fd6b4}.cqpg b.tir,.qrrv b.tir{color:var(--mut)}.cqpg b.tir::after,.qrrv b.tir::after{content:'Z';font-size:.62em;margin-inline-start:1px;vertical-align:super}.gw .cqpg .em{border:2px dashed var(--edge2);background:none;box-shadow:none;color:var(--mut)}.gw .cqpg .sel{border-color:var(--gold,#e8a33a);transform:translateY(-3px)}
+.cqhi{margin:6px 0 0;font-size:13px}.cqls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.gw .cqls button{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:7px;width:100%;margin:0;padding:7px 9px;min-height:0;text-align:start;border-radius:13px;border:2px solid transparent;background:var(--paper2);color:var(--txt);box-shadow:0 2px 0 #0002;font:700 13.5px/1.2 Nunito,Rubik,sans-serif}.gw .cqls .on{border-color:#2fa894;background:color-mix(in srgb,#2fa894 16%,var(--paper2))}.gw .cqls .sel{border-color:var(--gold,#e8a33a)}.gw .cqls .out{border-style:dashed;border-color:var(--bad,#d9534f)}
+.cqi{font-size:24px}.cqt{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere;hyphens:auto}.cqt small{font-weight:600;font-size:11.5px;color:var(--mut)}.cqt b small{font-size:12px}.cqls .pr{font-weight:800;white-space:nowrap}.cqls .zz{position:absolute;top:0;inset-inline-end:2px;font-size:14px}.cqls .no{position:absolute;top:2px;inset-inline-start:2px;display:grid;place-items:center;width:18px;height:18px;font-size:11px!important;border-radius:50%;background:#1d7f6d;color:#fff!important;font:600 13px Fredoka,Nunito,Rubik,sans-serif}
+.gw .cqup{width:100%;margin:8px 0 0}.qrrv{display:grid;gap:6px;margin-top:10px}.cqrow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr) auto;align-items:center;gap:6px;padding:7px 10px;border-radius:13px;background:var(--paper2)}.cqrow.me{outline:2px solid var(--gold,#e8a33a);outline-offset:-2px}.cqrow .n{display:flex;align-items:center;gap:5px;min-width:0;font-weight:700;font-size:14px}.cqrow .n>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqrow .acts{display:flex;flex-wrap:wrap;gap:3px}.cqrow .acts>span{display:grid;justify-items:center;min-width:27px;line-height:1.05}.cqrow .acts i{font-style:normal;font-size:20px}.cqrow .acts b{font:600 13px Fredoka,Nunito,Rubik,sans-serif}.cqrow .tot{display:grid;justify-items:end;line-height:1.15}.cqrow .tot>b{font:600 22px Fredoka,Nunito,Rubik,sans-serif}.cqrow small{font-size:12px;font-weight:700}.cqn{font-weight:800;color:#167a5d}[data-theme=dark] .cqn{color:#5fd6b4}
 @media(max-width:420px){.cqrow{grid-template-columns:minmax(0,1fr) auto}.cqrow .acts{grid-column:1/-1;grid-row:2}.cqls{grid-template-columns:1fr 1fr}.gw .cqls button{grid-template-columns:24px minmax(0,1fr);padding:6px 7px}.cqi{font-size:20px}.cqls .pr{grid-column:2}}
 @media(min-width:760px){.cqg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}}
 `;document.head.appendChild(c)}

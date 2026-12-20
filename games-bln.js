@@ -53,7 +53,7 @@ const TX={
 "blYouTH": "Les vannes arrivent, sans signature…",
 "blWr": "Ta vanne sur {n}",
 "blWrH": "Écris ou choisis une vanne, personne ne saura que c'est toi",
-"blPh": "Ta vanne…",
+"blnPh": "Ta vanne…",
 "blSend": "Envoyer",
 "blChg": "Changer",
 "blOr": "…ou prends-en une :",
@@ -61,13 +61,13 @@ const TX={
 "blGv": "Vote pour la meilleure vanne",
 "blGvT": "Ta préférée… et devine qui l'a écrite",
 "blAuth": "Qui l'a écrite ? (+2)",
-"blMine": "la tienne",
+"blnMine": "la tienne",
 "blFound": "{n} a trouvé le corbeau : {a} !",
 "blHid": "{a} est resté dans l'ombre (+1)",
 "blTh": "Le thème de {n} :",
 "blYouTh": "Ton thème :",
 "blTell": "Choisis en secret : vraie histoire ou mytho ?",
-"blTrue": "Vraie histoire",
+"blnTrue": "Vraie histoire",
 "blLie": "Mytho",
 "blJk": "Joker : un autre thème (1 par partie)",
 "blWaitT": "{n} choisit en secret…",
@@ -135,7 +135,7 @@ const TX={
 "blYouTH": "The roasts are coming, unsigned…",
 "blWr": "Your roast of {n}",
 "blWrH": "Write or pick a roast — nobody will know it's you",
-"blPh": "Your roast…",
+"blnPh": "Your roast…",
 "blSend": "Send",
 "blChg": "Change",
 "blOr": "…or take one:",
@@ -143,13 +143,13 @@ const TX={
 "blGv": "Vote for the best roast",
 "blGvT": "Your favourite… and guess who wrote it",
 "blAuth": "Who wrote it? (+2)",
-"blMine": "yours",
+"blnMine": "yours",
 "blFound": "{n} found the crow: {a}!",
 "blHid": "{a} stayed in the shadows (+1)",
 "blTh": "{n}'s theme:",
 "blYouTh": "Your theme:",
 "blTell": "Choose in secret: true story or tall tale?",
-"blTrue": "True story",
+"blnTrue": "True story",
 "blLie": "Tall tale",
 "blJk": "Joker: another theme (1 per game)",
 "blWaitT": "{n} is choosing in secret…",
@@ -217,7 +217,7 @@ const TX={
 "blYouTH": "Llegan las pullas, sin firma…",
 "blWr": "Tu pulla para {n}",
 "blWrH": "Escribe o elige una pulla, nadie sabrá que eres tú",
-"blPh": "Tu pulla…",
+"blnPh": "Tu pulla…",
 "blSend": "Enviar",
 "blChg": "Cambiar",
 "blOr": "…o coge una:",
@@ -225,13 +225,13 @@ const TX={
 "blGv": "Vota la mejor pulla",
 "blGvT": "Tu favorita… y adivina quién la escribió",
 "blAuth": "¿Quién la escribió? (+2)",
-"blMine": "la tuya",
+"blnMine": "la tuya",
 "blFound": "¡{n} ha encontrado al cuervo: {a}!",
 "blHid": "{a} se quedó en la sombra (+1)",
 "blTh": "El tema de {n}:",
 "blYouTh": "Tu tema:",
 "blTell": "Elige en secreto: ¿historia real o trola?",
-"blTrue": "Historia real",
+"blnTrue": "Historia real",
 "blLie": "Trola",
 "blJk": "Comodín: otro tema (1 por partida)",
 "blWaitT": "{n} elige en secreto…",
@@ -299,7 +299,7 @@ const TX={
 "blYouTH": "Arrivano le frecciatine, senza firma…",
 "blWr": "La tua frecciatina per {n}",
 "blWrH": "Scrivi o scegli una frecciatina, nessuno saprà che sei tu",
-"blPh": "La tua frecciatina…",
+"blnPh": "La tua frecciatina…",
 "blSend": "Invia",
 "blChg": "Cambia",
 "blOr": "…o prendine una:",
@@ -307,13 +307,13 @@ const TX={
 "blGv": "Vota la frecciatina migliore",
 "blGvT": "La tua preferita… e indovina chi l'ha scritta",
 "blAuth": "Chi l'ha scritta? (+2)",
-"blMine": "la tua",
+"blnMine": "la tua",
 "blFound": "{n} ha trovato il corvo: {a}!",
 "blHid": "{a} è rimasto nell'ombra (+1)",
 "blTh": "Il tema di {n}:",
 "blYouTh": "Il tuo tema:",
 "blTell": "Scegli in segreto: storia vera o balla?",
-"blTrue": "Storia vera",
+"blnTrue": "Storia vera",
 "blLie": "Balla",
 "blJk": "Jolly: un altro tema (1 a partita)",
 "blWaitT": "{n} sceglie in segreto…",
@@ -381,7 +381,7 @@ const TX={
 "blYouTH": "Die Sprüche kommen, ohne Namen…",
 "blWr": "Dein Spruch über {n}",
 "blWrH": "Schreib oder wähle einen Spruch, niemand weiß, dass er von dir ist",
-"blPh": "Dein Spruch…",
+"blnPh": "Dein Spruch…",
 "blSend": "Senden",
 "blChg": "Ändern",
 "blOr": "…oder nimm einen:",
@@ -389,13 +389,13 @@ const TX={
 "blGv": "Stimm für den besten Spruch",
 "blGvT": "Dein Favorit… und rate, wer ihn schrieb",
 "blAuth": "Wer hat ihn geschrieben? (+2)",
-"blMine": "deiner",
+"blnMine": "deiner",
 "blFound": "{n} hat den Raben gefunden: {a}!",
 "blHid": "{a} blieb im Schatten (+1)",
 "blTh": "Das Thema von {n}:",
 "blYouTh": "Dein Thema:",
 "blTell": "Wähl geheim: wahre Geschichte oder Märchen?",
-"blTrue": "Wahre Geschichte",
+"blnTrue": "Wahre Geschichte",
 "blLie": "Märchen",
 "blJk": "Joker: anderes Thema (1 pro Spiel)",
 "blWaitT": "{n} wählt geheim…",
@@ -463,7 +463,7 @@ const TX={
 "blYouTH": "Подколы летят, без подписи…",
 "blWr": "Твой подкол для {n}",
 "blWrH": "Напиши или выбери подкол — никто не узнает, что это ты",
-"blPh": "Твой подкол…",
+"blnPh": "Твой подкол…",
 "blSend": "Отправить",
 "blChg": "Изменить",
 "blOr": "…или возьми готовый:",
@@ -471,13 +471,13 @@ const TX={
 "blGv": "Голосуй за лучший подкол",
 "blGvT": "Твой любимый… и угадай автора",
 "blAuth": "Кто автор? (+2)",
-"blMine": "твой",
+"blnMine": "твой",
 "blFound": "{n} {g.n:нашёл|нашла|нашёл(-ла)} ворона: {a}!",
 "blHid": "{a} {g.a:остался|осталась|остался(-лась)} в тени (+1)",
 "blTh": "Тема {n}:",
 "blYouTh": "Твоя тема:",
 "blTell": "Выбери тайно: правда или враньё?",
-"blTrue": "Правда",
+"blnTrue": "Правда",
 "blLie": "Враньё",
 "blJk": "Джокер: другая тема (1 за игру)",
 "blWaitT": "{n} тайно выбирает…",
@@ -545,7 +545,7 @@ const TX={
 "blYouTH": "吐槽正在赶来，没有署名…",
 "blWr": "你对 {n} 的吐槽",
 "blWrH": "写一句或选一句吐槽，没人知道是你",
-"blPh": "你的吐槽…",
+"blnPh": "你的吐槽…",
 "blSend": "发送",
 "blChg": "修改",
 "blOr": "……或者选一句：",
@@ -553,13 +553,13 @@ const TX={
 "blGv": "投给最好的吐槽",
 "blGvT": "选你最爱的一句……再猜是谁写的",
 "blAuth": "是谁写的？（+2）",
-"blMine": "你写的",
+"blnMine": "你写的",
 "blFound": "{n} 找到了乌鸦：{a}！",
 "blHid": "{a} 藏得很好（+1）",
 "blTh": "{n} 的主题：",
 "blYouTh": "你的主题：",
 "blTell": "秘密选择：真实故事还是瞎编？",
-"blTrue": "真实故事",
+"blnTrue": "真实故事",
 "blLie": "瞎编",
 "blJk": "王牌：换个主题（每局 1 次）",
 "blWaitT": "{n} 正在秘密选择…",
@@ -627,7 +627,7 @@ const TX={
 "blYouTH": "העקיצות בדרך, בלי חתימה…",
 "blWr": "העקיצה שלך על {n}",
 "blWrH": "כתוב או בחר עקיצה, אף אחד לא יידע שזה {g:אתה|את|אתה}",
-"blPh": "העקיצה שלך…",
+"blnPh": "העקיצה שלך…",
 "blSend": "שלח",
 "blChg": "שנה",
 "blOr": "…או קח אחת:",
@@ -635,13 +635,13 @@ const TX={
 "blGv": "הצבע לעקיצה הכי טובה",
 "blGvT": "האהובה עליך… ונחש מי כתב אותה",
 "blAuth": "מי כתב אותה? (+2)",
-"blMine": "שלך",
+"blnMine": "שלך",
 "blFound": "{n} {g.n:מצא|מצאה|מצא} את העורב: {a}!",
 "blHid": "{a} {g.a:נשאר|נשארה|נשאר} בצל (+1)",
 "blTh": "הנושא של {n}:",
 "blYouTh": "הנושא שלך:",
 "blTell": "בחר בסוד: סיפור אמיתי או חרטא?",
-"blTrue": "סיפור אמיתי",
+"blnTrue": "סיפור אמיתי",
 "blLie": "חרטא",
 "blJk": "ג'וקר: נושא אחר (1 למשחק)",
 "blWaitT": "{n} {g.n:בוחר|בוחרת|בוחר} בסוד…",
@@ -709,7 +709,7 @@ const TX={
 "blYouTH": "As zoeiras estão chegando, sem assinatura…",
 "blWr": "Sua zoeira sobre {n}",
 "blWrH": "Escreva ou escolha uma zoeira, ninguém vai saber que foi você",
-"blPh": "Sua zoeira…",
+"blnPh": "Sua zoeira…",
 "blSend": "Enviar",
 "blChg": "Mudar",
 "blOr": "…ou escolha uma:",
@@ -717,13 +717,13 @@ const TX={
 "blGv": "Vote na melhor zoeira",
 "blGvT": "Sua preferida… e adivinhe quem escreveu",
 "blAuth": "Quem a escreveu? (+2)",
-"blMine": "a sua",
+"blnMine": "a sua",
 "blFound": "{n} encontrou o corvo: {a}!",
 "blHid": "{a} ficou na sombra (+1)",
 "blTh": "O tema de {n}:",
 "blYouTh": "Seu tema:",
 "blTell": "Escolha em segredo: história verdadeira ou mentira?",
-"blTrue": "História verdadeira",
+"blnTrue": "História verdadeira",
 "blLie": "Mentira",
 "blJk": "Joker: outro tema (1 por partida)",
 "blWaitT": "{n} está escolhendo em segredo…",
@@ -832,7 +832,7 @@ function blDuo(g,L,s){let b=null,bv=0;for(const k in g.am){const [x,y]=k.split('
 function blUI(){
  const NB=n=>`<b class="bnnm">${DT(n)}${esc(n)}</b>`;
  const Q=g=>`<p class="gpre">${GT('blPre')}</p><p class="bnq ga">${esc(GC('blv',g.q))}</p>`;
- const RO=(it,t)=>{let x=it.w!=null?it.w:GC('blr',it.o);if(it.o){try{x=gz(x.replace(/\{g(\.\w+)?:[^{}]*\}/g,m=>m.replace(/\//g,'|')),()=>gOf(t))}catch(e){}x=esc(x).replace(/\{n\}/g,esc(t))}else x=esc(x);return x};
+ const RO=(it,t)=>{let x=it.w!=null?it.w:GC('blr',it.o);if(it.o){try{x=gz(x.replace(/\{g(\.\w+)?:[^{}]*\}/g,m=>m.replace(/\//g,'|')),()=>gOf(t))}catch(e){}x=fillV(esc(x),{n:esc(t)})}else x=esc(x);return x};
  const chips=(L,sel,at,o={})=>`<div class="bnch">${L.map((n,i)=>`<button class="gopt ga ${sel===n?'sel':''}" ${dl(i,.04)} ${at}="${esc(n)}" ${o.off&&o.off.includes(n)?'disabled':''}>${DT(n)}${esc(n)}</button>`).join('')}</div>`;
  const head=g=>{const T=g.ty;return `<div class="bnh"><span>🐍 ${Math.min(g.ri+1,g.pl.length)}/${g.pl.length}</span><b>${GT('blT_'+T)}</b>${g.ev?`<span class="bnev">${g.ev=='x2'?'×2':'👁️'}</span>`:'<span></span>'}</div>${g.ev?`<p class="bnevp ga">${GT(g.ev=='x2'?'blX2':'blPub')}</p>`:''}`};
  const bars=(L,c,top)=>{const mx=Math.max(1,...L.map(n=>c[n]||0));return `<div class="bnbars">${L.map(n=>[n,c[n]||0]).sort((a,b)=>b[1]-a[1]).map(([n,v],i)=>`<div class="ga ${top.includes(n)?'top':''}" ${dl(i,.08)}><span>${DT(n)}${esc(n)}</span><i><u style="width:${(v/mx*100).toFixed(0)}%"></u></i><em>${v||''}</em></div>`).join('')}</div>`};
@@ -853,13 +853,13 @@ function blUI(){
   else if(g.st=='d'){const me2=(g.need||[]).includes(m);body=Q(g)+(me2?`<p class="bnst hot">${GT('blSusp')}</p><p class="gsub">${GT('blSuspH')}</p>${chips(L.filter(n=>n!=m),g.s[m],'data-bs')}`:wait(GT('blWaitS')));hint=me2?GT('blSuspH'):GT('blWaitS')}
   else if(g.st=='w'){if(F){body=`<p class="bntl big">🎯 ${GT('blYouT')}</p>`;hint=GT('blYouTH')}
    else{const w=g.w[m],free=!(s.gopt||{}).blnP;body=`<p class="bntl">🎯 ${GT('blTgt',{n:esc(g.f)})}</p>`+(w?`<div class="bnv mine"><p>${RO(w,g.f)}</p></div><button class="ghost" id="blre">✏️ ${GT('blChg')}</button>`:
-    `${free?`<p class="bnst">${GT('blWr',{n:esc(g.f)})}</p><div class="bnin"><textarea id="blw" maxlength="140" rows="2" placeholder="${esc(GT('blPh'))}">${esc(GV.blw||'')}</textarea><button id="blok">${GT('blSend')}</button></div><p class="bnst">${GT('blOr')}</p>`:`<p class="bnst">${GT('blPick',{n:esc(g.f)})}</p>`}
+    `${free?`<p class="bnst">${GT('blWr',{n:esc(g.f)})}</p><div class="bnin"><textarea id="blw" maxlength="140" rows="2" placeholder="${esc(GT('blnPh'))}">${esc(GV.blw||'')}</textarea><button id="blok">${GT('blSend')}</button></div><p class="bnst">${GT('blOr')}</p>`:`<p class="bnst">${GT('blPick',{n:esc(g.f)})}</p>`}
      <div class="bnops">${(g.op[m]||[]).map((it,i)=>`<button class="bnv ga" ${dl(i,.1)} data-bo="${i}"><p>${RO({o:it},g.f)}</p></button>`).join('')}</div>`);hint=GT('blWrH')}}
-  else if(g.st=='g'){body=`<p class="bntl">🎯 ${GT('blTgt',{n:esc(g.f)})}</p><p class="bnst">${GT(F?'blGvT':'blGv')}</p><div class="bnvl">${g.vl.map((it,i)=>i===g.my?`<div class="bnv mine"><p>${RO(it,g.f)}</p><small>${GT('blMine')}</small></div>`:`<button class="bnv ga ${g.b[m]===i?'sel':''}" ${dl(i,.08)} data-bb="${i}"><p>${RO(it,g.f)}</p></button>`).join('')}</div>`+
+  else if(g.st=='g'){body=`<p class="bntl">🎯 ${GT('blTgt',{n:esc(g.f)})}</p><p class="bnst">${GT(F?'blGvT':'blGv')}</p><div class="bnvl">${g.vl.map((it,i)=>i===g.my?`<div class="bnv mine"><p>${RO(it,g.f)}</p><small>${GT('blnMine')}</small></div>`:`<button class="bnv ga ${g.b[m]===i?'sel':''}" ${dl(i,.08)} data-bb="${i}"><p>${RO(it,g.f)}</p></button>`).join('')}</div>`+
    (F?`<p class="bnst">${GT('blAuth')}</p>${chips(L.filter(n=>n!=m),g.ga,'data-bg')}`:'');hint=GT(F?'blGvT':'blGv')}
-  else if(g.st=='t'){if(F){body=`<p class="bntl">${GT('blYouTh')}</p><p class="bnq ga">${esc(GC('bot',g.q))}</p><div class="bnduo"><button class="gopt ${g.a===0?'sel':''}" data-ba="0">✅ ${GT('blTrue')}</button><button class="gopt ${g.a===1?'sel':''}" data-ba="1">🎭 ${GT('blLie')}</button></div>${g.jk[m]||g.a!=null?'':`<button class="ghost" id="bljk">🃏 ${GT('blJk')}</button>`}`;hint=GT('blTell')}
+  else if(g.st=='t'){if(F){body=`<p class="bntl">${GT('blYouTh')}</p><p class="bnq ga">${esc(GC('bot',g.q))}</p><div class="bnduo"><button class="gopt ${g.a===0?'sel':''}" data-ba="0">✅ ${GT('blnTrue')}</button><button class="gopt ${g.a===1?'sel':''}" data-ba="1">🎭 ${GT('blLie')}</button></div>${g.jk[m]||g.a!=null?'':`<button class="ghost" id="bljk">🃏 ${GT('blJk')}</button>`}`;hint=GT('blTell')}
    else{body=`<p class="bntl">${GT('blTh',{n:esc(g.f)})}</p><p class="bnq">${esc(GC('bot',g.q))}</p>`;hint=GT('blWaitT',{n:esc(g.f)})}}
-  else if(g.st=='b'){if(F){body=`<p class="bntl">${GT('blYouTh')}</p><p class="bnq">${esc(GC('bot',g.q))}</p><p class="bnbig ${g.a?'lie':'ok'}">${GT(g.a?'blLie':'blTrue')}</p>`;hint=GT('blGo')}
+  else if(g.st=='b'){if(F){body=`<p class="bntl">${GT('blYouTh')}</p><p class="bnq">${esc(GC('bot',g.q))}</p><p class="bnbig ${g.a?'lie':'ok'}">${GT(g.a?'blLie':'blnTrue')}</p>`;hint=GT('blGo')}
    else{body=`<p class="bntl">${GT('blTh',{n:esc(g.f)})}</p><p class="bnq">${esc(GC('bot',g.q))}</p><p class="bnst">🗣️ ${GT('blBet',{n:esc(g.f)})}</p><div class="bnduo"><button class="gopt ${g.b[m]===0?'sel':''}" data-bt="0">✅ ${GT('blBT')}</button><button class="gopt ${g.b[m]===1?'sel':''}" data-bt="1">🎭 ${GT('blBL')}</button></div>`;hint=GT('blBetH')}}
   else if(g.st=='c'){if(m==g.nt){const mx=g.pr.length*2;body=`<p class="bntl">📜 ${GT('blNot')}</p><div class="bnch">${Array.from({length:mx+1},(_,i)=>`<button class="gopt ga ${g.nb===i?'sel':''}" ${dl(i,.04)} data-bn="${i}">${i}</button>`).join('')}</div>`;hint=GT('blNotH')}
    else{const p=g.pr.find(x=>x.includes(m))||[],o=p.find(x=>x!=m);body=`<p class="bntl">🤝 ${GT('blPair',{n:esc(o||'')})}</p><div class="bntab"><span>🤝🤝</span><b>+2 · +2</b><span>🗡️🤝</span><b>+3 · 0</b><span>🗡️🗡️</span><b>−1 · −1</b></div><div class="bnduo"><button class="gopt ${g.c[m]===0?'sel':''}" data-bc="0">🤝 ${GT('blPr')}</button><button class="gopt bad ${g.c[m]===1?'sel':''}" data-bc="1">🗡️ ${GT('blBt')}</button></div>`;hint=GT('blPrH',{n:esc(o||'')})}}
@@ -883,15 +883,15 @@ GAMES.bln.tut=[
  {k:'tu_bl5',d:7,s:()=>TU.e(150,90,'👑',0,'big')+TU.e(70,40,'🔥',.6,'p')+TU.e(230,40,'🔥',.9,'p')+TU.e(150,160,TU.cd('🎤'),1.3,'p')}];
 if(typeof document!='undefined'){const c=document.createElement('style');c.id='bln-css';c.textContent=`
 .bnc{--bk:#2a1030;--ac:#e0457b;--gr:#46c47a;background:radial-gradient(120% 80% at 50% 0%,#e0457b22,transparent 70%),var(--card,#1c2b3d)}
-.bnh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin:-4px 0 8px;font-weight:800}.bnh b{font:700 19px/1.2 Fredoka,Nunito,sans-serif;color:#ff8fb3;text-align:center}.bnh span{font-size:14px;opacity:.8}
+.bnh{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin:-4px 0 8px;font-weight:800}.bnh b{font:700 19px/1.2 Fredoka,Nunito,Rubik,sans-serif;color:#ff8fb3;text-align:center}.bnh span{font-size:14px;opacity:.8}
 .bnev{background:#e0457b;color:#fff;border-radius:99px;padding:2px 9px;opacity:1!important}.bnevp{margin:0 0 8px;font-weight:800;color:#ffb4cb}
-.bnq{font:700 clamp(19px,5.2vw,25px)/1.3 Fredoka,Nunito,sans-serif;margin:2px 0 12px;overflow-wrap:break-word}
+.bnq{font:700 clamp(19px,5.2vw,25px)/1.3 Fredoka,Nunito,Rubik,sans-serif;margin:2px 0 12px;overflow-wrap:break-word}
 .bntl{font-weight:800;margin:4px 0 8px}.bntl.big{font-size:22px}.bnst{font-weight:800;margin:14px 0 6px}.bnst.hot{color:#ff8fb3}
 .bnch{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}.bnch .gopt{min-width:0}
 .bnduo{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:8px auto}.bnduo .gopt{min-width:0}.bnduo .gopt.bad.sel{background:#b3264f;border-color:#ff5c8a}
-.bnin{display:flex;gap:6px;max-width:480px;margin:0 auto}.bnin textarea{flex:1;min-width:0;resize:none;border-radius:12px;padding:9px 11px;font:600 16px/1.3 Nunito,sans-serif;background:var(--paper2,#0d1724);color:inherit;border:1px solid #ffffff26}.bnin button{flex:none}
+.bnin{display:flex;gap:6px;max-width:480px;margin:0 auto}.bnin textarea{flex:1;min-width:0;resize:none;border-radius:12px;padding:9px 11px;font:600 16px/1.3 Nunito,Rubik,sans-serif;background:var(--paper2,#0d1724);color:inherit;border:1px solid #ffffff26}.bnin button{flex:none}
 .bnops,.bnvl{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:520px;margin:8px auto}
-.bnv{display:block;width:100%;text-align:start;border-radius:14px;padding:11px 13px;background:#ffffff0d;border:1px solid #ffffff1f;color:inherit;font:600 16px/1.35 Nunito,sans-serif;position:relative}
+.bnv{display:block;width:100%;text-align:start;border-radius:14px;padding:11px 13px;background:#ffffff0d;border:1px solid #ffffff1f;color:inherit;font:600 16px/1.35 Nunito,Rubik,sans-serif;position:relative}
 .bnv p{margin:0;overflow-wrap:anywhere;word-break:break-word}.bnv{min-width:0;max-width:100%;box-sizing:border-box}.bnv small{display:block;margin-top:6px;opacity:.75;font-weight:700}button.bnv{cursor:pointer}button.bnv:hover{border-color:#ff8fb3}
 .bnv.sel{border-color:#ff5c8a;background:#e0457b2e}.bnv.mine{border-style:dashed;opacity:.75}.bnv.fav{border-color:#ffcf5a;background:#ffcf5a1f}
 .bnbars{display:grid;gap:5px;max-width:440px;margin:6px auto}.bnbars>div{display:grid;grid-template-columns:minmax(0,9em) 1fr 24px;align-items:center;gap:7px;opacity:.65}.bnbars>div.top{opacity:1;font-weight:800}
@@ -900,7 +900,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='b
 .bnun{margin:10px 0 4px}.bnun p{margin:5px 0;font-weight:700}.bnun .hot{color:#ff8fb3;font-size:17px}
 .bnnm{white-space:nowrap}
 .bnmsg{font-weight:800;font-size:17px;margin:10px 0 2px}
-.bnbig{font:800 26px/1.2 Fredoka,Nunito,sans-serif;margin:6px 0 10px}.bnbig.ok{color:var(--gr)}.bnbig.lie{color:#ff8fb3}
+.bnbig{font:800 26px/1.2 Fredoka,Nunito,Rubik,sans-serif;margin:6px 0 10px}.bnbig.ok{color:var(--gr)}.bnbig.lie{color:#ff8fb3}
 .bnrs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.bnrs span{padding:4px 10px;border-radius:99px;background:#ffffff0f;opacity:.7}.bnrs span.ok{opacity:1;background:#46c47a33}
 .bnpr{display:grid;gap:8px;max-width:460px;margin:4px auto}.bnpr>div{display:grid;grid-template-columns:1fr auto auto 1fr;align-items:center;gap:6px;padding:8px 10px;border-radius:14px;background:#ffffff0d}
 .bnpr>div b:first-child{text-align:end}.bnpr>div b:last-of-type{text-align:start}.bnpr b{overflow:hidden;text-overflow:ellipsis}.bnpr i{font-style:normal;font-size:22px}.bnpr small{grid-column:1/-1;font-weight:800;opacity:.85}

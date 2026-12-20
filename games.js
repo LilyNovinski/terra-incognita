@@ -32,7 +32,7 @@ function GL(k,lang){lang=lang||(typeof LANG!='undefined'?LANG:'fr');const id=lan
  const d=GI18N[lang]&&GI18N[lang][k]!=null?GI18N[lang][k]:GI18N.fr[k]||'';return GLc[id]=d.split('|')}
 function GC(k,pi){const key=k+(pi[0]||''),l=GL(key);return l[pi[1]]!=null&&l[pi[1]]!==''?l[pi[1]]:GL(key,'fr')[pi[1]]}
 W.GT=function(k,v){const L=(GI18N[typeof LANG!='undefined'?LANG:'fr']||GI18N.fr).ui;let s=L[k]??GI18N.fr.ui[k]??k;
- try{s=gz(s,x=>x?gOf(gPlain(v&&v[x])):GME())}catch(e){}return v?s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m):s};
+ try{s=gz(s,x=>x?gOf(gPlain(v&&v[x])):GME())}catch(e){}return fillV(s,v)};
 const GT=W.GT;
 /* mémoire entre parties (côté hôte) : contenus déjà vus, du plus ancien au plus récent */
 const GSEEN='terra:seenG';
@@ -93,13 +93,15 @@ function gScl(s){const g=s.game;if(!g)return;g.sc=g.sc||{};s.order.forEach(n=>g.
    on avance seulement quand tout le monde a fini. Toutes les durées de jeu passent par gWait. */
 const gTF=()=>{try{return typeof st!='undefined'&&st?+(st.timer??1):1}catch(e){return 1}};/* = TF() hors mode éclair (propre à l'Expédition) */
 function gWait(g,sec,st,rv){const f=gTF();sec=Math.round(sec*(f||1));g.st=st;g.k++;g.done={};g.need=null;g.dl=f?Date.now()+sec*1000:-1;g.sec=sec;g.rv=rv?1:0;g.edt=null}
+/* règle à deux : fixée au début de chaque manche (de la partie, pour les Bouteilles) ; un départ en cours de manche ne change pas de règle au milieu */
+const gDuo=s=>s.game&&s.game.duo!=null?!!s.game.duo:s.order.length==2;
 const gLate=g=>g.dl>0&&Date.now()>g.dl;
 const gNeed=s=>{const g=s.game;return gWt(s).filter(n=>!g.need||g.need.includes(n))};
 const gAll=s=>gNeed(s).every(n=>s.game.done[n]);
 function gFin(s){const g=s.game;gScl(s);const r=GAMES[g.id].fin(s)||{},rp=r.pts||g.sc,pts={};s.order.forEach(n=>pts[n]=gNum(rp[n]));const xs={};for(const n in g.xs||{})if(P(n)&&!s.order.includes(n))xs[n]=gNum(g.xs[n]);s.gres={pts,xs,coop:r.coop?{...r.coop,v:gNum(r.coop.v),max:gNum(r.coop.max)}:null};g.dl=0;s.phase='gend';if(g.over&&W.GCru)W.GCru.score(s);if(g.over)try{gLogGame(s,r)}catch(e){}}
 function gCheck(s){const g=s.game;let i=0;
- while(s.phase=='game'&&g.dl&&(gAll(s)||gLate(g))&&i++<6){g.dl=0;const r0=g.r,b0={...g.sc};GAMES[g.id].next(s);gScl(s);if(W.GTide)W.GTide(s,r0,b0);if(g.over){gFin(s);break}}}
-function gStart(s){const id=s.gsel;gPlayAdd(s,id);s.game={id,k:0,r:0,n:0,sc:{},done:{},rx:{}};s.gjoin=[];s.order.forEach(n=>s.game.sc[n]=0);s.gres=null;s.phase='game';s.gid=Date.now().toString(36);GAMES[id].init(s);
+ while(s.phase=='game'&&g.dl&&(gAll(s)||gLate(g))&&i++<6){g.dl=0;const r0=g.r,b0={...g.sc};if(g.rv&&g.duo!=null&&g.id!='bot')g.duo=s.order.length==2?1:0;GAMES[g.id].next(s);gScl(s);if(W.GTide)W.GTide(s,r0,b0);if(g.over){gFin(s);break}}}
+function gStart(s){const id=s.gsel;gPlayAdd(s,id);s.game={id,k:0,r:0,n:0,sc:{},done:{},rx:{},duo:s.order.length==2?1:0};s.gjoin=[];s.order.forEach(n=>s.game.sc[n]=0);s.gres=null;s.phase='game';s.gid=Date.now().toString(36);GAMES[id].init(s);
  /* 📜 clin d'œil : le dernier temps fort de CE jeu entre ces personnes, en tête de la 1re étape (sauf si Le Phare en pose déjà un) */
  try{const g=s.game,e=!g.lq&&typeof localStorage!='undefined'&&gLogFor(s.order).find(e=>e.g==id);if(e)g.nod={k:e.k,n:e.n}}catch(e){}gCheck(s)}
 /* @games : appelé en tête de act() ; true = géré ici */
@@ -193,12 +195,12 @@ if(typeof document!='undefined')setInterval(()=>{try{if(typeof st=='undefined'||
  GV.as=id;b.click()}catch(e){}},300);
 /* 🏅 médaillons de classement dessinés (or, argent, bronze ; ensuite une perle numérotée) — nets à toute taille, 2 thèmes */
 const GMC=[['#fff3b0','#f5c542','#b8860b','#7a5200'],['#ffffff','#d7dee6','#8d99a6','#4a5561'],['#ffe0c2','#e39a5b','#9c5a22','#5c3110']];
-function gMedal(r){const n=r+1;if(r>2)return`<svg class="gmdl gmdp" viewBox="0 0 32 32" aria-label="${n}"><circle cx="16" cy="16" r="11" fill="var(--gmdp,#d9eef0)" stroke="var(--gmdps,#8fbfc4)" stroke-width="1.5"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="800" font-family="Nunito,sans-serif" fill="var(--gmdpt,#2b5d63)">${n}</text></svg>`;
+function gMedal(r){const n=r+1;if(r>2)return`<svg class="gmdl gmdp" viewBox="0 0 32 32" aria-label="${n}"><circle cx="16" cy="16" r="11" fill="var(--gmdp,#d9eef0)" stroke="var(--gmdps,#8fbfc4)" stroke-width="1.5"/><text x="16" y="20.5" text-anchor="middle" font-size="12" font-weight="800" font-family="Nunito,Rubik,sans-serif" fill="var(--gmdpt,#2b5d63)">${n}</text></svg>`;
  const [a,b,c,d]=GMC[r],id='gmd'+r;
  return`<svg class="gmdl" viewBox="0 0 32 32" aria-label="${n}"><defs><radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs>
   <path d="M10 2h5l3 9h-5z" fill="#3b82c4"/><path d="M22 2h-5l-3 9h5z" fill="#e2603e"/>
   <circle cx="16" cy="19.5" r="10.5" fill="url(#${id})" stroke="${d}" stroke-width="1.3"/><circle cx="16" cy="19.5" r="7.6" fill="none" stroke="${a}" stroke-opacity=".75" stroke-width="1"/>
-  <text x="16" y="23.6" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Nunito,sans-serif" fill="${d}">${n}</text><path d="M11.5 14.5a6 6 0 0 1 4-2.4" stroke="#fff" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`}
+  <text x="16" y="23.6" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Nunito,Rubik,sans-serif" fill="${d}">${n}</text><path d="M11.5 14.5a6 6 0 0 1 4-2.4" stroke="#fff" stroke-opacity=".8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`}
 W.GKit={gFit,gPl,gTF,gWait,gWt,gJn,gs,meN,DT,dl,GV,gMedal,gRem,gPool,GC};/* jeux rangés dans leur propre fichier (games-dmr.js) */
 const hideOwn=(o,n)=>{const r={};for(const k in o||{})r[k]=k==n?o[k]:null;return r};
 
@@ -241,7 +243,11 @@ W.GView=function(){const s=isHost?GHide(meN(),st):st,g=s.game;if(!g||!GAMES[g.id
  return{...h,html:`<div class="gw g-${g.id}${g.k>1?' gnx':''}${spc?' gspc':''}">${head}${v.html}${gSpecBar(s)}${gRxBar(G)}</div>`,bind(){
   $('#gok')&&($('#gok').onclick=()=>gs({ok:1}));$('#gstop')&&($('#gstop').onclick=()=>ask(GT('stopAsk'),GT('stop')).then(v=>v&&send({t:'gx',v:'stop'})));
   if(GV.fx!==g.id+g.k){GV.fx=g.id+g.k;if(g.rv)try{SFX.reveal()}catch(e){}}
-  gAnim($('section>.gw'),'g'+s.gid+'.'+g.k);ob&&ob()}}};
+  gAnim($('section>.gw'),'g'+s.gid+'.'+g.k);ob&&ob();if(spc)gSpecFill(s)}}};
+/* on regarde et la carte n'a que des champs de saisie (cachés) : dire qui on attend plutôt qu'une carte vide */
+const gSpecFill=s=>{const g=s.game,w=$('section>.gw');if(!w)return;for(const c of w.querySelectorAll('.card')){if([...c.querySelectorAll('*')].some(e=>e.checkVisibility()&&(/^(svg|img|canvas)$/i.test(e.tagName)||[...e.childNodes].some(n=>n.nodeType==3&&n.nodeValue.trim())))||c.innerText.trim())continue;
+ const L=s.order.filter(n=>!(g.done||{})[n]&&(!Array.isArray(g.need)||g.need.includes(n))&&P(n)&&P(n).online),N=L.slice(0,3).map(NM).join(', ')+(L.length>3?` +${L.length-3}`:'');
+ c.insertAdjacentHTML('beforeend',`<p class="gspwt c"><span class="typing"><span><i></i><i></i><i></i></span></span> ${N?GT('waitN',{n:N}):'👀'}</p>`);break}};
 
 function gEndView(s){const g=s.game,G=GAMES[g.id],R=s.gres||{pts:{}},host=meN()==s.host,two=s.order.length==2;
  const rows=Object.entries(R.pts).sort((a,b)=>b[1]-a[1]);let rank=0,prev=null;
@@ -289,7 +295,7 @@ W.GLobby=function(host,on,E,xp){const s0=st;const sel=st.gsel&&GAMES[st.gsel]?st
  else if(xp){ok=xp.ok;bad=xp.err;body=xp.top;set=xp.set;tone=g2ToneCard(host)}
  const dur=sel?G.dur:'≈ '+(E||'?'),cru=W.GCru?W.GCru.card(st,host):'',alone=on0<2;
  return `<div class="txl"><div class="txc ${alone?'solo':''}"><p>${alone?T('waitOther'):T('islandCode')}</p><div class="bigcode" dir="ltr">${[...st.code].map((ch,i)=>`<span style="animation-delay:${i*.08}s">${ch}</span>`).join('')}</div><button id="copy" class="${alone?'pri':''}">${T('copyInv')}</button></div>
- <aside class="txd" data-k="${sel||'exp'}"><div class="txv0"><img src="${WORLD.url(st.cru?'cru':sel||'exp')}" alt="" decoding="sync"><div class="txt"><h2>${sel?GT('n_'+sel):GT('exp')}</h2><p class="gvm"><span>⏱ ${dur} min</span><span>👥 ${sel?G.min:2}–${sel?G.max:8}</span></p></div></div>
+ <aside class="txd" data-k="${sel||'exp'}"><div class="txv0"><img src="${WORLD.url(st.cru?'cru':sel||'exp')}" alt="" decoding="sync"><div class="txt"><h2>${sel?GT('n_'+sel):GT('exp')}</h2><p class="gvm"><span>⏱ ${dur} ${typeof MINL=='function'?MINL():'min'}</span><span>👥 ${sel?G.min:2}–${sel?G.max:8}</span></p></div></div>
   <div class="txb">${cru}${body}${tone}${set?`<details class="gset" ${GV.gso?'open':''}><summary>⚙️ ${GT('setB')}</summary>${set}</details>`:''}</div>
   <div class="txp">${sel&&G.tut?`<button class="ghost gtutb" data-gtut="${sel}">📖 ${GT('tuB')}</button>`:''}${bad&&!alone?`<p class="err">${bad}</p>`:''}${host?`<button class="pri" id="start" ${ok?'':'disabled'}>${GT('goB')}</button>`:`<p class="gby">${sel?GT('waitHost'):T('waitHost',{n:B(st.host)})}</p>`}</div></aside>
  <div class="txk"><div class="txq"><div class="txs" role="group"><button data-gcat="" class="${cat?'':'sel'}">${GT('catAll')}</button>${CT.map(c=>`<button data-gcat="${c[0]}" class="${cat==c[0]?'sel':''}">${CI[c[0]]} ${GT('gcat_'+c[0])}</button>`).join('')}</div>${host&&fit.length>1?`<button class="groll" id="groll" data-tip="${esc(GT('rollD'))}" aria-label="${esc(GT('rollB'))}"><span class="grd6" aria-hidden="true">🎲</span></button>`:''}</div>
@@ -343,13 +349,13 @@ if(typeof document!='undefined')document.addEventListener('click',e=>{const lg=e
    ===================================================================== */
 GAMES.bot={icon:'🍾',min:2,max:8,dur:10,tags:['social'],tone:true,
  init(s){const g=s.game,P=gPool(s,'bot',s.order.length*3);g.w={};g.ip={};s.order.forEach((n,i)=>g.ip[n]=P.slice(i*3,i*3+3));gWait(g,240,'w')},
- act(s,from,a){const g=s.game,two=s.order.length==2;
+ act(s,from,a){const g=s.game,two=gDuo(s);
   if(g.st=='w'&&Array.isArray(a.w)&&!g.done[from]){const w=a.w.slice(0,3).map(x=>tidy(x).slice(0,220)),f=(a.f||[]).slice(0,3).map(x=>x?1:0);
    if(two){if(w.filter(Boolean).length<3||!f.includes(1)||!f.includes(0))return;g.w[from]=w.map((t,i)=>({t,f:f[i]}))}
    else{const k=w.filter(Boolean);if(k.length<2)return;g.w[from]=k.map(t=>({t,f:0}))}
    g.done[from]=1;return true}
   if(g.st=='v'&&!g.done[from]){if(two){if(a.v!==0&&a.v!==1)return;g.v[from]=a.v}else{if(!s.order.includes(a.v)||a.v==from)return;g.v[from]=a.v}g.done[from]=1;return true}},
- next(s){const g=s.game,two=s.order.length==2;
+ next(s){const g=s.game,two=gDuo(s);
   if(g.st=='w'){if(two){const [a,b]=s.order;if(!g.w[a]||!g.w[b]){g.over=1;return}g.n=3;g.i=0;g.h=[];g.v={};gWait(g,45,'v');return}
    const per=s.order.length>=5?2:3,q=[];
    for(let i=0;i<per;i++)shuf(s.order).forEach(n=>{const b=(g.w[n]||[])[i];if(b)q.push({a:n,t:b.t})});
@@ -360,12 +366,12 @@ GAMES.bot={icon:'🍾',min:2,max:8,dur:10,tags:['social'],tone:true,
    const bonus=!ok.length?3:ok.length<gu.length?1:0;if(s.order.includes(b.a))g.sc[b.a]+=bonus;b.v={...g.v};b.ok=ok;b.b=bonus;gWait(g,20,'r',1);return}
   if(g.st=='r'){if(two){g.i++;g.r=g.i;if(g.i>=3){g.over=1;return}g.v={};gWait(g,45,'v');return}return this.nx(s)}},
  nx(s){const g=s.game;g.i++;while(g.i<g.q.length&&!s.order.includes(g.q[g.i].a))g.i++;if(g.i>=g.q.length){g.over=1;return}g.v={};g.r=g.i;gWait(g,45,'v')},
- hide(g,n,s){const o={...g},two=s.order.length==2;
+ hide(g,n,s){const o={...g},two=gDuo(s);
   if(g.ip)o.ip={[n]:g.ip[n]};
   if(g.w){o.w={};for(const x in g.w){if(x==n){o.w[x]=g.w[x];continue}if(g.st=='w')continue;o.w[x]=g.w[x].map((b,j)=>j<g.i||(j==g.i&&g.st=='r')?b:j==g.i?{t:b.t}:null)}}
   if(g.q)o.q=g.q.map((b,i)=>i<g.i||(i==g.i&&g.st=='r')?b:i==g.i?{t:b.t,m:b.a==n?1:0}:null);
   if(g.st=='v')o.v=hideOwn(g.v,n);return o},
- view(s){const g=s.game,m=meN(),two=s.order.length==2,t18=(+s.tone||0)>0;
+ view(s){const g=s.game,m=meN(),two=gDuo(s),t18=(+s.tone||0)>0;
   if(g.st=='w'){if(g.done[m]&&GV.ed!==g.id+g.k)return{html:`<div class="card c"><div class="gbig ga gfloat">🍾</div><p class="ga" ${dl(2)}>${GT('bwait')}</p><button class="ghost gedit ga" ${dl(3)} id="gedit">✏️ ${GT('edit')}</button></div>`,bind(){$('#gedit').onclick=()=>{GV.ed=g.id+g.k;gs({undo:1});render()}}};
    const fl=i=>drafts['gbf'+i]=='1',ip=(g.ip&&g.ip[m])||[];
    return{html:`<div class="card">${[0,1,2].map(i=>`<div class="gwr ga" ${dl(i)}>${two?`<button type="button" class="gtf ${fl(i)?'f':''}" data-gf="${i}" aria-pressed="${fl(i)}">${GT(fl(i)?'bF':'bT')}</button>`:''}<textarea data-d="gbw${i}" rows="2" maxlength="220" placeholder="${esc(GT(two?'bph2':t18?'bph18':'bph'))}"></textarea></div>`).join('')}
@@ -382,7 +388,7 @@ GAMES.bot={icon:'🍾',min:2,max:8,dur:10,tags:['social'],tone:true,
    if(g.st=='v')return{html:`<div class="card c"><p class="mut">${GT('bfrom',{n:B(o)})}</p><div class="gbottle ga">${esc(b.t||'')}</div><p class="gq2">${GT('bguess')}</p>
     <div class="gpk">${[0,1].map(v=>`<button class="ga ${g.v[m]===v?'sel':''}" ${dl(v,.15)} data-gb="${v}">${GT(v?'bF':'bT')}</button>`).join('')}</div></div>`,bind(){$$('[data-gb]').forEach(x=>x.onclick=()=>gs({v:+x.dataset.gb}))}};
    const h=g.h[g.i]||{v:{}},row=(x,y)=>{const bt=g.w[y][g.i],gv=h.v[x],ok=gv==bt.f;return `<div class="gres ga" ${dl(x==m?0:3)}><div class="gbottle sm">${esc(bt.t)}</div><p><span class="gtag ${bt.f?'f':''}">${GT(bt.f?'bF':'bT')}</span> ${gv==null?'—':ok?GT('bok',{n:NM(x)}):GT('bfool',{n:NM(y)})}</p></div>`};
-   return{html:`<div class="card">${row(m,o)}${row(o,m)}</div>`}}
+   const [x1,x2]=s.order.includes(m)?[m,o]:s.order;return{html:`<div class="card">${row(x1,x2)}${row(x2,x1)}</div>`}}
   const b=g.q[g.i]||{};
   if(g.st=='v')return{html:`<div class="card c"><div class="gbottle ga">${esc(b.t||'')}</div>${b.m?`<p class="gnote ga" ${dl(2)}>${GT('bmine')}</p>`:''}<p class="gq2">${GT('bwho')}</p>${pick(s.order,g.v[m],'data-gv',m)}</div>`,
    bind(){$$('[data-gv]').forEach(x=>x.onclick=()=>gs({v:x.dataset.gv}))}};
@@ -411,17 +417,17 @@ GAMES.pha={icon:'🗼',min:2,max:8,dur:5,tags:['social'],tone:true,
    if(L.length&&g.n>=4&&Math.random()<.6){const e=L[Math.floor(Math.random()*L.length)];g.lq={g:e.g,k:e.k,n:e.n};g.q[1+Math.floor(Math.random()*(g.n-2))]=['@']}}catch(e){}
   gWait(g,30,'v')},
  qt(g,q){return q&&q[0]=='@'&&g.lq?GT('lq_'+this.LQ[g.lq.k],{a:B(g.lq.n[0])}):esc(GC('pha',q))},
- act(s,from,a){const g=s.game,two=s.order.length==2;if(g.st!='v'||g.done[from])return;
+ act(s,from,a){const g=s.game,two=gDuo(s);if(g.st!='v'||g.done[from])return;
   if(s.order.includes(a.v))g.v[from]=a.v;if(two&&s.order.includes(a.p))g.p[from]=a.p;
   if(g.v[from]&&(!two||g.p[from]))g.done[from]=1;return true},
- next(s){const g=s.game,two=s.order.length==2;
+ next(s){const g=s.game,two=gDuo(s);
   if(g.st=='v'){const c={};for(const n in g.v)c[g.v[n]]=(c[g.v[n]]||0)+1;let tops=[];
    if(two){const [a,b]=s.order;if(g.v[a]&&g.v[a]==g.v[b])tops=[g.v[a]];[[a,b],[b,a]].forEach(([x,y])=>{if(g.p[x]&&g.p[x]==g.v[y])g.sc[x]++})}
    else{const top=Math.max(0,...Object.values(c));if(top>=2)tops=Object.keys(c).filter(n=>c[n]==top);for(const n in g.v)if(tops.includes(g.v[n]))g.sc[n]++}
    g.res.push({q:g.q[g.r],v:{...g.v},p:{...g.p},c,tops});gWait(g,12,'r',1);return}
   g.r++;if(g.r>=g.n){g.over=1;return}g.v={};g.p={};gWait(g,30,'v')},
  hide(g,n){return g.st=='v'?{...g,v:hideOwn(g.v,n),p:hideOwn(g.p,n)}:g},
- view(s){const g=s.game,m=meN(),two=s.order.length==2,o=two&&s.order.find(x=>x!=m);
+ view(s){const g=s.game,m=meN(),two=gDuo(s),o=two&&s.order.find(x=>x!=m);
   const cq=g.q[g.r],q=`${cq&&cq[0]=='@'&&g.lq?`<p class="gnod ga">📜 ${gLogT(g.lq)}</p>`:''}<p class="gpre">${GT(two?'pq2':'pq')}</p><p class="gq ga">${this.qt(g,cq)}</p>`;
   if(g.st=='v')return{html:`<div class="card c">${q}${pick(s.order,g.v[m],'data-gv')}${two?`<p class="gq2">${GT('ppred',{n:B(o)})}</p>${pick(s.order,g.p[m],'data-gp')}`:''}</div>`,
    bind(){$$('[data-gv]').forEach(x=>x.onclick=()=>gs({v:x.dataset.gv}));$$('[data-gp]').forEach(x=>x.onclick=()=>gs({p:x.dataset.gp}))}};
@@ -446,7 +452,7 @@ GAMES.pha={icon:'🗼',min:2,max:8,dur:5,tags:['social'],tone:true,
 GAMES.vag={icon:'🌊',min:2,max:8,dur:5,tags:['skill'],tone:true,
  init(s){const g=s.game;g.n=8;g.q=gPool(s,'vag',8);g.n=g.q.length;g.w={};g.res=[];gWait(g,35,'v')},
  act(s,from,a){const g=s.game;if((g.st!='v'&&g.st!='b')||g.done[from])return;const w=tidy(a.w).slice(0,32);if(!norm(w))return;g.w[from]=w;g.done[from]=1;return true},
- next(s){const g=s.game,two=s.order.length==2;
+ next(s){const g=s.game,two=gDuo(s);
   if(g.st=='v'||g.st=='b'){const nw={};for(const n in g.w)nw[n]=norm(g.w[n]);
    if(two){const [a,b]=s.order,ok=nw[a]&&nw[a]==nw[b];
     if(g.st=='v'){g.res.push({q:g.q[g.r],w:{...g.w},ok:ok?2:0});if(ok){g.sc[a]+=2;g.sc[b]+=2;gWait(g,12,'r',1)}else if(nw[a]&&nw[b]){g.w0={...g.w};g.w={};gWait(g,35,'b')}else gWait(g,12,'r',1);return}
@@ -456,7 +462,7 @@ GAMES.vag={icon:'🌊',min:2,max:8,dur:5,tags:['skill'],tone:true,
    g.res.push({q:g.q[g.r],w:{...g.w},gr:Object.values(gr).sort((x,y)=>y.length-x.length),pts});gWait(g,14,'r',1);return}
   g.r++;if(g.r>=g.n){g.over=1;return}g.w={};delete g.w0;gWait(g,35,'v')},
  hide(g,n){return g.st=='v'||g.st=='b'?{...g,w:hideOwn(g.w,n)}:g},
- view(s){const g=s.game,m=meN(),two=s.order.length==2,q=GC('vag',g.q[g.r]);
+ view(s){const g=s.game,m=meN(),two=gDuo(s),q=GC('vag',g.q[g.r]);
   const head=`<p class="gq ga gseed">${esc(q)}</p>`;
   if(g.st=='v'||g.st=='b'){const mine=g.w[m],br=g.st=='b';
    return{html:`<div class="card c">${head}${br?`<div class="gduo">${s.order.map((n,i)=>`<div class="ga" ${dl(i)}>${DT(n)}<b>${esc((g.w0||{})[n]||'—')}</b></div>`).join('')}</div><p class="gnote">${GT('vmiss')} ${GT('vbr')}</p>`:''}
@@ -468,7 +474,7 @@ GAMES.vag={icon:'🌊',min:2,max:8,dur:5,tags:['skill'],tone:true,
    <p class="gbig2 ga ${ok?'ok':''}" ${dl(3)}>${ok==2?GT('vsame')+' · '+gP(2):ok==1?GT('vpont')+' · '+gP(1):GT('vmiss')}</p></div>`,bind(){if(ok&&!RM())sparkles($('.gbig2'),ok==2?18:8)}}}
   return{html:`<div class="card">${head}${(r.gr||[]).map((l,i)=>`<div class="ggr ga ${l.length>1?'hit':''}" ${dl(i,.1)}><b>${esc(r.w[l[0]])}</b><span>${l.map(n=>`<span class="gchip">${DT(n)}${esc(n)}</span>`).join('')}</span>${l.length>1?`<i class="gpt">${gPs(r.pts[l[0]])}</i>`:''}</div>`).join('')}
    ${s.order.filter(n=>!r.w[n]).length?`<p class="mut">… ${s.order.filter(n=>!r.w[n]).map(esc).join(', ')}</p>`:''}</div>`,bind(){if((r.pts||{})[m]&&!RM())sparkles($('.ggr.hit'),10)}}},
- fin(s){const g=s.game;if(s.order.length==2){const v=g.sc[s.order[0]];return{pts:g.sc,coop:{v,max:g.n*2}}}return{pts:g.sc}},
+ fin(s){const g=s.game;if(gDuo(s)&&s.order.length==2){const v=g.sc[s.order[0]];return{pts:g.sc,coop:{v,max:g.n*2}}}return{pts:g.sc}},
  endView(s){const R=s.gres;if(!R.coop)return '';const f=R.coop.v/R.coop.max,lv=f>=.6?2:f>=.3?1:0;
   return `<div class="gconn ga"><b class="gcv">${R.coop.v} / ${R.coop.max}</b><div class="gbt"><i class="gbar" style="width:${f*100}%"></i></div><p>🌊 ${GT('vc'+lv)}</p></div>`}};
 
@@ -483,9 +489,9 @@ GAMES.vag={icon:'🌊',min:2,max:8,dur:5,tags:['skill'],tone:true,
      (la paire la plus souvent d'accord, à toute taille). Ton : réserves tout public / coquine / trash.
    ===================================================================== */
 GAMES.rad={icon:'🛟',min:2,max:8,dur:7,tags:['social','skill'],tone:true,
- init(s){const g=s.game;g.n=s.order.length==2?10:8;g.q=gPool(s,'rad',g.n);g.n=g.q.length;g.c={};g.b={};g.res=[];gWait(g,40,'v')},
+ init(s){const g=s.game;g.n=gDuo(s)?10:8;g.q=gPool(s,'rad',g.n);g.n=g.q.length;g.c={};g.b={};g.res=[];gWait(g,40,'v')},
  act(s,from,a){const g=s.game;if(g.st!='v'||g.done[from])return;if(a.c===0||a.c===1)g.c[from]=a.c;if(a.b===0||a.b===1)g.b[from]=a.b;if(g.c[from]!=null&&g.b[from]!=null)g.done[from]=1;return true},
- next(s){const g=s.game,two=s.order.length==2;
+ next(s){const g=s.game,two=gDuo(s);
   if(g.st=='v'){let mj=-1;
    if(two){const [a,b]=s.order;[[a,b],[b,a]].forEach(([x,y])=>{if(g.b[x]!=null&&g.b[x]===g.c[y])g.sc[x]++})}
    else{const n1=Object.values(g.c).filter(x=>x==1).length,n0=Object.values(g.c).filter(x=>x==0).length;mj=n1>n0?1:n0>n1?0:-1;
@@ -493,7 +499,7 @@ GAMES.rad={icon:'🛟',min:2,max:8,dur:7,tags:['social','skill'],tone:true,
    g.res.push({q:g.q[g.r],c:{...g.c},b:{...g.b},mj});gWait(g,15,'r',1);return}
   g.r++;if(g.r>=g.n){g.over=1;return}g.c={};g.b={};gWait(g,40,'v')},
  hide(g,n){return g.st=='v'?{...g,c:hideOwn(g.c,n),b:hideOwn(g.b,n)}:g},
- view(s){const g=s.game,m=meN(),two=s.order.length==2,o=two&&s.order.find(x=>x!=m),op=GC('rad',g.q[g.r]).split('~');
+ view(s){const g=s.game,m=meN(),two=gDuo(s),o=two&&s.order.find(x=>x!=m),op=GC('rad',g.q[g.r]).split('~');
   if(g.st=='v')return{html:`<div class="card c"><div class="gab">${[0,1].map(i=>`<button class="gopt ga ${g.c[m]===i?'sel':''}" ${dl(i)} data-gc="${i}">${esc(op[i]||'')}</button>`).join(`<span class="gor">${GT('or')}</span>`)}</div>
    <p class="gq2">${two?GT('rbet2',{n:B(o)}):GT('rbet')}</p><div class="gpk">${[0,1].map(i=>`<button class="ga ${g.b[m]===i?'sel':''}" ${dl(i,.2)} data-gb="${i}">${esc(op[i]||'')}</button>`).join('')}</div></div>`,
    bind(){$$('[data-gc]').forEach(x=>x.onclick=()=>gs({c:+x.dataset.gc}));$$('[data-gb]').forEach(x=>x.onclick=()=>gs({b:+x.dataset.gb}))}};
@@ -1115,7 +1121,7 @@ function miBg(){const lang=typeof LANG!='undefined'?LANG:'fr';if(MI.bg&&MI.bgL==
  MIRK.forEach(([a,b,rr])=>{x.beginPath();for(let i=0;i<14;i++){const an=i/14*Math.PI*2,q=rr*(.9+r()*.22);i?x.lineTo(a+q*Math.cos(an),b+q*Math.sin(an)):x.moveTo(a+q,b)}x.closePath();
   const g2=x.createRadialGradient(a-rr*.35,b-rr*.4,rr*.1,a,b,rr*1.1);g2.addColorStop(0,'#3d6474');g2.addColorStop(1,'#10293a');x.fillStyle=g2;x.fill();x.strokeStyle='rgba(150,210,225,.28)';x.lineWidth=2;x.stroke()});
  const zn=GT('miZn').split('|');x.textAlign='center';x.textBaseline='middle';
- let ok=true;[...MIZ,MIC].forEach(([a,b],i)=>{x.globalAlpha=.75;x.font='32px serif';ok=ICO.ct(x,MIZE[i],a,b)&&ok;x.globalAlpha=.5;x.font='700 15px Nunito,sans-serif';x.fillStyle='#d6f3f8';x.fillText(zn[i]||'',a,b+30);x.globalAlpha=1});
+ let ok=true;[...MIZ,MIC].forEach(([a,b],i)=>{x.globalAlpha=.75;x.font='32px serif';ok=ICO.ct(x,MIZE[i],a,b)&&ok;x.globalAlpha=.5;x.font='700 15px Nunito,Rubik,sans-serif';x.fillStyle='#d6f3f8';x.fillText(zn[i]||'',a,b+30);x.globalAlpha=1});
  const R={c,S};if(ok){MI.bg=R;MI.bgL=lang}else MI.bg=null;return R}
 /* positions à l'instant « maintenant − 140 ms » (heure de l'hôte), entre les deux instantanés qui l'encadrent */
 function miSample(now){const B=MI.buf;if(!B.length)return null;const rt=now-MI.off-140;let a=B[0],b=B[0];
@@ -1127,7 +1133,7 @@ function miSample(now){const B=MI.buf;if(!B.length)return null;const rt=now-MI.o
 function miDraw(){MI.raf=0;const cv=MI.cv,s=st,g=s&&s.game;if(!cv||!cv.isConnected||!g||g.id!='mim'||g.st!='p'||document.hidden)return;MI.raf=requestAnimationFrame(miDraw);
  const x=MI.ctx,cw=MI.w,ch=MI.h,L=MI.last,now=Date.now(),rm=RM(),T=now/1000;if(!cw)return;const dt=MI.ft?Math.min(.1,(now-MI.ft)/1000):0;MI.ft=now;
  x.setTransform(MI.dpr,0,0,MI.dpr,0,0);x.globalAlpha=1;x.fillStyle='#03101a';x.fillRect(0,0,cw,ch);
- if(!L||L.k!==g.k){x.fillStyle='#bfe3ea';x.font='600 14px Nunito,sans-serif';x.textAlign='center';x.fillText('…',cw/2,ch/2);return}
+ if(!L||L.k!==g.k){x.fillStyle='#bfe3ea';x.font='600 14px Nunito,Rubik,sans-serif';x.textAlign='center';x.fillText('…',cw/2,ch/2);return}
  /* moi : prédiction depuis le dernier instantané (vers ma cible la plus récente), lissée */
  const M=L.me,age=miCl((now-MI.off-L.h)/1000,0,.35),tp=MI.tap&&now-MI.tap.t<450?MI.tap:null,pr={x:M[0],y:M[1],tx:tp?tp.x:M[2],ty:tp?tp.y:M[3]};miMove(pr,age);
  if(!MI.sp||Math.hypot(MI.sp.x-pr.x,MI.sp.y-pr.y)>90)MI.sp={x:pr.x,y:pr.y};else{const k=1-Math.exp(-dt*14);MI.sp.x+=(pr.x-MI.sp.x)*k;MI.sp.y+=(pr.y-MI.sp.y)*k}
@@ -1149,7 +1155,7 @@ function miDraw(){MI.raf=0;const cv=MI.cv,s=st,g=s&&s.game;if(!cv||!cv.isConnect
   if(!rm){x.fillStyle='rgba(220,245,255,.5)';for(let j=0;j<2;j++){const p=(T*.9+j*.5+n*.13)%1;x.beginPath();x.arc(X0+Math.sin(p*9+n)*3,Y0-r-p*r*2.2,1.2+p*1.6,0,7);x.fill()}}
   x.fillStyle=c;x.beginPath();x.arc(X0,Y0,r,0,7);x.fill();x.lineWidth=me?2.5:1.5;x.strokeStyle=me?'#fff':'rgba(255,255,255,.7)';if(dis||fl&2)x.setLineDash([3,3]);x.stroke();x.setLineDash([]);
   x.textAlign='center';x.textBaseline='middle';const av=WORLD.avImg(nm,c);if(av.complete&&av.naturalWidth)x.drawImage(av,X0-r*.94,Y0-r*.94,r*1.88,r*1.88);
-  if(!me){x.font='700 11px Nunito,sans-serif';x.fillStyle='rgba(235,250,255,.92)';x.fillText(nm.length>12?nm.slice(0,11)+'…':nm,X0,Y0+r+10)}
+  if(!me){x.font='700 11px Nunito,Rubik,sans-serif';x.fillStyle='rgba(235,250,255,.92)';x.fillText(nm.length>12?nm.slice(0,11)+'…':nm,X0,Y0+r+10)}
   if(fl&1||dis||fl&2){x.font=`${Math.round(r*.95)}px serif`;ICO.ct(x,fl&1?'🐙':dis?'🎭':'🐙',X0+r*.95,Y0-r*.9)}};
  for(const e of smp.ds){const a=e.o*fade(e.x,e.y);if(a>0.02)dv(e.x,e.y,e.n,a,false,e.f,false)}
  dv(sx,sy,ap,1,true,g.out.includes(meN())?1:0,M[4]>=0);
@@ -1160,7 +1166,7 @@ function miDraw(){MI.raf=0;const cv=MI.cv,s=st,g=s&&s.game;if(!cv||!cv.isConnect
  const tg=tp||{x:M[2],y:M[3]};if(Math.hypot(tg.x-sx,tg.y-sy)>8){x.globalAlpha=.7;x.strokeStyle='#ffd27a';x.lineWidth=1.5;x.beginPath();x.arc(X(tg.x),Y(tg.y),5+(rm?0:2*Math.sin(T*5)),0,7);x.stroke()}
  if(MI.tap&&now-MI.tap.t<700&&!rm){const p=(now-MI.tap.t)/700;x.globalAlpha=1-p;x.strokeStyle='#ffe2a0';x.lineWidth=2;x.beginPath();x.arc(X(MI.tap.x),Y(MI.tap.y),6+18*p,0,7);x.stroke()}
  /* zone actuelle + mini-carte (toucher la mini-carte = nager vers ce point) */
- const zi=miZone(sx,sy),zl=MIZE[zi]+' '+(GT('miZn').split('|')[zi]||'');x.globalAlpha=1;x.font='700 12px Nunito,sans-serif';x.textAlign='left';x.textBaseline='middle';
+ const zi=miZone(sx,sy),zl=MIZE[zi]+' '+(GT('miZn').split('|')[zi]||'');x.globalAlpha=1;x.font='700 12px Nunito,Rubik,sans-serif';x.textAlign='left';x.textBaseline='middle';
  const tw=x.measureText(zl.replace(MIZE[zi],'')).width+14;x.fillStyle='rgba(2,12,20,.6)';x.beginPath();x.roundRect?x.roundRect(8,8,tw+16,22,11):x.rect(8,8,tw+16,22);x.fill();x.fillStyle='#e3f6fa';ICO.ct(x,zl,16,19.5);
  const mw=Math.round(Math.min(110,cw*.28)),mh=Math.round(mw*MIH/MIW),mx=cw-mw-8,my=8;MI.cam={x:cx,y:cy,z,mm:{x:mx,y:my,w:mw,h:mh}};
  x.globalAlpha=.85;x.fillStyle='rgba(2,12,20,.62)';x.fillRect(mx,my,mw,mh);x.strokeStyle='rgba(160,215,230,.35)';x.lineWidth=1;x.strokeRect(mx+.5,my+.5,mw-1,mh-1);
@@ -1476,7 +1482,7 @@ GAMES.coq={icon:'🐚',min:2,max:8,dur:10,tags:['social','chance'],COQ,
     `<i style="--c:${col(p)}" class="${rv!=null?(COQ.ok(a.d,rv)?'t':'f'):''}">${a.d>0?'▲':'▼'}</i>`).join('')}</span></div>`}).join('')}</div>`},
  coll(c){return c.map((k,x)=>k?`<span class="cqk">${cqS(x,'xs')}<b>${k}</b></span>`:'').join('')},
  crew(s,g,m){return `<div class="cqcr">${s.order.map(p=>`<div class="cqm ${p==m?'me':''}"><span class="cqnm">${DT(p)}<b>${p==m?esc(GT('me')):esc(p)}</b></span>
-   <span class="cqco">${this.coll(g.col[p]||[])||'<i class="mut">·</i>'}</span><span class="cqpu" dir="ltr">🪙 ${g.pu[p]||0}</span>${g.done[p]&&g.st!='m'?'<i class="tpok" aria-hidden="true"></i>':''}</div>`).join('')}</div>`},
+   ${(c=>c?`<span class="cqco">${c}</span>`:'')(this.coll(g.col[p]||[]))}<span class="cqpu" dir="ltr">🪙 ${g.pu[p]||0}</span>${g.done[p]&&g.st!='m'?'<i class="tpok" aria-hidden="true"></i>':''}</div>`).join('')}</div>`},
  tips(g){const my=g.my||{};return `<div class="cqtips">${Object.keys(my).map(x=>`<span class="cqtip">🔍 ${cqS(+x)}<span>${esc(this.nm(+x))}</span><b>${my[x]}</b></span>`).join('')}</div>`},
  view(s){const g=s.game,m=meN(),R=this,play=s.order.includes(m),L=g.last;
   const tide=`<p class="cqh"><b>🌊 ${GT('cqTide',{v:g.m+1,n:COQ.M})}</b>${g.st=='b'?` · ${GT('cqLot',{v:g.i+1,n:COQ.L})}`:''}</p>`;
@@ -1565,7 +1571,7 @@ const TUS={
  arc:[
   {k:'tu_arc1',s:()=>tuHex()+TU.e(105,90,TU.bt(0),.4,'p')+TU.e(195,90,TU.bt(1),.6,'p')+TU.e(105,64,TU.av(0,false),.8,'p sm')+TU.e(195,64,TU.av(1,false),.9,'p sm')},
   {k:'tu_arc2',s:()=>tuHex()+TU.e(105,90,TU.bt(0))+TU.e(195,90,TU.bt(1))+TU.e(40,40,TU.cd('🂠'),.2,'p')+TU.e(260,40,TU.cd('🂠'),.4,'p')+TU.e(40,40,TU.cd('↗️','ok'),1.5,'p')+TU.e(260,40,TU.cd('🏝️','ok'),1.7,'p')+TU.e(150,160,'⏳',.8,'p')},
-  {k:'tu_arc3',s:()=>tuHex(0,3)+TU.e(127.5,51,'<i class="tring"></i>',.2,'p')+TU.mv(105,90,127.5,51,TU.bt(0),1)+TU.e(127.5,24,TU.av(0,false),1.6,'p sm')},
+  {k:'tu_arc3',s:()=>tuHex(0,3)+TU.e(127.5,51,'<i class="turg"></i>',.2,'p')+TU.mv(105,90,127.5,51,TU.bt(0),1)+TU.e(127.5,24,TU.av(0,false),1.6,'p sm')},
   {k:'tu_arc4',s:()=>tuHex()+TU.e(127.5,64,'🏝️',.8,'p')+TU.e(127.5,38,TU.bt(0))+TU.e(127.5,13,TU.av(0,false),0,'a sm')},
   {k:'tu_arc5',d:6,s:()=>tuHex()+TU.e(172.5,64,'🏝️',0,'o','--o:2.6s')+TU.e(172.5,64,'🌊',2.7,'p')+TU.e(172.5,38,TU.bt(0))+TU.e(172.5,13,TU.av(0,false),0,'a sm')+TU.e(195,90,TU.bt(1),0,'o','--o:1.6s')+TU.mv(195,90,172.5,129,TU.bt(1),1.6,'','--op0:0')+TU.e(218,64,'🛡️',.4,'p o','--o:1.6s')+TU.e(150,160,TU.pt('💥','no'),2.7,'p')},
   {k:'tu_arc6',s:()=>tuHex(0,0)+TU.e(105,90,TU.bt(0),0,'a k2')+TU.e(195,90,TU.bt(1),0,'a k2')+TU.mv(122,90,135,90,'➡️',.3)+TU.mv(178,90,165,90,'⬅️',.3)+TU.e(150,90,'💥',1.2,'p big')},
@@ -1588,7 +1594,7 @@ TUS.chn=[
 /* 🐙 tutoriel du Mimétique : grotte sombre, halo de lampe autour de chaque plongeur */
 const tuDv=(i,dis)=>'<i class="tlamp"></i>'+TU.av(i,false)+(dis?'<small>🎭</small>':'');
 TUS.mim=[
- {k:'tu_mim1',s:()=>'<i class="tcave"></i>'+TU.e(225,55,'👆🏻',.2,'p o','--o:1.2s')+TU.e(225,55,'<i class="tring"></i>',.3,'p o','--o:1.4s')+TU.mv(70,130,225,62,tuDv(0),.9)+TU.e(150,160,TU.cd('⚓ 🪸 🌿'),2.2,'p')},
+ {k:'tu_mim1',s:()=>'<i class="tcave"></i>'+TU.e(225,55,'👆🏻',.2,'p o','--o:1.2s')+TU.e(225,55,'<i class="turg"></i>',.3,'p o','--o:1.4s')+TU.mv(70,130,225,62,tuDv(0),.9)+TU.e(150,160,TU.cd('⚓ 🪸 🌿'),2.2,'p')},
  {k:'tu_mim2',d:6,s:()=>'<i class="tcave"></i>'+TU.e(150,90,TU.dot(0),0,'a o','--o:1.5s')+TU.e(240,60,TU.dot(0),0,'a o','--o:2.6s')+TU.e(110,130,TU.dot(1))+TU.mv(50,110,150,90,tuDv(0),.2,'o','--o:1.5s')+TU.mv(150,90,240,60,tuDv(0),1.5,'','--op0:0')+TU.e(150,62,TU.pt('+1'),1.5,'p')+TU.e(240,30,TU.pt('+1'),2.6,'p')+TU.e(150,160,TU.cd('🦪 21 / 30'),2.9,'p')},
  {k:'tu_mim3',d:7,s:()=>'<i class="tcave"></i>'+TU.e(110,95,'<i class="tlamp"></i>🐙',0,'a big o','--o:1.3s')+TU.e(110,95,'<i class="tink"></i>',1.1,'p o','--o:2.2s')+TU.e(110,95,tuDv(1,1),1.4,'p o','--o:2.4s')+TU.mv(110,95,230,70,tuDv(1,1),2.4,'','--op0:0')+TU.e(230,70,TU.dot(1),0,'a o','--o:3.3s')+TU.e(150,158,TU.cd('🐙 '+esc(TU.n()[1])+' · ⚓','no'),3.5,'p')},
  {k:'tu_mim4',d:6,s:()=>'<i class="tcave"></i>'+TU.e(70,80,tuDv(0))+TU.e(110,80,tuDv(1))+TU.e(90,130,TU.cd('🙋🏻 '+esc(TU.n()[1])),.3,'p')+TU.e(235,80,'⚓',0,'a big')+TU.e(235,125,TU.cd('🐙 '+esc(TU.n()[1]),'no'),.6,'p')+TU.e(235,40,'❓🎭',1.6,'p')+TU.e(160,80,'↔️',2.2,'p')},
@@ -1667,8 +1673,8 @@ if(typeof document!='undefined')document.addEventListener('click',e=>{const t=e.
 /* ---------- styles (injectés) ---------- */
 if(typeof document!='undefined'){const c=document.createElement('style');c.id='games-css';c.textContent=`
 .gw{--gease:cubic-bezier(.22,1,.36,1)}
-.ghd{display:flex;align-items:center;gap:8px;font:600 19px Fredoka,Nunito,sans-serif;margin:8px 4px 8px;color:var(--deep)}
-.ghd .grd{white-space:nowrap;direction:ltr;unicode-bidi:isolate}.ghd .gic{font-size:26px;line-height:1}.ghd .gstop{margin-inline-start:6px;width:30px;height:30px;padding:0;border-radius:50%;font-size:13px;line-height:1;box-shadow:0 2px 0 var(--edge2);color:var(--mut)}.ghd .grd+.gstop{margin-inline-start:6px}.ghd b+.gstop{margin-inline-start:auto}.ghd .grd{margin-inline-start:auto;font:800 13px Nunito;color:var(--mut);background:var(--paper);border:2px solid var(--edge);border-radius:99px;padding:2px 10px}
+.ghd{display:flex;align-items:center;gap:8px;font:600 19px Fredoka,Nunito,Rubik,sans-serif;margin:8px 4px 8px;color:var(--deep)}
+.ghd .grd{white-space:nowrap;direction:ltr;unicode-bidi:isolate}.ghd .gic{font-size:26px;line-height:1}.ghd .gstop{margin-inline-start:6px;width:30px;height:30px;padding:0;border-radius:50%;font-size:13px;line-height:1;box-shadow:0 2px 0 var(--edge2);color:var(--mut)}.ghd .grd+.gstop{margin-inline-start:6px}.ghd b+.gstop{margin-inline-start:auto}.ghd .grd{margin-inline-start:auto;font:800 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);background:var(--paper);border:2px solid var(--edge);border-radius:99px;padding:2px 10px}
 .gsab{height:6px;border-radius:9px;background:var(--edge);overflow:hidden;margin:0 4px 10px}
 .gsab i{display:block;height:100%;background:linear-gradient(90deg,var(--ink),var(--gold));transform-origin:left;animation-name:gsab;animation-timing-function:linear;animation-fill-mode:both}
 [dir=rtl] .gsab i{transform-origin:right}
@@ -1676,13 +1682,13 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='g
 .gedit{display:block;margin:10px auto 0;padding:6px 16px;border-radius:99px;font-size:14px}
 
 .gtile.gfew:not(.sel){opacity:.55;filter:saturate(.45)}
-.gtile .gmiss{display:block;margin-top:4px;font:700 12px Nunito,sans-serif;color:var(--bad,#d9534f)}
+.gtile .gmiss{display:block;margin-top:4px;font:700 12px Nunito,Rubik,sans-serif;color:var(--bad,#d9534f)}
 div.gtile{cursor:default}
 
 .gtile.ghero{position:relative;width:100%;margin-top:12px;padding:16px 18px 14px;border-width:2.5px}
 .gtile.ghero .gi{font-size:34px}.gtile.ghero .gt b{font-size:21px}.gtile.ghero .gt .mut{font-size:14px}
-.gtile.ghero .gmain{position:absolute;top:10px;inset-inline-end:12px;font:800 11px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc-d,#c2410c);background:#ffe2c6;border-radius:99px;padding:3px 9px}
-.gsec{margin:18px 4px 8px;font:700 13px Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.gtile.ghero .gmain{position:absolute;top:10px;inset-inline-end:12px;font:800 11px Nunito,Rubik,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--acc-d,#c2410c);background:#ffe2c6;border-radius:99px;padding:3px 9px}
+.gsec{margin:18px 4px 8px;font:700 13px Nunito,Rubik,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
 .glist{display:grid;grid-template-columns:1fr;gap:8px}
 @media (min-width:720px){.glist{grid-template-columns:1fr 1fr}}
 .gtile.grw{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:3px;align-items:center;padding:10px 12px;border-radius:16px;box-shadow:0 3px 0 var(--edge2)}
@@ -1696,7 +1702,7 @@ div.gtile{cursor:default}
 .groll{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:99px;font-weight:700}
 .groll .grd6{display:inline-block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.groll:hover .grd6{transform:rotate(-12deg) scale(1.15)}
 .gmeta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin-top:4px}.gmeta .gmin{margin-top:0}
-.gfq{font:700 11.5px Nunito,sans-serif;color:var(--mut);white-space:nowrap}
+.gfq{font:700 11.5px Nunito,Rubik,sans-serif;color:var(--mut);white-space:nowrap}
 .gfq0{color:#0f8a7e}.gfqh{color:#c2410c}
 [data-theme=dark] .gfq0{color:#5fd6c6}[data-theme=dark] .gfqh{color:#ffad6b}
 .grollx{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#0b2236cc,#04101cee);backdrop-filter:blur(3px);animation:grIn .35s ease both;cursor:pointer}
@@ -1712,17 +1718,17 @@ div.gtile{cursor:default}
 @keyframes grWin{0%{transform:scale(1.14)}40%{transform:scale(1.55)}100%{transform:scale(1.35)}}
 .grtower{position:absolute;left:50%;top:50%;width:92px;height:138px;transform:translate(-50%,-25%)}.grtower svg{width:100%;height:100%;overflow:visible}
 .grres{margin:0;display:grid;justify-items:center;gap:4px;color:#fff3df;min-height:56px;text-align:center}
-.grres .mut{color:#b9d3e6;font-size:14px;opacity:0;transition:opacity .3s}.grres b{font:800 26px Nunito,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.grres .mut{color:#b9d3e6;font-size:14px;opacity:0;transition:opacity .3s}.grres b{font:800 26px Nunito,Rubik,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .grollx.fin .grres .mut,.grollx.fin .grres b{opacity:1;transform:none}
 @keyframes gsab{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .grule{font-size:14px;color:var(--txt);margin:0 0 10px;line-height:1.45;background:var(--paper);border:2px solid var(--edge);border-radius:16px;padding:9px 12px;opacity:.95}.card .grule{border:0;padding:0;background:none;color:var(--mut)}
 .gw .card{margin-top:0}
-.gpre{font:700 13px Nunito;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0}
-.gq{font:600 22px/1.3 Fredoka,Nunito,sans-serif;text-align:center;margin:4px 0 14px;color:var(--txt)}
+.gpre{font:700 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0}
+.gq{font:600 22px/1.3 Fredoka,Nunito,Rubik,sans-serif;text-align:center;margin:4px 0 14px;color:var(--txt)}
 .gseed{font-size:30px;color:var(--deep)}
-.gq2{font:700 15px Nunito;color:var(--mut);margin:16px 0 8px;text-align:center}
+.gq2{font:700 15px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);margin:16px 0 8px;text-align:center}
 .gpk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.gpk>button{flex:1 1 42%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;min-width:0;font-size:16px}
+.gpk>button{flex:1 1 42%;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 10px;min-width:0;font-size:16px;overflow-wrap:anywhere}:lang(de) .gpk>button{hyphens:auto}
 .gpk>button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* la barre de réactions garde le comportement de l'Expédition (charge .chg/.rdy pendant l'appui long) */
 .gw button:not(.reacts>button){transition:transform .15s var(--gease),box-shadow .15s,background .2s,border-color .2s}
@@ -1734,26 +1740,26 @@ div.gtile{cursor:default}
 .gbig{font-size:46px;line-height:1.1;display:block}
 .gfloat{animation:gin .34s ease both,gfl 4s ease-in-out .4s infinite}
 @keyframes gfl{50%{transform:translateY(-5px) rotate(-4deg)}}
-.gbottle{background:linear-gradient(180deg,#eefcff,#d3f1f5);border:2px solid #b5e3ea;border-radius:18px;padding:16px;font:600 18px/1.4 Nunito;color:#0e4652;text-align:center;overflow-wrap:anywhere}
+.gbottle{background:linear-gradient(180deg,#eefcff,#d3f1f5);border:2px solid #b5e3ea;border-radius:18px;padding:16px;font:600 18px/1.4 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:#0e4652;text-align:center;overflow-wrap:anywhere}
 .gbottle.sm{font-size:16px;padding:12px}
-.gnote{font:700 15px Nunito;color:var(--deep);margin:12px 0 0;text-align:center}
-.gby2{font:600 20px Fredoka,Nunito;margin:12px 0 8px;text-align:center}
+.gnote{font:700 15px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--deep);margin:12px 0 0;text-align:center}
+.gby2{font:600 20px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:12px 0 8px;text-align:center}
 .gvl,.gdv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
-.gchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--paper2);border:2px solid var(--edge);font:700 13px Nunito;max-width:100%;overflow-wrap:anywhere}
+.gchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--paper2);border:2px solid var(--edge);font:700 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;max-width:100%;overflow-wrap:anywhere}
 .gchip.ok{border-color:var(--ink);background:#dff5ec}
 .gchip.me{outline:2px solid var(--acc);outline-offset:1px}
 .gchip.up{opacity:.75}
-.gtag{display:inline-block;font:800 12px Nunito;padding:2px 9px;border-radius:99px;background:#dff5ec;color:var(--ink)}
+.gtag{display:inline-block;font:800 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;padding:2px 9px;border-radius:99px;background:#dff5ec;color:var(--ink)}
 .gtag.f,.gtag.no{background:#ffe6d2;color:var(--acc-d)}
 .gwr{display:flex;gap:8px;align-items:stretch;margin-bottom:10px}
 .gwr textarea{min-height:64px;flex:1}
 .gtf{flex:none;width:92px;font-size:13px;padding:6px;background:#dff5ec;border-color:#8fd8bd;color:var(--ink)}
 .gtf.f{background:#ffe6d2;border-color:#f3b88c;color:var(--acc-d)}
-.gres{margin:6px 0 14px}.gres p{margin:8px 0 0;text-align:center;font:700 14px Nunito}
+.gres{margin:6px 0 14px}.gres p{margin:8px 0 0;text-align:center;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .gduo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0;text-align:center}
-.gduo>div{background:var(--paper2);border-radius:16px;padding:12px 8px;overflow-wrap:anywhere;font:600 15px/1.5 Nunito}
+.gduo>div{background:var(--paper2);border-radius:16px;padding:12px 8px;overflow-wrap:anywhere;font:600 15px/1.5 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .gduo b{font-size:18px}
-.gbr{display:grid;grid-template-columns:minmax(0,9em) 1fr 2em;align-items:center;gap:8px;margin:7px 0;font:700 14px Nunito}
+.gbr{display:grid;grid-template-columns:minmax(0,9em) 1fr 2em;align-items:center;gap:8px;margin:7px 0;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .gbr .gnm{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .gbt{height:12px;border-radius:9px;background:var(--paper2);overflow:hidden}
 .gbar{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc2),var(--acc));transform-origin:left;animation:gbar .4s var(--gease,ease) both}
@@ -1765,20 +1771,20 @@ div.gtile{cursor:default}
 .gport{padding:10px 12px;border-radius:14px;background:var(--paper2);margin:8px 0}
 .gport b{display:flex;align-items:center;gap:6px}.gport ul{margin:6px 0 0;padding-inline-start:20px;font-size:14px}.gport p{margin:4px 0 0}
 .grow2{display:flex;gap:8px}.gduo .dot{margin-inline-end:6px;vertical-align:middle}.grow2 input{flex:1;min-width:0}.grow2 .pri{font-size:16px;padding:10px 14px}
-.gword{font:600 24px Fredoka,Nunito;color:var(--ink);text-align:center;margin:6px 0}
+.gword{font:600 24px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--ink);text-align:center;margin:6px 0}
 .ggr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:var(--paper2);margin:8px 0}
-.ggr>b{font:600 18px Fredoka,Nunito;overflow-wrap:anywhere}.ggr>span{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+.ggr>b{font:600 18px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;overflow-wrap:anywhere}.ggr>span{display:flex;flex-wrap:wrap;gap:4px;flex:1}
 .ggr.hit{background:#dff5ec;border:2px solid #8fd8bd}
-.ggr .gpt,.grow .gpt{font:800 15px Nunito;font-style:normal;color:var(--ink)}
-.gbig2{font:600 22px Fredoka,Nunito;text-align:center;margin:12px 0 0;color:var(--mut)}.gbig2.ok{color:var(--ink)}
-.gconn{text-align:center;margin-top:8px}.gcv{font:600 34px Fredoka,Nunito;color:var(--ink)}.gconn .gbt{height:14px;margin:8px 0}
+.ggr .gpt,.grow .gpt{font:800 15px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;font-style:normal;color:var(--ink)}
+.gbig2{font:600 22px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;text-align:center;margin:12px 0 0;color:var(--mut)}.gbig2.ok{color:var(--ink)}
+.gconn{text-align:center;margin-top:8px}.gcv{font:600 34px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--ink)}.gconn .gbt{height:14px;margin:8px 0}
 .gab{display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.gopt{font:600 18px/1.3 Fredoka,Nunito;padding:16px 14px;white-space:normal;overflow-wrap:anywhere}
-.gor{font:800 12px Nunito;color:var(--mut);text-transform:uppercase}
+.gopt{font:600 18px/1.3 Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;padding:16px 14px;white-space:normal;overflow-wrap:anywhere}
+.gor{font:800 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);text-transform:uppercase}
 .gcamps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gcamp{background:var(--paper2);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:0;border:2px solid transparent}
 .gcamp.maj{border-color:var(--gold)}
-.gopt2{font:600 16px/1.3 Fredoka,Nunito;margin:0 0 4px;overflow-wrap:anywhere}
+.gopt2{font:600 16px/1.3 Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:0 0 4px;overflow-wrap:anywhere}
 .gsc{display:flex;flex-direction:column;gap:6px}
 .gsc+*{margin-top:18px}.cqendl:empty{display:none}.cqendl>.cqres{margin:0}
 .mkadd{display:inline-block;margin-top:4px;color:var(--ok,#2fa894)}.mkadd.neg{color:var(--bad)}
@@ -1788,22 +1794,22 @@ div.gtile{cursor:default}
 [data-theme=dark] .gmdp{--gmdp:#173a4f;--gmdps:#2f6488;--gmdpt:#cfe8f0}.grow .gnm{flex:1;min-width:0;overflow-wrap:anywhere}.grow .gpt{font-size:18px}
 .gbtns{display:flex;flex-direction:column;gap:10px;margin:6px 0}
 .gtiles .ggt .gtags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
-.gtags i{font:800 11px Nunito;font-style:normal;padding:1px 8px;border-radius:99px;background:#e3f6f4;color:var(--deep)}
+.gtags i{font:800 11px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;font-style:normal;padding:1px 8px;border-radius:99px;background:#e3f6f4;color:var(--deep)}
 .gtags i.gtg-chance{background:#fde9cc;color:#9a5410}.gtags i.gtg-skill{background:#e3e7fb;color:#3d4c9a}
 .gtile:disabled{opacity:.5}
 .gbag{margin-top:14px;padding:10px;border-radius:14px;background:var(--paper2)}
 .gbag>div{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:6px 0}
-.gpl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 11px Nunito;font-style:normal;color:#5a4a3a;background:radial-gradient(circle at 35% 30%,#fff,#f1e8dc 60%,#d8c8b4)}
+.gpl{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:800 11px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;font-style:normal;color:#5a4a3a;background:radial-gradient(circle at 35% 30%,#fff,#f1e8dc 60%,#d8c8b4)}
 .gpl.v3{background:radial-gradient(circle at 35% 30%,#fff,#d9f0ff 60%,#9cc6e6)}.gpl.v5{background:radial-gradient(circle at 35% 30%,#fff,#ffe1f0 60%,#e9a3c6)}.gpl.v8{background:radial-gradient(circle at 35% 30%,#fff7d0,#f6cf52 60%,#c99a1c);color:#5b4200}
 .gpl.big{width:64px;height:64px;font-size:26px;box-shadow:0 6px 18px #0002}
 .gjl,.gsh{font-style:normal;font-size:18px;line-height:24px}
-.grisk{margin:0;font:800 13px Nunito;color:var(--mut)}.grisk.hot{color:var(--bad)}
-.gev{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 10px;font:600 17px Fredoka,Nunito}
+.grisk{margin:0;font:800 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}.grisk.hot{color:var(--bad)}
+.gev{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 10px;font:600 17px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .gev.shk b{color:var(--bad)}.gev.dead .gbig{animation:gshk .4s ease 2}
 @keyframes gshk{25%{transform:translateX(-6px) rotate(-6deg)}75%{transform:translateX(6px) rotate(6deg)}}
 .gdec{font-size:18px!important;padding:14px!important}
-.gfil{font:700 16px Nunito;margin:12px 0 8px}.gfil b{font-size:22px;color:var(--ink)}
-.gcof{font:700 14px Nunito;margin:10px 0 0}
+.gfil{font:700 16px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:12px 0 8px}.gfil b{font-size:22px;color:var(--ink)}
+.gcof{font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:10px 0 0}
 .gwrx{margin:4px 0 6px}.gwrx .reacts{margin-top:10px}
 [data-rxp]{position:relative}.grxf{position:absolute;top:-14px;inset-inline-end:-4px;font-size:18px;line-height:1;pointer-events:none;animation:grxF 2.6s ease both}
 @keyframes grxF{0%{opacity:0;transform:translateY(6px) scale(.5)}12%{opacity:1;transform:none}80%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-10px)}}
@@ -1822,24 +1828,24 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 @keyframes gstep{from{opacity:.55}}
 /* 🏝️ Archipel */
 .arcsc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px}.arcsc .gchip b{font-size:14px}.arcsc .gchip i{font-style:normal;font-size:12px}
-.arcst{font:700 14px Nunito;color:var(--mut);margin:0 0 4px;text-align:center}.arcst b{color:var(--deep)}.arcst .arccx{color:var(--bad)}
-.arcmy{font:700 15px Nunito;margin:6px 0 0;text-align:center;min-height:1.4em}.arclg{font-size:12px;text-align:center;margin:4px 0 0}
+.arcst{font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);margin:0 0 4px;text-align:center}.arcst b{color:var(--deep)}.arcst .arccx{color:var(--bad)}
+.arcmy{font:700 15px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:6px 0 0;text-align:center;min-height:1.4em}.arclg{font-size:12px;text-align:center;margin:4px 0 0}
 .arcb{display:block;width:100%;max-width:500px;margin:2px auto 0;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:visible}
 .arcb .h{stroke:var(--paper);stroke-width:.9;stroke-linejoin:round}
 .arcb .r0{fill:#3f9fb2}.arcb .r1{fill:#62b7c5}.arcb .r2{fill:#8fcfd7}.arcb .r3{fill:#b9e4e8}
 .arcb .dead{fill:var(--paper);fill-opacity:.12;stroke:var(--mut);stroke-opacity:.55;stroke-width:.6;stroke-dasharray:1.6 1.4}.arcb .gl.sm{font-size:3.8px}
 .arcb .sink{opacity:0;animation:arcsink 1.2s ease both}@keyframes arcsink{from{opacity:1}}
 .arcb text{text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.arcb .v{font:800 3.4px Nunito,sans-serif;fill:#fff;opacity:.75}
+.arcb .v{font:800 3.4px Nunito,Rubik,sans-serif;fill:#fff;opacity:.75}
 .arcb .isl{stroke:#fff;stroke-width:1;stroke-linejoin:round}
-.arcb .iv{font:900 3.5px Nunito,sans-serif;fill:#fff;paint-order:stroke;stroke:#0005;stroke-width:.6}
+.arcb .iv{font:900 3.5px Nunito,Rubik,sans-serif;fill:#fff;paint-order:stroke;stroke:#0005;stroke-width:.6}
 .arcb .rk circle{fill:#56656c;stroke:#2f3b40;stroke-width:.5}.arcb .mf{opacity:.85}
-.arcb .bt circle{stroke:#fff;stroke-width:1}.arcb .bt text{font:900 3.4px Nunito,sans-serif;fill:#fff}
+.arcb .bt circle{stroke:#fff;stroke-width:1}.arcb .bt text{font:900 3.4px Nunito,Rubik,sans-serif;fill:#fff}
 .arcb .bt.me circle{stroke:var(--txt);stroke-width:1.1}.arcb .bt0{stroke:#fff;stroke-width:1;opacity:.95}
 .arcb .tg{fill:transparent;stroke:var(--acc);stroke-width:1;stroke-dasharray:2.2 1.6;cursor:pointer;transition:fill .15s}
 .arcb .tg:hover{fill:#ff8a3d22}.arcb .tg.on{fill:#ff8a3d40;stroke-dasharray:none;stroke-width:1.5}
 .arcb .gl{font-size:4.6px;opacity:.8}.arcb .gl.on{opacity:1}
-.arcb .cx{font:900 5px Nunito,sans-serif;fill:var(--bad);opacity:.9;transform-box:fill-box;transform-origin:center;animation:arcpop .4s var(--gease) .5s both}
+.arcb .cx{font:900 5px Nunito,Rubik,sans-serif;fill:var(--bad);opacity:.9;transform-box:fill-box;transform-origin:center;animation:arcpop .4s var(--gease) .5s both}
 .arcb .mv{animation:arcmv .75s var(--gease) both}@keyframes arcmv{from{transform:translate(var(--dx),var(--dy))}}
 .arcb .pop{transform-box:fill-box;transform-origin:center;animation:arcpop .45s var(--gease) .45s both}@keyframes arcpop{from{transform:scale(.3);opacity:0}}
 .arcb .gone{opacity:0;transform-box:fill-box;transform-origin:center;animation:arcgone 1s ease .35s both}@keyframes arcgone{from{opacity:1;transform:none}to{opacity:0;transform:scale(.5)}}
@@ -1849,34 +1855,34 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 [data-theme=dark] .arcb .tg.on{fill:#ff8a3d55}
 /* 🎭 Les Masques */
 .mksh{display:inline-block;margin-inline-start:4px;padding:0 5px;border-radius:9px;font-size:.82em;background:color-mix(in srgb,var(--bad) 16%,transparent);white-space:nowrap}.mkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}.mkto{font-weight:600}.mkch.sm{margin:0;gap:6px}.mkch.sm .gdec{padding:8px 12px;font-size:14px;min-width:0}.mkshd{font-size:13px;margin-top:8px}.gties{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.gtie{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:14px;background:var(--paper2)}.gtx{min-width:0;padding:2px 8px;font-size:12px}.gtiep{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.gtiep button{min-width:0;padding:6px 12px}.gtiep button.sel{box-shadow:inset 0 0 0 2px var(--acc)}
-.mkhd{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin:0 0 10px;font:700 14px Nunito;color:var(--mut)}
+.mkhd{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center;margin:0 0 10px;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}
 .mkme,.mkvs{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--paper2);border:2px solid var(--edge)}
 .mkvs{border-color:var(--acc2);flex-wrap:wrap;justify-content:center;border-radius:18px}.mkhd .mke{font-size:20px;line-height:1}.mkm{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:var(--txt)}
-.mktip{font:700 14px Nunito;color:var(--deep);margin:0 0 8px;text-align:center}
+.mktip{font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--deep);margin:0 0 8px;text-align:center}
 .g-msk textarea{width:100%;box-sizing:border-box;min-height:76px}
 .gbtns2{display:flex;gap:8px;margin-top:8px}.gbtns2 button{flex:1}
-.mkbub{position:relative;text-align:start;background:var(--paper2);border:2px solid var(--edge);border-radius:18px 18px 18px 6px;padding:10px 14px 10px 46px;margin:8px 0;font:600 16px/1.4 Nunito;overflow-wrap:anywhere;min-height:24px}
+.mkbub{position:relative;text-align:start;background:var(--paper2);border:2px solid var(--edge);border-radius:18px 18px 18px 6px;padding:10px 14px 10px 46px;margin:8px 0;font:600 16px/1.4 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;overflow-wrap:anywhere;min-height:24px}
 [dir=rtl] .mkbub{padding:10px 46px 10px 14px;border-radius:18px 18px 6px 18px}
 .mkbub.mine{padding:12px 14px;border-radius:18px 18px 6px 18px;border-color:var(--acc2);text-align:center}
 .mkfrom{position:absolute;inset-inline-start:10px;top:8px;font-size:24px;line-height:1}
 .mked{margin-top:10px;font-size:14px;padding:6px 14px}
 .mkch{margin-top:14px}.mkch>button{flex:1 1 40%}
-.mkres p{margin:4px 0;font:700 16px Nunito}.mknet{color:var(--ink)}
+.mkres p{margin:4px 0;font:700 16px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}.mknet{color:var(--ink)}
 .mkv{margin:8px 0;padding:8px 12px;border-radius:14px;border:2px solid var(--edge);background:var(--paper);text-align:start}
-.mkv p{font:600 15px/1.4 Nunito;margin:2px 0}.mkv .mkvh{font:700 14px Nunito;color:var(--mut);margin-bottom:2px}.mkv .mkvn{font-size:17px}
+.mkv p{font:600 15px/1.4 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:2px 0}.mkv .mkvh{font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);margin-bottom:2px}.mkv .mkvn{font-size:17px}
 .mkv.pp{border-color:#5cc39c;background:#eefaf4}.mkv.pg{border-color:#ee9a8e;background:#fff1ee}.mkv.gp{border-color:#f2c46a;background:#fff8e6}.mkv.t{border-style:dashed}
-.mkres p.mkvx{font:600 13px/1.4 Nunito;color:var(--mut)}.mkres .mkfm{font:600 15px Nunito}.mkres .mkshk{font:600 14px/1.4 Nunito;color:var(--bad)}
-.mkf{white-space:nowrap;unicode-bidi:isolate}.mkfin .mkfx{font:600 14px Nunito;color:var(--bad)}.mkcalc{font:600 15px/1.6 Nunito;margin:4px 0}.mkbt.ok{color:var(--ink)}
+.mkres p.mkvx{font:600 13px/1.4 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}.mkres .mkfm{font:600 15px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}.mkres .mkshk{font:600 14px/1.4 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--bad)}
+.mkf{white-space:nowrap;unicode-bidi:isolate}.mkfin .mkfx{font:600 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--bad)}.mkcalc{font:600 15px/1.6 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:4px 0}.mkbt.ok{color:var(--ink)}
 [data-theme=dark] .mkv.pp{background:#123d33;border-color:#2c7a62}[data-theme=dark] .mkv.pg{background:#43231d;border-color:#9a4a3c}[data-theme=dark] .mkv.gp{background:#3e321a;border-color:#8a6a2a}
 .mksea{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0;padding:6px;border-radius:14px;background:var(--paper2)}
-.mkc{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font:700 14px Nunito;background:var(--paper);border:2px solid var(--edge)}
+.mkc{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;background:var(--paper);border:2px solid var(--edge)}
 .mkc.p{border-color:#8fd8bd}.mkc.g{border-color:#f3b88c}.mkc.me{outline:2px solid var(--acc);outline-offset:1px}.mkc b{font-size:13px}
-.mkfin{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:600 19px Fredoka,Nunito}.mkfin p{margin:0;font:600 15px/1.4 Nunito}
+.mkfin{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:600 19px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}.mkfin p{margin:0;font:600 15px/1.4 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .mkcst{display:block;width:100%;max-width:300px;margin:4px auto 0;overflow:visible}
 .mkcst line{stroke-width:2.2;stroke-linecap:round}.mkcst .pp{stroke:var(--ink)}.mkcst .gg{stroke:var(--mut);stroke-dasharray:3 4;opacity:.6}.mkcst .tr{stroke:var(--bad)}
-.mkcst circle{stroke:var(--paper);stroke-width:2.5}.mkcst .mkn{font:800 10px Nunito,sans-serif;fill:var(--txt);text-anchor:middle;dominant-baseline:central}
+.mkcst circle{stroke:var(--paper);stroke-width:2.5}.mkcst .mkn{font:800 10px Nunito,Rubik,sans-serif;fill:var(--txt);text-anchor:middle;dominant-baseline:central}
 .mkl{animation:fi .5s ease both}
-.mktr p{margin:4px 0;font:600 14px Nunito;text-align:center}
+.mktr p{margin:4px 0;font:600 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;text-align:center}
 [data-theme=dark] .mkc.p{border-color:#2c7a62}[data-theme=dark] .mkc.g{border-color:#7a4a2a}
 /* 📖 tutoriels animés */
 .gtu .tuh{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;margin-bottom:10px}.gtu .tuh span{font-size:26px}
@@ -1898,10 +1904,10 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 .gtu .row{display:flex;gap:10px;justify-content:center}.gtu .row button{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline:10px}
 .te{position:absolute;width:0;height:0}.te>span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;gap:1px;font-size:22px;line-height:1;white-space:nowrap}
 .te.big>span{font-size:36px}.te.sm>span{font-size:15px}
-.tav{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-size:15px;box-shadow:0 2px 0 #0002}
+.tav{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--c) 72%,#1b2340);color:#fff;font-size:15px;box-shadow:0 2px 0 #0002}
 .te.sm .tav{width:22px;height:22px;font-size:12px}
 .tnm{font-size:11px;font-weight:600;color:var(--mut)}
-.tpt{display:inline-block;padding:2px 8px;border-radius:10px;background:var(--ok,#2fa894);color:#fff;font-size:14px}.tpt.no{background:var(--bad)}
+.tpt{display:inline-block;padding:2px 8px;border-radius:10px;background:#1f8573;color:#fff;font-size:14px}.tpt.no{background:var(--bad)}
 .tcd{display:inline-block;padding:5px 9px;border-radius:10px;background:var(--paper);box-shadow:0 0 0 1.5px var(--edge),0 3px 0 var(--edge);font-style:normal;font-size:15px;color:var(--txt)}
 .tcd.big{font-size:30px;padding:8px 14px}.tcd.ok{box-shadow:0 0 0 2px var(--ok,#2fa894),0 3px 0 var(--edge)}.tcd.no{box-shadow:0 0 0 2px var(--bad),0 3px 0 var(--edge)}
 .te sub{font-size:11px;font-weight:700}
@@ -1909,7 +1915,7 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 .tdot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--paper)}
 .tbeam{display:block;width:170px;height:34px;transform-origin:0 50%;margin-left:170px;background:linear-gradient(90deg,#ffe9a8cc,#ffe9a800);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%)}
 .tbeam.sm{width:165px;margin-left:165px;transform:rotate(19deg)}
-.tring{display:block;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 3px var(--acc)}
+.turg{display:block;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 3px var(--acc)}
 .tsea{position:absolute;inset:38px 0 0;background:linear-gradient(180deg,#5fb7d433,#1f5f8a55)}
 .tub{position:absolute;inset:0;width:100%;height:100%}.tub polygon{fill:#7ec4d955;stroke:var(--edge);stroke-width:1.5}.tub .c0{fill:#7ec4d999}.tub .thl{stroke:var(--acc);stroke-width:2.5}
 .tub .tdead{animation:tuDead .6s 2.2s both}
@@ -1927,19 +1933,19 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 @media (prefers-reduced-motion:reduce){.te,.te>span,.tub .tdead{animation:none!important}.te.o{display:none}.te.m{transform:none}}
 
 /* 🧭 La Chaîne des Phares */
-.chhd{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin:0 0 12px;font:700 14px Nunito}
+.chhd{display:flex;flex-wrap:wrap;gap:6px 8px;justify-content:center;margin:0 0 12px;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .chrole,.chsk,.chir{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;background:var(--paper2);border:2px solid var(--edge);white-space:nowrap}
 .chrole.n{border-color:var(--bad)}.chir{border-style:dashed}
 .chrt{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 4px;margin:6px 0 12px}
-.chn{position:relative;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:14px;background:var(--paper2);border:2px solid var(--edge);font:700 14px Nunito;max-width:100%}
+.chn{position:relative;display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:14px;background:var(--paper2);border:2px solid var(--edge);font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;max-width:100%}
 .chn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}.chn.me{border-color:var(--acc2)}
 .chn.on::after{content:'';position:absolute;inset:-5px;border-radius:18px;border:2px solid var(--acc);animation:chPulse 1.4s ease-in-out infinite;pointer-events:none}
 @keyframes chPulse{0%,100%{opacity:.25;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
 .charr{font-style:normal;color:var(--mut);font-size:13px}[dir=rtl] .charr{display:inline-block;transform:scaleX(-1)}
 .chk{display:inline-flex;align-items:center;gap:2px}.chk i{font-style:normal;color:var(--mut)}
 .chc{display:inline-block;line-height:1;font-size:18px;padding:2px 3px;border-radius:8px}.chc.big{font-size:30px;vertical-align:middle}
-.chc.x{background:color-mix(in srgb,var(--bad) 22%,transparent);box-shadow:inset 0 0 0 2px var(--bad)}.chc.q{font:800 14px Nunito;color:var(--mut)}
-.chtip{font:700 14px Nunito;color:var(--bad);margin:0 0 8px}
+.chc.x{background:color-mix(in srgb,var(--bad) 22%,transparent);box-shadow:inset 0 0 0 2px var(--bad)}.chc.q{font:800 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}
+.chtip{font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--bad);margin:0 0 8px}
 .chpk{margin:8px 0 10px}.gw .chpk>button.chb{flex:1 1 20%;font-size:28px;padding:10px 4px}
 .chres{margin:4px 0 6px}.chsea{position:relative;height:56px;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,transparent 58%,rgba(64,160,205,.35) 58%,rgba(40,110,160,.45))}
 .chship{position:absolute;left:50%;top:6px;font-size:38px;line-height:1;margin-left:-19px}
@@ -1949,15 +1955,15 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 .chboom{position:absolute;left:50%;top:4px;margin-left:-20px;font-size:34px;line-height:1;animation:chBoom .45s var(--gease,ease) 1.1s both}@keyframes chBoom{from{transform:scale(.2);opacity:0}}
 .chres.shk .chsea{animation:chShk .5s ease 1s both}@keyframes chShk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .chno{margin-top:10px}.chlv{font-size:13px;margin-top:6px}
-.chlog{margin-top:14px;text-align:start;font-size:13px}.chlog summary{cursor:pointer;font:700 14px Nunito;color:var(--mut)}
+.chlog{margin-top:14px;text-align:start;font-size:13px}.chlog summary{cursor:pointer;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}
 .chlr{padding:5px 0;border-top:1px dashed var(--edge);overflow-wrap:anywhere;line-height:1.7}.chlr .chc{font-size:15px}
 .chend{text-align:start}.chend .gbig2{text-align:center}
 @media (prefers-reduced-motion:reduce){.chn.on::after,.chship,.chres.shk .chsea,.chboom{animation:none!important}.chship.ko{transform:translateY(30px) rotate(28deg);opacity:.35}}
 
 /* 🐙 Le Mimétique */
 .mim .chrole.n{border-color:#8c5cf2}
-.mihd{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px;font:700 14px Nunito}
-.michip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:var(--paper2);border:2px solid var(--edge);white-space:nowrap;font:700 14px Nunito;font-variant-numeric:tabular-nums}
+.mihd{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 10px;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
+.michip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;background:var(--paper2);border:2px solid var(--edge);white-space:nowrap;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;font-variant-numeric:tabular-nums}
 .michip.low{border-color:var(--bad);color:var(--bad)}.mith.hot{border-color:#8c5cf2}
 .micv{position:relative;margin:0 -4px;border-radius:18px;overflow:hidden;background:#03101a;box-shadow:inset 0 0 0 2px var(--edge)}
 .micanvas{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}
@@ -1968,13 +1974,13 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 [dir=rtl] .mimk::before{transform-origin:right}.mimk.on{border-color:#8c5cf2;color:#6a3fd0}
 .mipk{margin-top:8px}.mipk .gpk>button{flex:1 1 30%;padding:8px;font-size:14px}
 .mifd{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;text-align:start}
-.mifd li{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;background:var(--paper2);font:600 13px Nunito;min-width:0}
+.mifd li{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:12px;background:var(--paper2);font:600 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;min-width:0}
 .mifd li>i{font-style:normal}.mifd li span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .mifd li.st{background:color-mix(in srgb,#8c5cf2 14%,var(--paper2))}.mist{color:#8c5cf2}
 .chlog.mild .mifd{margin-top:6px}
-.minet{font:700 16px Nunito;margin:10px 0 2px}.mivn{text-align:center;font-size:13px;margin:8px 0 0}
+.minet{font:700 16px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:10px 0 2px}.mivn{text-align:center;font-size:13px;margin:8px 0 0}
 .mirev{position:relative;width:96px;height:96px;margin:6px auto 0}
-.mirav{position:absolute;inset:12px;display:grid;place-items:center;border-radius:50%;background:var(--c);color:#fff;font:800 32px Nunito;box-shadow:0 0 0 4px var(--paper),0 6px 18px #0003;animation:miIn .5s var(--gease) both}
+.mirav{position:absolute;inset:12px;display:grid;place-items:center;border-radius:50%;background:var(--c);color:#fff;font:800 32px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;box-shadow:0 0 0 4px var(--paper),0 6px 18px #0003;animation:miIn .5s var(--gease) both}
 .miric{position:absolute;right:-6px;bottom:-4px;font-size:40px;line-height:1;animation:miPop .5s var(--gease) .6s both}[dir=rtl] .miric{right:auto;left:-6px}
 .mirev.shk .mirav{animation:miIn .5s var(--gease) both,gshk .4s ease 1.1s 2}
 @keyframes miIn{from{opacity:0;transform:scale(.6)}}@keyframes miPop{from{opacity:0;transform:scale(.2) rotate(-30deg)}}
@@ -1992,33 +1998,33 @@ section>.gw.gnx{animation:none}.gw.gnx>.card{animation:gstep .28s var(--gease) b
 .prbk.big{width:34px;height:34px}.prbk.sm{width:12px;height:12px;animation:none}
 @keyframes prBk{0%{transform:scale(.3);filter:brightness(3)}60%{transform:scale(1.15)}100%{transform:none}}
 .prmy{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;margin:0 auto;border-radius:99px;background:var(--paper2);border:2px solid var(--edge);text-align:start;max-width:100%}
-.prmy small{display:block;font:800 11px Nunito;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-.prmy b{display:block;font:600 22px/1.15 Fredoka,Nunito,sans-serif;color:var(--deep);overflow-wrap:anywhere}
+.prmy small{display:block;font:800 11px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.prmy b{display:block;font:600 22px/1.15 Fredoka,Nunito,Rubik,sans-serif;color:var(--deep);overflow-wrap:anywhere}
 .prcf{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 4px}
-.prch{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 12px;border-radius:14px;background:var(--paper2);border:2px solid var(--edge);font:700 14px/1.25 Nunito;color:var(--txt);max-width:100%;min-width:0;overflow-wrap:anywhere;text-align:start;box-shadow:none}
+.prch{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 12px;border-radius:14px;background:var(--paper2);border:2px solid var(--edge);font:700 14px/1.25 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--txt);max-width:100%;min-width:0;overflow-wrap:anywhere;text-align:start;box-shadow:none}
 button.prch{cursor:pointer;width:auto}button.prch:hover{border-color:var(--edge2)}
 .prch.tru{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--paper2));box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
 .prch.dv{border-color:#3a4256;background:color-mix(in srgb,#1d2230 14%,var(--paper2))}
-.prch.off{opacity:.55}.prch em{font:800 11px Nunito;font-style:normal;color:var(--mut)}
-.prdvp{margin:10px 0 2px;font:700 14px Nunito;color:var(--mut);text-align:center}.prdvp.hot{color:var(--deep)}
+.prch.off{opacity:.55}.prch em{font:800 11px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;font-style:normal;color:var(--mut)}
+.prdvp{margin:10px 0 2px;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);text-align:center}.prdvp.hot{color:var(--deep)}
 .prwt{margin-top:6px}
 .prq{margin-top:14px}
 .prtr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
 .prtr button{font-size:32px;line-height:1;padding:12px 0;border-radius:16px;box-shadow:none;min-width:0}
 .prtr button.sel{outline:3px solid var(--acc);outline-offset:1px;transform:scale(1.05)}
 .prnk{margin-top:14px;text-align:start}
-.prnkh{font:800 12px Nunito;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}.prrd{margin-top:16px;text-align:center}
+.prnkh{font:800 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}.prrd{margin-top:16px;text-align:center}
 .prnr{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:12px;background:var(--paper2);margin:4px 0}
-.prti{flex:none;font:800 12px Nunito;color:var(--mut);padding-top:5px}
+.prti{flex:none;font:800 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);padding-top:5px}
 .prgs{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .prg{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;padding:2px 9px 2px 4px;border-radius:99px;background:var(--paper);border:2px solid transparent;max-width:100%;min-width:0}
 .prg i{font-style:normal;font-size:20px;line-height:1.2}
-.prg small{display:inline-flex;align-items:center;gap:3px;font:700 12px Nunito;color:var(--mut);overflow-wrap:anywhere}
+.prg small{display:inline-flex;align-items:center;gap:3px;font:700 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);overflow-wrap:anywhere}
 .prg.two{border-color:color-mix(in srgb,var(--acc2) 55%,transparent)}
 .prg.ec{border-color:#2fa894;background:#dff5ec}.prg.st{border-color:#3a4256;background:color-mix(in srgb,#1d2230 12%,var(--paper))}
 .prg small.pk{color:var(--txt)}.prst{font-size:14px}
 .prout{text-align:center}
-.prend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-radius:12px;background:var(--paper2);margin:6px 0;font:600 14px Nunito}.prend .prres{margin-inline-start:auto}
+.prend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-radius:12px;background:var(--paper2);margin:6px 0;font:600 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}.prend .prres{margin-inline-start:auto}
 .te .prp{display:inline-block;width:24px;height:24px}.te .prbk{width:20px;height:20px}.te .prbk.big{width:30px;height:30px}
 [data-theme=dark] .prmy b{color:#eaf7f9}[data-theme=dark] .prch.dv{border-color:#8a96b4;background:#0d1626}
 [data-theme=dark] .prg.ec{background:#123d33;border-color:#2c7a62}[data-theme=dark] .prg.st{background:#0d1626;border-color:#8a96b4}
@@ -2033,11 +2039,11 @@ button.prch{cursor:pointer;width:auto}button.prch:hover{border-color:var(--edge2
 .gidd{margin:8px 0 0;font-size:12px;color:var(--mut);line-height:1.4}
 /* 👀 spectateurs */
 .wtb.on{border-color:var(--acc)}.gspc0 .gwb{margin-inline-start:6px;padding:3px 10px;font-size:13px;border-radius:99px;vertical-align:middle}.gspc0 .gxsv{white-space:nowrap}.gsc .gxo{opacity:.6}
-.gspc0{font-size:13px;color:var(--mut);margin:0 0 10px;padding:6px 11px;border-inline-start:3px solid var(--acc);border-radius:4px 12px 12px 4px;background:color-mix(in srgb,var(--acc) 8%,transparent);line-height:1.4}
+.gspc0{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;font-size:13px;font-weight:700;color:var(--txt);margin:0 0 10px;padding:6px 8px 6px 14px;padding-inline:14px 8px;border:2px solid var(--line,var(--edge));border-radius:18px;background:var(--paper);line-height:1.4}.gspwt{margin:0;font-weight:700;font-size:15px}
 .gw.gspc .card :is(textarea,input,#gsend,.gedit,.grow2,.gwr,.gidea,.gpk,.chno,.gab,.tpbt,.gbtns2,.mipk){display:none!important}
 .gw.gspc .card button:not(.gtutb){pointer-events:none}
 .gw.gspc .card .gpk button:not(.sel),.gw.gspc .card [data-tp]{opacity:.55}
-.gspb2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;font-size:13px;color:var(--mut)}
+.gspb2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:fit-content;max-width:100%;margin-top:12px;padding:4px 12px;border:2px solid var(--line,var(--edge));border-radius:18px;background:var(--paper);font-size:13px;font-weight:700;color:var(--txt)}
 .gspi{font-size:15px}.gspn{display:inline-flex;align-items:center;gap:5px}.gspn i{font-style:normal}
 .gspw{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--edge)}
 .gspt.sel{background:color-mix(in srgb,var(--acc) 14%,var(--paper));border-color:var(--acc)}
@@ -2093,52 +2099,52 @@ button.prch{cursor:pointer;width:auto}button.prch:hover{border-color:var(--edge2
 .cqlot{display:inline-flex;flex-wrap:wrap;gap:2px;align-items:center;justify-content:center}
 .cqlot.big{gap:8px;margin:6px 0 2px}.cqlot.big .cqs{width:44px;height:44px;animation:cqIn .45s var(--gease) both}
 @keyframes cqIn{from{opacity:0;transform:translateY(10px) scale(.7) rotate(-12deg)}}
-.cqh{font:700 14px Nunito;color:var(--mut);margin:0 0 8px}.cqh b{color:var(--deep)}
+.cqh{font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);margin:0 0 8px}.cqh b{color:var(--deep)}
 .cqst{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:4px 0 10px}
 .cqsl{position:relative;display:flex;align-items:center;justify-content:center;min-width:44px;min-height:30px;padding:4px 6px;border-radius:12px;background:var(--paper2);border:2px solid transparent;transition:transform .3s var(--gease),opacity .3s}
 .cqsl.on{border-color:var(--acc);transform:translateY(-2px)}.cqsl.past{opacity:.5}
 .cqsw{position:absolute;top:-6px;inset-inline-end:-6px;font-style:normal;font-size:11px;line-height:1}
-.cqres{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;padding:8px 10px;border-radius:14px;background:var(--paper2);margin:0 0 10px;font:700 14px Nunito}
+.cqres{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;padding:8px 10px;border-radius:14px;background:var(--paper2);margin:0 0 10px;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .cqwho{display:inline-flex;align-items:center;gap:5px}.cqpay{color:var(--mut);font-size:12px}
 .cqbids{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .cqbid{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;background:var(--paper);border:1.5px solid var(--edge);font-size:13px;animation:gin .3s var(--gease) both}
 .cqbid.w{border-color:var(--ink);background:#dff5ec}.cqbid.x b{text-decoration:line-through;opacity:.55}
 .cqcur{text-align:center;margin:4px 0}
-.cqlt{font:600 15px Fredoka,Nunito,sans-serif;color:var(--deep);margin:0;font-style:italic;overflow-wrap:anywhere}
+.cqlt{font:600 15px Fredoka,Nunito,Rubik,sans-serif;color:var(--deep);margin:0;font-style:italic;overflow-wrap:anywhere}
 .cqpad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:330px;margin:0 auto}
-.cqpad .cqc{padding:10px 0;font:600 19px Fredoka,Nunito,sans-serif;border-radius:12px;min-width:0}
+.cqpad .cqc{padding:10px 0;font:600 19px Fredoka,Nunito,Rubik,sans-serif;border-radius:12px;min-width:0}
 .cqpad .cqc.z{color:var(--mut)}.cqpad .cqc:disabled{opacity:.3}.gw .cqpad .cqc.sel{transform:translateY(-3px)}
-.cqnote{font:600 12.5px Nunito;color:var(--mut);margin:8px 0 0;text-align:center}
+.cqnote{font:600 12.5px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);margin:8px 0 0;text-align:center}
 .cqtips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 0}
-.cqtip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--gold) 20%,var(--paper2));border:1.5px dashed var(--gold);font:700 13px Nunito}
-.cqtip b{font:600 18px Fredoka,Nunito,sans-serif}
+.cqtip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--gold) 20%,var(--paper2));border:1.5px dashed var(--gold);font:700 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
+.cqtip b{font:600 18px Fredoka,Nunito,Rubik,sans-serif}
 .cqdir{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}.cqdir button{padding:9px 6px;font-size:15px}
 .cqsp{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .cqsp button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;min-width:0}
-.cqsp .cqs{width:30px;height:30px}.cqsp small,.cqfc small{font:700 10.5px/1.1 Nunito;max-width:100%;overflow-wrap:anywhere;hyphens:auto;text-align:center}
+.cqsp .cqs{width:30px;height:30px}.cqsp small,.cqfc small{font:700 10.5px/1.1 Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;max-width:100%;overflow-wrap:anywhere;hyphens:auto;text-align:center}
 .cqmu{margin-top:8px}
 .cqbd{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 8px;padding:8px 4px;border-radius:14px;background:var(--paper2)}
 .cqcol{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
-.cqv{font:600 17px Fredoka,Nunito,sans-serif;color:var(--mut)}.cqv.kn{color:var(--acc-d)}.cqv.rv{color:var(--ink)}
+.cqv{font:600 17px Fredoka,Nunito,Rubik,sans-serif;color:var(--mut)}.cqv.kn{color:var(--acc-d)}.cqv.rv{color:var(--ink)}
 .cqan{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;min-height:12px}
 .cqan i{font-style:normal;font-size:11px;line-height:1;color:var(--c)}.cqan i.f{opacity:.35}.cqan i.t{text-shadow:0 0 4px color-mix(in srgb,var(--c) 60%,transparent)}
 .cqcr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 .cqm{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:6px 9px;border:1.5px solid var(--edge);border-radius:12px;background:var(--paper2);font-size:13px;text-align:start;min-width:0}
 .cqm.me{border-color:var(--acc)}
-.cqnm{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 60px}.cqnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cqnm{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 auto;max-width:100%}.cqnm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cqco{display:flex;flex-wrap:wrap;gap:4px}.cqk{display:inline-flex;align-items:center;gap:1px;font-size:11px}
-.cqpu{font:700 12px Nunito;color:var(--mut)}
+.cqpu{font:700 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}
 .cqrv{text-align:center}
 .cqrvs{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:20px;background:var(--paper2)}
-.cqbig{font:600 34px Fredoka,Nunito,sans-serif;color:var(--ink);animation:cqPop .5s cubic-bezier(.3,1.6,.5,1) .5s both}
+.cqbig{font:600 34px Fredoka,Nunito,Rubik,sans-serif;color:var(--ink);animation:cqPop .5s cubic-bezier(.3,1.6,.5,1) .5s both}
 @keyframes cqPop{from{transform:scale(.3);opacity:0}}
 .cqfin{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 12px}
 .cqfc{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--paper2);min-width:0}
-.cqfc .cqs{width:30px;height:30px}.cqfc b{font:600 20px Fredoka,Nunito,sans-serif;color:var(--ink)}
+.cqfc .cqs{width:30px;height:30px}.cqfc b{font:600 20px Fredoka,Nunito,Rubik,sans-serif;color:var(--ink)}
 .cqfc small{color:var(--mut)}
 .cqtl{display:flex;flex-direction:column;gap:6px}
 .cqtr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 10px;border-radius:12px;background:var(--paper2);font-size:13px}
-.cqtr.me{outline:2px solid var(--acc)}.cqpt{color:var(--mut);font-weight:700;font-size:12px}.cqtot{margin-inline-start:auto;font:600 18px Fredoka,Nunito,sans-serif;color:var(--ink)}
+.cqtr.me{outline:2px solid var(--acc)}.cqpt{color:var(--mut);font-weight:700;font-size:12px}.cqtot{margin-inline-start:auto;font:600 18px Fredoka,Nunito,Rubik,sans-serif;color:var(--ink)}
 .cqlg{font-size:11.5px;text-align:center;margin:8px 0 0}
 .tql{display:inline-flex;gap:3px}.te .tpt{direction:ltr;unicode-bidi:isolate}.te .cqs{width:24px;height:24px}.te.big .cqs{width:34px;height:34px}.tcd .cqs{width:18px;height:18px}
 [data-theme=dark] .cqbid.w{background:#123d33}[data-theme=dark] .cqs{filter:drop-shadow(0 1px 2px #0009)}
@@ -2291,7 +2297,7 @@ pha2:`hatte schon Sex in der ersten Nacht|hat den längsten Dating-App-Verlauf|h
 vag:`Ozean|Strand|Insel|Sommer|Nacht|Kaffee|Katze|Regen|Traum|Reise|Liebe|Musik|Kindheit|Party|Winter|Berg|Sonne|Mond|Buch|Zug|Wald|Schule|Haus|Rot|Käse|Angst|Wind|Stern|Film|Sport|Garten|Blume|Schokolade|Stadt|Sonntag|Geschenk|Schnee|Feuer|Klavier|Pirat|Schatz|Boot|Fisch|Hai|Sand|Urlaub|Magie|Drache|Pizza|Telefon|Spiegel|Geheimnis|Lächeln|Auto|Flugzeug|Weihnachten|Geburtstag|Gewitter|Zirkus|Wolke`,
 vag1:`Kuss|Dessous|Verführung|Massage|Flirt|Kuscheln|Date|Verlangen|Badewanne|Champagner|Laken|Versuchung|Stehblues|Blick|Gänsehaut`,
 vag2:`Orgasmus|Handschellen|Kondom|Sextape|Striptease|Dreier|Hintern|FKK|Stöhnen|Sexting|Kamasutra|Gleitgel|Fetisch|Quickie|Vibrator`,
-rad:`Auf einem Boot leben~In einem Baumhaus leben|Unter Wasser atmen~Fliegen|Gedanken lesen~Unsichtbar werden|Immer zu warm~Immer zu kalt|Eine einsame Insel mit einem guten Buch~Eine volle Stadt mit deinen Freunden|Deine Zukunft kennen~Deine Vergangenheit wiedersehen|Alle Sprachen sprechen~Mit Tieren sprechen|Nie wieder Musik~Nie wieder Filme|Eine Überraschungsparty~Ein ruhiges Abendessen|Ruhm~Ein geheimes Vermögen|Ganz allein reisen~Zu zehnt reisen|Das Meer~Die Berge|Sonnenaufgang~Sonnenuntergang|Nie mehr lügen können~Nie mehr eine Lüge hören|Ein Delfin als Haustier~Ein sprechender Papagei|Immer sagen, was du denkst~Immer alles für dich behalten|Deinen besten Tag nochmal erleben~Einen unbekannten Tag erleben|Süß~Salzig|Ein Sturm auf hoher See~Ein Monat Flaute|Die Tiefsee erkunden~Das Weltall erkunden|Eine nutzlose Superkraft~Gar keine Kraft|Ein Buch schreiben~Ein Lied komponieren|Unter den Sternen schlafen~In einem Palast schlafen|Ein Jahr ohne Handy~Ein Jahr ohne Kaffee|Am Steuer stehen~Die Schiffsküche führen|Ein Piratenleben~Ein Leben als Meerjungfrau|Alles kochen können~Alles reparieren können|Immer zu früh~Immer zu spät|Ein Jahr Urlaub~Ein Jahr doppeltes Gehalt|Dich teleportieren~Die Zeit anhalten|Einen Schatz finden~Eine unbekannte Insel entdecken|Immer lachen~Nie weinen|Ein Pfahlhaus~Ein einsamer Leuchtturm|Vor allen singen~Vor allen tanzen|Tausend Freunde~Drei Freunde fürs Leben|Ewiger Sommer~Ewiger Winter|Alle Bücher der Welt lesen~Alle Filme der Welt sehen|Mit Haien schwimmen~Auf einem Seil über dem Meer laufen|Zurück mit 10~Vorspulen auf 80|Ein Spieleabend~Ein Karaokeabend`,
+rad:`Auf einem Boot leben~In einem Baumhaus leben|Unter Wasser atmen~Fliegen|Gedanken lesen~Unsichtbar werden|Immer zu warm~Immer zu kalt|Eine einsame Insel mit einem guten Buch~Eine volle Stadt mit deinen Freunden|Deine Zukunft kennen~Deine Vergangenheit wiedersehen|Alle Sprachen sprechen~Mit Tieren sprechen|Nie wieder Musik~Nie wieder Filme|Eine Überraschungs­party~Ein ruhiges Abendessen|Ruhm~Ein geheimes Vermögen|Ganz allein reisen~Zu zehnt reisen|Das Meer~Die Berge|Sonnenaufgang~Sonnenuntergang|Nie mehr lügen können~Nie mehr eine Lüge hören|Ein Delfin als Haustier~Ein sprechender Papagei|Immer sagen, was du denkst~Immer alles für dich behalten|Deinen besten Tag nochmal erleben~Einen unbekannten Tag erleben|Süß~Salzig|Ein Sturm auf hoher See~Ein Monat Flaute|Die Tiefsee erkunden~Das Weltall erkunden|Eine nutzlose Superkraft~Gar keine Kraft|Ein Buch schreiben~Ein Lied komponieren|Unter den Sternen schlafen~In einem Palast schlafen|Ein Jahr ohne Handy~Ein Jahr ohne Kaffee|Am Steuer stehen~Die Schiffsküche führen|Ein Piratenleben~Ein Leben als Meerjungfrau|Alles kochen können~Alles reparieren können|Immer zu früh~Immer zu spät|Ein Jahr Urlaub~Ein Jahr doppeltes Gehalt|Dich teleportieren~Die Zeit anhalten|Einen Schatz finden~Eine unbekannte Insel entdecken|Immer lachen~Nie weinen|Ein Pfahlhaus~Ein einsamer Leuchtturm|Vor allen singen~Vor allen tanzen|Tausend Freunde~Drei Freunde fürs Leben|Ewiger Sommer~Ewiger Winter|Alle Bücher der Welt lesen~Alle Filme der Welt sehen|Mit Haien schwimmen~Auf einem Seil über dem Meer laufen|Zurück mit 10~Vorspulen auf 80|Ein Spieleabend~Ein Karaokeabend`,
 rad1:`Ein erster Kuss im Regen~Ein erster Kuss bei Sonnenuntergang|Eine Massage~Ein Bad zu zweit|Dessous~Gar nichts|Flirten~Angeflirtet werden|Ein Blind Date~Ein Date mit dem Ex|Süße Worte~Glühende Blicke|Eine Nacht unter den Sternen zu zweit~Eine Nacht im Luxushotel zu zweit|Langes Vorspiel~Direkt zur Sache|Licht an~Licht aus|Morgens~Abends|Ein enger Stehblues~Ein wilder Tanz|Eine freche Nachricht~Ein Anruf um Mitternacht|Ein verstecktes Tattoo~Ein verstecktes Piercing|Wer kocht~Wer massiert|Ein Kuss auf den Hals~Ein Flüstern ins Ohr`,
 rad2:`Sex im Meer~Sex am Strand|Dein Sextape veröffentlicht~Dein Browserverlauf veröffentlicht|Ein Dreier~Ein Swingerclub|Handschellen~Eine Augenbinde|Mit dem Ex schlafen~Mit jemandem von der Arbeit schlafen|Ein Jahr ohne Sex~Ein Jahr ohne Internet|Lebenslang leiser Sex~Lebenslang lauter Sex|Deine Eltern lesen deine Fantasien~Du liest die deiner Eltern|Immer oben~Immer unten|Sex im Flugzeug~Sex im Aufzug|Nie wieder kommen~Bei jedem Niesen kommen|Ein geleaktes Nacktfoto~Eine geleakte peinliche Sprachnachricht|In der ersten Nacht~Drei Monate warten|Eine Nacht mit einem Star~Eine Nacht mit deinem heimlichen Schwarm|Spielzeug~Nur Hände`};
 
@@ -3952,7 +3958,7 @@ GAMES.aby={icon:'🫧',min:2,max:8,dur:8,tags:['skill'],ABY,gen:abGen,score:abSc
     ${R.t=='l'?`<div class="abgl abpick" dir="ltr">${[...Array(9).keys()].map(c=>`<button class="abln ${c==hit?'hit':''}" data-abp="${c}" aria-label="${c+1}" ${A.length>=need?'disabled':''}></button>`).join('')}</div>`
      :`<div class="abpal">${q.pal.map(x=>`<button data-abp="${x}" ${A.length>=need?'disabled':''}>${ABY.PL[x]}</button>`).join('')}</div>`}
     <div class="abctl"><button class="ghost" data-abu="1" ${A.length?'':'disabled'} aria-label="⌫">⌫</button><button class="ghost" data-abu="0" ${A.length?'':'disabled'}>${GT('abClr')}</button></div>`}
-  else if(R.t=='c')body=`<div class="abgc abpick" dir="ltr">${q.alt.map((x,c)=>`<button class="abcl ${A.includes(c)?'sel':''}" data-abt="${c}" aria-pressed="${A.includes(c)}">${x>=0?ABY.PL[x]:''}</button>`).join('')}</div><p class="abcnt" dir="ltr">${A.length} / ${need}</p>`;
+  else if(R.t=='c')body=`<div class="abgc abpick" dir="ltr">${q.alt.map((x,c)=>`<button class="abcl ${A.includes(c)?'sel':''}" data-abt="${c}" aria-label="${c+1}${x>=0?' '+ABY.PL[x]:''}" aria-pressed="${A.includes(c)}">${x>=0?ABY.PL[x]:''}</button>`).join('')}</div><p class="abcnt" dir="ltr">${A.length} / ${need}</p>`;
   else body=`<div class="abpal abcand">${q.cand.map(x=>`<button class="${A.includes(x)?'sel':''}" data-abt="${x}" aria-pressed="${A.includes(x)}">${ABY.PL[x]}</button>`).join('')}</div><p class="abcnt" dir="ltr">${A.length} / ${need}</p>`;
   const put=a=>{AG.a=a;render();gs({a,ms:Date.now()-AG.t0})};
   return{html:`<div class="card c abcard">${this.top(R,'abA',dv)}${body}${this.crew(s,g,m,1)}</div>`,
@@ -3996,9 +4002,9 @@ GAMES.aby.tut=[
  {k:'tu_aby6',x:'2',s:()=>TU.e(80,150,TU.av(0))+TU.e(220,150,TU.av(1))+TU.e(80,104,'🥇',.3,'p')+TU.e(220,104,'🤿',.8,'p big')+TU.e(220,62,TU.cd('🫧🫧🫧'),1.3,'p')}];
 if(typeof document!='undefined'){const c=document.createElement('style');c.id='aby-css';c.textContent=`
 .abcard{--abA:#0d2a45;--abB:#04101e;--abG:#7ff3e0}
-.abhd{display:flex;align-items:center;justify-content:center;gap:8px;font:600 18px Fredoka,Nunito,sans-serif;color:var(--deep)}
-.abti{font-size:22px;line-height:1}.abdvt{font:800 12px Nunito;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink)}
-.abins{font:700 14px Nunito;color:var(--mut);margin:2px 0 10px}
+.abhd{display:flex;align-items:center;justify-content:center;gap:8px;font:600 18px Fredoka,Nunito,Rubik,sans-serif;color:var(--deep)}
+.abti{font-size:22px;line-height:1}.abdvt{font:800 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink)}
+.abins{font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);margin:2px 0 10px}
 .abs{position:relative;height:200px;border-radius:20px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,var(--abA),var(--abB));box-shadow:inset 0 0 0 2px #ffffff14,inset 0 -30px 60px #0008;isolation:isolate}
 .abb{position:absolute;bottom:-14px;inset-inline-start:18%;width:8px;height:8px;border-radius:50%;border:1.5px solid #bfefff55;animation:abBub 7s linear infinite}
 .abb.b2{inset-inline-start:72%;width:6px;height:6px;animation-duration:9s;animation-delay:-3s}.abb.b3{inset-inline-start:46%;width:5px;height:5px;animation-duration:11s;animation-delay:-6s}
@@ -4022,15 +4028,15 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 .abshow{opacity:0;animation-name:abScn;animation-fill-mode:both;animation-timing-function:linear}
 @keyframes abScn{0%{opacity:0;transform:scale(.97)}6%{opacity:1;transform:none}94%{opacity:1}100%{opacity:0}}
 .abcl{position:relative;aspect-ratio:1.25;display:grid;place-items:center;border-radius:12px;background:#ffffff0d;box-shadow:inset 0 0 0 1.5px #ffffff14;font-size:28px;line-height:1;padding:0;min-width:0}
-.abok{font:700 13px Nunito;color:var(--ink);margin:8px 0 0;opacity:0;animation:abIn .4s ease-out both}
+.abok{font:700 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--ink);margin:8px 0 0;opacity:0;animation:abIn .4s ease-out both}
 @keyframes abIn{from{opacity:0;transform:translateY(6px)}}
 .abdvs{font-size:12.5px;color:var(--mut);margin:6px 0 0}
 .abcr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
 .abm{position:relative;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1.5px solid var(--edge);border-radius:99px;background:var(--paper2);font-size:13px;max-width:100%}
-.abm.me{border-color:var(--acc)}.abm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}.abm em{font:600 13px Fredoka,Nunito,sans-serif;font-style:normal;color:var(--ink)}.abm i{font-style:normal}
+.abm.me{border-color:var(--acc)}.abm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}.abm em{font:600 13px Fredoka,Nunito,Rubik,sans-serif;font-style:normal;color:var(--ink)}.abm i{font-style:normal}
 .abslots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 12px;min-height:46px}
 .absl{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:2px dashed var(--edge);font-size:26px;line-height:1;color:var(--mut)}
-.absl small{font:700 12px Nunito;opacity:.6}.absl.nx{border-color:var(--acc)}
+.absl small{font:700 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;opacity:.6}.absl.nx{border-color:var(--acc)}
 .absl.f{border-style:solid;border-color:color-mix(in srgb,var(--acc) 55%,var(--edge));background:var(--paper2);animation:abPop .25s var(--gease) both}
 @keyframes abPop{from{transform:scale(.6);opacity:.3}}
 .abpal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;margin:0 auto}
@@ -4044,7 +4050,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 .abpick.abgc,.abrv.abgc{padding:10px;border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,var(--abA),var(--abB))}
 .abpick .abcl{cursor:pointer;border:0;color:inherit}
 .abctl{display:flex;gap:8px;justify-content:center;margin-top:10px}.abctl button{padding:7px 16px;font-size:15px}
-.abcnt{font:700 13px Nunito;color:var(--mut);margin:8px 0 0}
+.abcnt{font:700 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut);margin:8px 0 0}
 .abmg{display:inline-grid;grid-template-columns:repeat(3,1fr);gap:2px;width:26px;height:26px;vertical-align:middle}
 .abmg b{border-radius:50%;background:color-mix(in srgb,var(--mut) 30%,transparent)}.abmg b.on{background:#2fc7ae;box-shadow:0 0 5px #4fe0c8}
 .abrow{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:4px 0 10px}
@@ -4054,15 +4060,15 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 .abc{display:inline-block;line-height:1}
 .abrv .abcl{font-size:24px}.abrv .abcl small{font-size:13px;opacity:.75;position:absolute;top:3px;inset-inline-start:4px}.abrv .abcl i{position:absolute;top:2px;inset-inline-start:21px;font-size:11px;font-style:normal;color:#f2c94c}
 .abrv .abcl.chg{box-shadow:inset 0 0 0 2.5px #f2c94c}.abrv .abcl.ok{box-shadow:inset 0 0 0 3px #4fe0c8}.abrv .abcl.no{box-shadow:inset 0 0 0 3px var(--bad)}
-.abmsg{font:600 17px Fredoka,Nunito,sans-serif;margin:4px 0 8px}.abmsg.ok{color:var(--ink)}.abmsg.no{color:var(--bad)}
+.abmsg{font:600 17px Fredoka,Nunito,Rubik,sans-serif;margin:4px 0 8px}.abmsg.ok{color:var(--ink)}.abmsg.no{color:var(--bad)}
 .abres{display:flex;flex-direction:column;gap:5px;margin-top:10px}
 .abrr{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:12px;background:var(--paper2);font-size:13.5px;text-align:start;min-width:0}
 .abrr.me{outline:2px solid var(--acc)}.abnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.abac{color:var(--mut);font-weight:700;font-size:12px}.abpt{font:700 13px Nunito;color:var(--ink);min-width:2.2em;text-align:end}.abpt.z{color:var(--mut)}
-.abto{font:600 18px Fredoka,Nunito,sans-serif;color:var(--deep);min-width:1.6em;text-align:end}
+.abac{color:var(--mut);font-weight:700;font-size:12px}.abpt{font:700 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--ink);min-width:2.2em;text-align:end}.abpt.z{color:var(--mut)}
+.abto{font:600 18px Fredoka,Nunito,Rubik,sans-serif;color:var(--deep);min-width:1.6em;text-align:end}
 .abnxh{margin-top:16px}
 .abnx{display:flex;align-items:center;gap:10px;justify-content:center;text-align:start;padding:8px 14px;border-radius:14px;background:var(--paper2);margin:6px auto 0;width:fit-content;max-width:100%}
-.abnx .abti{font-size:26px}.abnx b{display:block;font:600 16px Fredoka,Nunito,sans-serif}.abnx small{display:block;font-size:12.5px;color:var(--mut)}
+.abnx .abti{font-size:26px}.abnx b{display:block;font:600 16px Fredoka,Nunito,Rubik,sans-serif}.abnx small{display:block;font-size:12.5px;color:var(--mut)}
 .abdvb{display:flex;align-items:center;gap:10px;width:100%;max-width:380px;margin:10px auto 0;padding:10px 12px;text-align:start;border-radius:16px}
 .abdvb .abdvi{font-size:26px}.abdvx{flex:1;min-width:0}.abdvx b{display:block;font-size:15px}.abdvx small{display:block;font-size:12px;color:var(--mut);font-weight:600}
 .abtk{font-size:13px;letter-spacing:-1px;white-space:nowrap}
@@ -4345,25 +4351,25 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='s
 .saucard,.sauend{--sea:#bfe3ef;--sea2:#8ec9dd;--deep:#2f7fa3;--calm:#eef4f6;--glow:#e8a33a;--fd:#c8f0e2}
 [data-theme=dark] .saucard,[data-theme=dark] .sauend{--sea:#1d5878;--sea2:#103a52;--deep:#7cc4e0;--calm:#2a3a44;--fd:#1f6b5a}
 .saugl{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
-.saugt{font:700 14px Nunito,sans-serif;text-align:start;flex:1;min-width:0}
-.sausv{font:600 20px Fredoka,Nunito,sans-serif;white-space:nowrap}
+.saugt{font:700 14px Nunito,Rubik,sans-serif;text-align:start;flex:1;min-width:0}
+.sausv{font:600 20px Fredoka,Nunito,Rubik,sans-serif;white-space:nowrap}
 .saust{display:flex;align-items:center;gap:6px;margin-top:6px}
 .sausi{font-size:18px;line-height:1}
 .saubar{display:flex;gap:3px;flex:1;min-width:60px}
 .saubar i{flex:1;height:10px;border-radius:3px;background:color-mix(in srgb,var(--mut) 20%,transparent)}
 .saubar i.on{background:#5b8fb0}.saubar i.nx{background:var(--glow);animation:sauNx 1.6s ease-in-out infinite alternate}
 @keyframes sauNx{to{opacity:.45}}
-.sautk{font:700 12.5px Nunito,sans-serif;color:var(--mut);white-space:nowrap}
+.sautk{font:700 12.5px Nunito,Rubik,sans-serif;color:var(--mut);white-space:nowrap}
 .sauev{margin:10px 0 0;padding:8px 12px;border-radius:12px;background:var(--paper2);text-align:start;font-size:13.5px;line-height:1.35}
 .sauev p{margin:2px 0}.sauev .ok{color:var(--ok,#1f8a5b);font-weight:700}.sauev .no{color:var(--bad);font-weight:700}.sauev .st{color:var(--mut);font-size:12.5px}
-.sauevh{font:800 11px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sauevh{font:800 11px Nunito,Rubik,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .sauev p:not(.sauevh){animation:gin .34s var(--gease) both}
 .sausc{display:flex;gap:10px;align-items:center;margin:10px 0 0;padding:8px 12px;border-radius:12px;border:2px dashed var(--c);background:color-mix(in srgb,var(--c) 10%,var(--paper));text-align:start}
 .sausk{font-size:22px;line-height:1}.sausc small{display:block;font-size:11.5px;font-weight:700}.sausc small.mut{font-weight:400}
-.sausct{margin:2px 0;font:600 17px Fredoka,Nunito,sans-serif}
+.sausct{margin:2px 0;font:600 17px Fredoka,Nunito,Rubik,sans-serif}
 .saumw{container-type:inline-size;width:min(100%,430px);margin:10px auto 0}
 .saum{display:grid;grid-template-columns:.6fr repeat(var(--w),1fr) .75fr;gap:3px;align-items:center;font-size:calc(100cqw / (var(--w) + 1.4) * .5)}
-.sauch{text-align:center;font:800 max(11px,.55em) Nunito,sans-serif;color:var(--mut)}
+.sauch{text-align:center;font:800 max(11px,.55em) Nunito,Rubik,sans-serif;color:var(--mut)}
 .gw .saum .sauc{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:7px;padding:0;margin:0;border:0;min-width:0;min-height:0;height:auto;width:auto;font:inherit;line-height:1;color:var(--txt);box-shadow:none;transform:none;
  background:radial-gradient(120% 60% at 50% 115%,var(--sea2) 0 40%,transparent 41%),radial-gradient(120% 60% at 50% 70%,color-mix(in srgb,var(--sea2) 55%,var(--sea)) 0 38%,transparent 39%),var(--sea)}
 .gw .saum button.sauc{cursor:pointer}.gw .saum button.sauc:active{transform:scale(.92)}
@@ -4383,13 +4389,13 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='s
 .saudt{position:absolute;top:3px;left:3px;display:flex;gap:2px}.saudt i{width:max(7px,.32em);height:max(7px,.32em);border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px var(--paper)}
 .saudv{position:absolute;inset:0;display:grid;place-items:center;font-size:1.1em;animation:sauDv 1.4s ease-in-out infinite alternate}
 @keyframes sauDv{from{transform:translateY(4%)}to{transform:translateY(-8%)}}
-.saulb{display:grid;place-items:center;justify-self:center;min-width:1.5em;height:1.5em;padding:0 .2em;border-radius:99px;font:800 max(12px,.6em) Nunito,sans-serif;background:var(--deep);color:#fff;line-height:1}
+.saulb{display:grid;place-items:center;justify-self:center;min-width:1.5em;height:1.5em;padding:0 .2em;border-radius:99px;font:800 max(12px,.6em) Nunito,Rubik,sans-serif;background:var(--deep);color:#fff;line-height:1}
 .saulb.unk{background:none;color:color-mix(in srgb,var(--mut) 55%,transparent);font-weight:700}
 .saulb.z{background:color-mix(in srgb,var(--mut) 30%,transparent);color:var(--txt)}
 .saulb.own{background:var(--paper);color:var(--txt);box-shadow:0 0 0 2px var(--me)}.saulb i{font-style:normal;font-size:.7em;margin-inline-end:1px}
 .sausty{display:block;margin:10px auto 0;padding:6px 14px;font-size:13.5px}
 .sauLg{margin-top:12px}
-.saulg{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;font:900 10px Nunito,sans-serif;font-style:normal;line-height:1}
+.saulg{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;font:900 10px Nunito,Rubik,sans-serif;font-style:normal;line-height:1}
 .saulg.u{background:var(--sea);box-shadow:inset 0 -5px 0 var(--sea2)}.saulg.e{background:var(--calm);color:var(--bad)}.saulg.f{background:var(--fd);font-size:11px}
 .saulg.n{border-radius:99px;background:var(--deep);color:#fff}
 .saucr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.saucr .abm em{font-style:normal;font-size:12px}
@@ -4636,7 +4642,7 @@ GAMES.avd={icon:'🤿',min:2,max:8,dur:15,tags:['social'],tone:true,adult:1,ties
   if(g.st=='v'){const L=this.vfor(g,from);if(!L.length)return;let ch=false;
    if(a.v&&L.includes(a.v.t)){(g.vt[from]=g.vt[from]||{})[a.v.t]=a.v.x?1:0;ch=true}
    if(a.rdy){g.done[from]=1;ch=true}return ch}},
- next(s){const g=s.game,two=s.order.length==2;
+ next(s){const g=s.game,two=gDuo(s);
   if(g.st=='c'){
    Object.keys(g.hd).forEach(b=>{if(!s.order.includes(b))return;const h=g.hd[b],a=Object.keys(g.as).find(x=>g.as[x]==b);let i=a!=null?g.pk[a]:null;
     if(i==null||!h[i]){const L=h.map((c,j)=>c[1]==1?j:-1).filter(j=>j>=0);i=L.length?L[Math.floor(Math.random()*L.length)]:0}
@@ -4720,11 +4726,11 @@ GAMES.avd={icon:'🤿',min:2,max:8,dur:15,tags:['social'],tone:true,adult:1,ties
    ===================================================================== */
 const BAL={R:n=>n<=4?5:n<=6?4:3,R2:4,WT:100,GU:n=>40+12*n,RT:25,MK:['🦋','🌙','🌹','⭐','🦚','🕊️','🦊','🐚']};
 GAMES.bal={icon:'💃🏻',min:2,max:8,dur:10,tags:['social'],tone:true,adult:1,ties:true,BAL,
- init(s){const g=s.game,two=s.order.length==2;g.tn=gTn(s);g.n=two?BAL.R2:BAL.R(s.order.length);g.q=gPoolT(s,'bal',g.n);g.n=g.q.length;g.res=[];g.fd={};g.ms={};
+ init(s){const g=s.game,two=gDuo(s);g.tn=gTn(s);g.n=two?BAL.R2:BAL.R(s.order.length);g.q=gPoolT(s,'bal',g.n);g.n=g.q.length;g.res=[];g.fd={};g.ms={};
   if(!g.n){g.over=1;return}this.go(s)},
- go(s){const g=s.game,two=s.order.length==2;g.w={};g.gu={};g.an=null;gWait(g,Math.round(BAL.WT*(two?1.3:1)),'w')},
+ go(s){const g=s.game,two=gDuo(s);g.w={};g.gu={};g.an=null;gWait(g,Math.round(BAL.WT*(two?1.3:1)),'w')},
  qt(g,i){return esc(GC('bal'+g.tn,[0,g.q[i!=null?i:g.r]]))},
- act(s,from,a){const g=s.game,two=s.order.length==2;
+ act(s,from,a){const g=s.game,two=gDuo(s);
   if(g.st=='w'){if(a.ps){g.w[from]={p:1};g.done[from]=1;return true}
    if(two){if(!Array.isArray(a.w))return;const w=a.w.slice(0,2).map(x=>tidy(x).slice(0,120));if(w.length<2||w.some(x=>!x))return;g.w[from]={t:w};g.done[from]=1;return true}
    const t=tidy(a.w).slice(0,120);if(!t)return;g.w[from]={t};g.done[from]=1;return true}
@@ -4734,7 +4740,7 @@ GAMES.bal={icon:'💃🏻',min:2,max:8,dur:10,tags:['social'],tone:true,adult:1,
     const o=g.gu[from]={...(g.gu[from]||{})};if(v==null)delete o[i];else o[i]=v;ch=true}
    if(a.rdy){if(two&&g.gu[from]==null)return;g.done[from]=1;ch=true}return ch}},
  opp(s,n){return s.order.find(x=>x!=n)},
- next(s){const g=s.game,two=s.order.length==2;
+ next(s){const g=s.game,two=gDuo(s);
   if(g.st=='w'){
    if(two){g.an2={};s.order.forEach(p=>{const w=g.w[p];if(w&&w.t){const f=Math.random()<.5?0:1;g.an2[p]={L:f?[w.t[1],w.t[0]]:[w.t[0],w.t[1]],f}}});
     const need=s.order.filter(p=>g.an2[this.opp(s,p)]);if(!need.length){g.res[g.r]={skip:1};gWait(g,12,'r',1);return}
@@ -4755,7 +4761,7 @@ GAMES.bal={icon:'💃🏻',min:2,max:8,dur:10,tags:['social'],tone:true,adult:1,
   if(g.st=='g'){if(g.an)o.an=g.an.map(A=>({t:A.t,mk:A.mk,m:A.a==n?1:0}));
    if(g.an2){o.an2={};for(const p in g.an2)o.an2[p]=p==n?g.an2[p]:{L:g.an2[p].L}}o.gu=hideOwn(g.gu,n)}
   return o},
- view(s){const g=s.game,m=meN(),pl=s.order.includes(m),two=s.order.length==2,q=`<p class="gpre">${GT('blQ')}</p><p class="gq ga blq">${this.qt(g)}</p>`;
+ view(s){const g=s.game,m=meN(),pl=s.order.includes(m),two=gDuo(s),q=`<p class="gpre">${GT('blQ')}</p><p class="gq ga blq">${this.qt(g)}</p>`;
   if(g.st=='w'){if(!pl)return{html:`<div class="card c">${q}<div class="gbig ga gfloat">💃🏻</div></div>`};
    const w=g.w[m];if(g.done[m]&&!xEd(g))return xWait(g,w&&w.p?'🎭':'💌',GT(w&&w.p?'blPsd':'blSent'),q);
    return{html:`<div class="card c blcard">${q}${two?`<div class="blw2"><label class="blt ga" ${dl(1)}>✅ ${GT('blTrue')}</label><textarea data-d="gblw0" rows="2" maxlength="120" placeholder="${esc(GT('blPhT'))}"></textarea>
@@ -4832,11 +4838,11 @@ GAMES.apn={icon:'🫁',min:2,max:8,dur:8,tags:['social'],tone:true,adult:1,ties:
    const a=g.a[m],b=g.b[m],O=this.oth(s,m),tied=O.length<s.order.length-1;
    if(g.done[m]&&!xEd(g))return xWait(g,a=='j'?'🤐':'🫁',GT('apDone'),q+`<p class="gsub">${a=='y'?'🙋🏻 '+GT('apY'):a=='n'?'🙅🏻 '+GT('apN'):'🤐 '+GT('apJ')}${a!='j'&&b!=null?' · 🎯 '+b:''}</p>`);
    return{html:`<div class="card c apcard">${q}<div class="apyn">${[['y','🙋🏻'],['n','🙅🏻']].map(([k,e],i)=>`<button class="apb ${a==k?'sel':''} ga" ${dl(i,.2)} data-apy="${k}" aria-pressed="${a==k}"><b>${e}</b>${GT('ap'+k.toUpperCase())}</button>`).join('')}</div>
-    ${a=='j'?`<p class="gnote ga">🤐 ${GT('apJD')}</p>`:`<p class="gq2 ga" ${dl(2)}>${GT(s.order.length==2?'apBet2':tied?'apBetT':'apBet',{n:B(O[0]),t:O.length})}</p>
+    ${a=='j'?`<p class="gnote ga">🤐 ${GT('apJD')}</p>`:`<p class="gq2 ga" ${dl(2)}>${GT(gDuo(s)?'apBet2':tied?'apBetT':'apBet',{n:B(O[0]),t:O.length})}</p>
     <div class="apbet">${[...Array(O.length+1).keys()].map(v=>`<button class="apn ${b===v?'sel':''} ga" ${dl(v,.3)} data-apb="${v}" aria-pressed="${b===v}">${v}</button>`).join('')}</div>`}
     ${xRdy('apok',!a||(a!='j'&&b==null))}<button class="ghost apjk ${a=='j'?'sel':''} ga" ${dl(5)} data-apy="${a=='j'?'':'j'}">🤐 ${GT(a=='j'?'apJx':'apJ')}</button></div>`,
     bind(){$$('[data-apy]').forEach(x=>x.onclick=()=>{gs({y:x.dataset.apy})});$$('[data-apb]').forEach(x=>x.onclick=()=>gs({b:+x.dataset.apb}));$('#apok').onclick=()=>{GV.ed=null;gs({rdy:1})}}}}
-  const r=g.res[g.r]||{Y:0,N:0,J:0},me=(g.pv||{})[m],pv=r.pv,two=s.order.length==2;
+  const r=g.res[g.r]||{Y:0,N:0,J:0},me=(g.pv||{})[m],pv=r.pv,two=gDuo(s);
   const bub=`<div class="apgg" aria-label="${r.Y} / ${r.N}">${[...Array(r.N).keys()].map(i=>`<i class="${i<r.Y?'y':''}" style="animation-delay:${(.2+i*.12).toFixed(2)}s"></i>`).join('')}</div>`;
   const grp=pv?['y','n','j'].map(k=>{const L=s.order.filter(p=>pv[p]&&pv[p].a==k);return L.length?`<div class="apgr"><b>${k=='y'?'🙋🏻':k=='n'?'🙅🏻':'🤐'}</b>${L.map(p=>xChip(p,'',pv[p].a!='j'&&pv[p].b!=null?` <small>🎯${pv[p].b}</small>`:'')).join('')}</div>`:''}).join(''):'';
   const mine=me?`<p class="apme ga" ${dl(3)}>${me.a=='j'?`🤐 ${GT('apJD')}`:me.b==null?'—':`🎯 ${GT('apMine',{b:me.b,t:me.T})} <b class="avpt ${me.pt?'':'z'}" dir="ltr">+${me.pt} m</b>`}</p>`:'';
@@ -4881,10 +4887,10 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 .avcard,.blcard,.apcard{--av1:#e9f6f8;--av2:#d6eef2;--avv:#c2508a;--ava:#2f8f9d;--avb:#f6f1e7}
 [data-theme=dark] .avcard,[data-theme=dark] .blcard,[data-theme=dark] .apcard{--av1:#12324a;--av2:#0d263a;--avv:#f08bbd;--ava:#64d0dc;--avb:#10263a}
 .avc{position:relative;text-align:start;border-radius:14px;padding:10px 12px;background:linear-gradient(160deg,var(--av1),var(--av2));border:2px solid var(--edge);box-shadow:0 2px 0 var(--edge2)}
-.avc .avk{font:800 12px Nunito,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.avc .avk{font:800 12px Nunito,Rubik,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .avc-v .avk{color:var(--avv)}.avc-a .avk{color:var(--ava)}
 .avc .avw{position:absolute;top:8px;inset-inline-end:10px;font-size:12px;letter-spacing:-2px}
-.avc p{margin:6px 0 0;font:600 15px/1.35 Nunito,sans-serif;color:var(--ink)}
+.avc p{margin:6px 0 0;font:600 15px/1.35 Nunito,Rubik,sans-serif;color:var(--ink)}
 .avc.big p{font-size:18px}.avc.big{padding:14px 16px;margin:6px 0 4px}
 .avc.sm p{font-size:13.5px}.avc.sm{padding:7px 10px;box-shadow:none}
 .avrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
@@ -4893,8 +4899,8 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 .avpk.sel .avc{border-color:var(--acc);transform:translateY(-2px);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
 .avsub{margin:2px 0 6px}
 .avops{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:12px 0 4px}
-.avop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;font:700 13.5px Nunito,sans-serif}
-.avop b{font-size:24px;line-height:1.1}.avop small{font:800 12px Nunito;color:var(--mut)}
+.avop{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;font:700 13.5px Nunito,Rubik,sans-serif}
+.avop b{font-size:24px;line-height:1.1}.avop small{font:800 12px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}
 .avop.sel,.blan.sel,.blc.sel,.apb.sel,.apn.sel,.apjk.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--paper))}
 .avop:disabled{opacity:.4}
 .avhint{min-height:18px}
@@ -4902,49 +4908,49 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='a
 .avls{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .avli,.avvi,.avri{position:relative;padding:8px 10px;border-radius:14px;background:var(--avb)}
 .avli{display:grid;grid-template-columns:auto auto 1fr;gap:4px 6px;align-items:center}.avli .avc{grid-column:1/-1}
-.avst{justify-self:end;font:700 13px Nunito}
+.avst{justify-self:end;font:700 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .avvh{display:flex;align-items:center;gap:6px;margin-bottom:6px}.avvh .avpt,.avvh .avo{margin-inline-start:auto}.avvh .avo+.avpt{margin-inline-start:8px}
-.avo{font:700 12.5px Nunito;color:var(--mut)}
+.avo{font:700 12.5px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}
 .avvi+.avvi,.avri+.avri{margin-top:8px}
-.avans{margin:6px 2px 0;font:italic 600 14px/1.35 Nunito,sans-serif;overflow-wrap:anywhere}
+.avans{margin:6px 2px 0;font:italic 600 14px/1.35 Nunito,Rubik,sans-serif;overflow-wrap:anywhere}
 .avyn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.avyn button{padding:8px;border-radius:12px;font:700 14px Nunito}
+.avyn button{padding:8px;border-radius:12px;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .avy.sel{border-color:#2fa894;background:color-mix(in srgb,#2fa894 16%,var(--paper))}.avn.sel{border-color:#d9534f;background:color-mix(in srgb,#d9534f 14%,var(--paper))}
 .avri.ok{box-shadow:inset 3px 0 0 #2fa894}[dir=rtl] .avri.ok{box-shadow:inset -3px 0 0 #2fa894}
 .avri.me{outline:2px solid color-mix(in srgb,var(--acc) 45%,transparent)}
-.avrv{margin:6px 2px 0;font:600 13px Nunito;color:var(--mut)}.avrv .ok{color:#2a9d7f}.avrv .no{color:var(--bad,#d9534f)}
-.avpt{font:800 13px Nunito;color:#2a9d7f}.avpt.no{color:var(--bad,#d9534f)}.avpt.z{color:var(--mut)}
+.avrv{margin:6px 2px 0;font:600 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--mut)}.avrv .ok{color:#2a9d7f}.avrv .no{color:var(--bad,#d9534f)}
+.avpt{font:800 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:#2a9d7f}.avpt.no{color:var(--bad,#d9534f)}.avpt.z{color:var(--mut)}
 .blq,.apq{font-size:19px}
 .blcard textarea{width:100%}
-.blw2{display:flex;flex-direction:column;gap:4px;text-align:start}.blt{font:800 13px Nunito;margin-top:6px}
+.blw2{display:flex;flex-direction:column;gap:4px;text-align:start}.blt{font:800 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin-top:6px}
 .blps{margin-top:8px}
 .bl2{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.blan{display:flex;gap:10px;align-items:flex-start;text-align:start;padding:12px 14px;border-radius:16px;font:600 15px/1.35 Nunito,sans-serif;overflow-wrap:anywhere}
+.blan{display:flex;gap:10px;align-items:flex-start;text-align:start;padding:12px 14px;border-radius:16px;font:600 15px/1.35 Nunito,Rubik,sans-serif;overflow-wrap:anywhere}
 .blmk{font-size:22px;line-height:1;flex:none;margin-inline-end:8px}
 .blan2,.blres,.apgr{border-radius:16px;background:var(--avb)}
 .blan2{padding:10px 12px;margin-top:10px}
-.blan2>p{display:flex;align-items:flex-start;margin:0;font:600 15px/1.35 Nunito,sans-serif;overflow-wrap:anywhere}
+.blan2>p{display:flex;align-items:flex-start;margin:0;font:600 15px/1.35 Nunito,Rubik,sans-serif;overflow-wrap:anywhere}
 .blan2.mine{outline:2px dashed color-mix(in srgb,var(--acc) 50%,transparent)}
 .blch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.blc{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;font:700 13px Nunito}
-.blby{margin:6px 0 0;display:flex;align-items:center;gap:6px;font:700 14px Nunito}
+.blc{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:99px;font:700 13px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
+.blby{margin:6px 0 0;display:flex;align-items:center;gap:6px;font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .blres{padding:10px 12px;margin-top:10px;text-align:start}
 .blrl{margin:6px 0;overflow-wrap:anywhere}.blrl.tr{font-weight:800}
 .apyn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}
-.apb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;font:700 15px Nunito}
+.apb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;font:700 15px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .apb b{font-size:30px;line-height:1.1}
 .apbet{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0}
-.apn{min-width:44px;height:44px;padding:0 10px;border-radius:12px;font:800 18px Nunito}
+.apn{min-width:44px;height:44px;padding:0 10px;border-radius:12px;font:800 18px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .apjk{display:block;margin:10px auto 0;padding:6px 16px;border-radius:99px;font-size:14px}
-.apbig{font:700 22px Fredoka,Nunito,sans-serif;margin:8px 0 4px}
+.apbig{font:700 22px Fredoka,Nunito,Rubik,sans-serif;margin:8px 0 4px}
 .apgg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0}
 .apgg i,.tapb{display:block;width:22px;height:22px;border-radius:50%;border:2px solid #7fb9c9;background:transparent;animation:apB .5s var(--gease,ease) both}
 .apgg i.y,.tapb.y{background:radial-gradient(circle at 35% 30%,#fff,#7fd8e8 45%,#2f8f9d);border-color:#2f8f9d}
 @keyframes apB{from{transform:translateY(14px) scale(.4);opacity:0}}
 .apgr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:center;padding:6px 8px;margin-top:8px}
 .apgr>b{font-size:20px}
-.apme{margin:10px 0 0;font:700 14.5px Nunito}
-.apdp{margin:6px 0 0;font:800 14px Nunito;color:var(--ava)}
+.apme{margin:10px 0 0;font:700 14.5px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
+.apdp{margin:6px 0 0;font:800 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--ava)}
 @media (max-width:420px){.avrow{grid-template-columns:1fr}.avc.big p{font-size:16.5px}.apn{min-width:40px;height:40px}.blc{padding:4px 8px;font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.apgg i,.tapb{animation:none}.avpk .avc{transition:none}}
 `;(document.head||document.documentElement).appendChild(c)}
@@ -5633,11 +5639,11 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='f
 .flrw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;margin:6px 0;border-radius:14px;background:var(--paper2);text-align:start}
 .flwho{display:flex;align-items:center;gap:6px;min-width:0}.flwho b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
 .flpp{display:flex;gap:6px;flex:1 1 170px;justify-content:flex-end}
-.flpv{flex:1 1 0;min-width:0;padding:7px 8px;border-radius:12px;font:700 13px/1.2 Nunito,sans-serif;white-space:normal;overflow-wrap:anywhere}
+.flpv{flex:1 1 0;min-width:0;padding:7px 8px;border-radius:12px;font:700 13px/1.2 Nunito,Rubik,sans-serif;white-space:normal;overflow-wrap:anywhere}
 .flpv.sel,.epps.sel{border-color:var(--fl);background:color-mix(in srgb,var(--fl) 14%,var(--paper))}
 .flrd{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flrd p{margin:2px 0;width:100%}
 .flrd .gchip.no{opacity:.7}
-.flpt{text-align:center;font:800 18px Fredoka,Nunito;margin:10px 0 0;color:var(--fl)}
+.flpt{text-align:center;font:800 18px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:10px 0 0;color:var(--fl)}
 .flmap{display:block;width:100%;max-width:440px;margin:6px auto 2px;overflow:visible}
 .flmap .flt{fill:none;stroke:var(--fl);stroke-linecap:round;stroke-dasharray:var(--L) var(--L);stroke-dashoffset:var(--L);animation:flDraw 1.1s ease-out forwards}
 .flmap .flt.tie{stroke:var(--flg);stroke-dasharray:4 5;stroke-dashoffset:0;animation:flFade .9s ease-out both}
@@ -5646,21 +5652,21 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='f
 .flmap .flh{font-size:18px;animation:flPop .6s 1.2s both}
 .flmap .fln{animation:flPop .45s both;transform-box:fill-box;transform-origin:center}
 .flmap .fln circle{stroke:var(--paper);stroke-width:3}.flmap .fln.me circle{stroke:var(--fl)}
-.flmap .fli{fill:#fff;font:800 14px Nunito,sans-serif;pointer-events:none}
-.flmap .flnm{fill:var(--ink);font:700 11px Nunito,sans-serif}
+.flmap .fli{fill:#fff;font:800 14px Nunito,Rubik,sans-serif;pointer-events:none}
+.flmap .flnm{fill:var(--ink);font:700 11px Nunito,Rubik,sans-serif}
 .flmap .flcd{font-size:14px;animation:flPop .5s 1.6s both}
 @keyframes flDraw{to{stroke-dashoffset:0}}@keyframes flFade{from{opacity:0}}
 @keyframes flPop{from{opacity:0;transform:scale(.4)}}@keyframes flPulse{50%{stroke-width:9}}
 .flsoul{text-align:center;margin:8px auto 6px;padding:10px 12px;border-radius:16px;background:color-mix(in srgb,var(--fl) 12%,var(--paper));border:2px solid color-mix(in srgb,var(--fl) 45%,transparent)}
 .g-fil .flsoul,.g-fil .flcl,.g-fil .fltt{--fl:#d6336c}[data-theme=dark] .g-fil .flsoul{--fl:#ff8fb1}
-.flst{margin:0;font:800 15px Fredoka,Nunito;color:var(--fl)}.flsn{margin:4px 0 0;font:700 19px Fredoka,Nunito}
+.flst{margin:0;font:800 15px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;color:var(--fl)}.flsn{margin:4px 0 0;font:700 19px Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif}
 .flcl{margin:8px 0;text-align:center;font-weight:600}.fltie{font-size:14px}
 .fltts{display:flex;flex-direction:column;gap:4px;margin:8px 0}.fltt{margin:0;font-weight:600}
 .flc2 .gbar{background:linear-gradient(90deg,#f7a1c4,#d6336c)}
-.epcrew{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--paper2);font:700 13px Nunito,sans-serif}
+.epcrew{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--paper2);font:700 13px Nunito,Rubik,sans-serif}
 .epq{margin-top:8px}.eprole{margin:4px 0 8px}
 .epps{margin-top:8px}
-.epby{text-align:center;font:700 19px/1.4 Fredoka,Nunito;margin:12px 0}
+.epby{text-align:center;font:700 19px/1.4 Fredoka,Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:12px 0}
 .tfil{display:block;width:84px;height:5px;border-radius:5px;background:#d6336c;box-shadow:0 0 6px #d6336c88}.tfil.thin{height:2px;opacity:.6}
 @media (prefers-reduced-motion:reduce){.flmap .flt,.flmap .fln,.flmap .flh,.flmap .flcd{animation:none;stroke-dashoffset:0}}
 `;(document.head||document.documentElement).appendChild(c)}
