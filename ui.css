@@ -172,3 +172,5 @@ section>h2.c,section>h3.gh.c,section>p.c.mut{display:table;margin-inline:auto!im
 
 :root .tabs{justify-content:flex-start!important}:root .tabs>:first-child{margin-inline-start:auto}:root .tabs>:last-child{margin-inline-end:auto}
 .g2tones .gmh b,.gmets .gmh b{overflow-wrap:anywhere;min-width:0}@media(max-width:430px){.txb .g2tones .gmet,.txw .gmet[data-vote]{padding:9px 7px}.txb .g2tones .gmh b,.txw .gmh b{font-size:12px}}
+:root{--okt:#1b7d56}[data-theme=dark]{--okt:#5bd69c}
+/* nom du jeu : le reflet du bandeau reste sous le logo, jamais sous le texte */[data-theme=light] .top .brand{background:radial-gradient(120% 140% at 0% 0%,#2aa3b3 0%,#127083 24%,#0b4d5b 100%)}[data-theme=light][dir=rtl] .top .brand,[data-theme=light] [dir=rtl] .top .brand{background:radial-gradient(120% 140% at 100% 0%,#2aa3b3 0%,#127083 24%,#0b4d5b 100%)}[data-theme=light] .top .brand i{color:#ffcd66}

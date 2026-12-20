@@ -1811,7 +1811,7 @@ div.gtile{cursor:default}
 .gfil{font:700 16px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:12px 0 8px}.gfil b{font-size:22px;color:var(--ink)}
 .gcof{font:700 14px Nunito,Rubik,PingFang SC,Microsoft YaHei,Noto Sans SC,sans-serif;margin:10px 0 0}
 .gwrx{margin:4px 0 6px}.gwrx .reacts{margin-top:10px}
-[data-rxp]{position:relative}.grxf{position:absolute;top:-14px;inset-inline-end:-4px;font-size:18px;line-height:1;pointer-events:none;animation:grxF 2.6s ease both}
+[data-rxp]{position:relative}.grxf{position:absolute;top:-14px;inset-inline-end:0;font-size:18px;line-height:1;pointer-events:none;animation:grxF 2.6s ease both}
 @keyframes grxF{0%{opacity:0;transform:translateY(6px) scale(.5)}12%{opacity:1;transform:none}80%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.grxf{animation:none}}
 .gokb{pointer-events:auto}
@@ -5492,7 +5492,7 @@ GAMES.fil={icon:'🧶',min:2,max:8,dur:12,tags:['social'],tone:true,ties:true,FI
    if(!pl)return{html:`<div class="card c flcard">${head}${ab('disabled','','data-x')}<p class="mut">👀 ${GT('flSp')}</p></div>`};
    const T=g.tg[m]||[],my=g.p[m]||{},c=g.a[m];
    if(g.done[m]&&!xEd(g))return xWait(g,'🧶',GT('flDone'),`<p class="gsub">${esc(Q.o[c]||'')}${T.length?' · 🔮 '+T.map(t=>esc(t)+' → '+esc(Q.o[my[t]]||'')).join(' · '):''}</p>`);
-   const rows=T.map((t,i)=>`<div class="flrw ga" ${dl(i,.25)} data-rxp="${esc(t)}"><span class="flwho">${DT(t)}<b>${esc(t)}</b></span><span class="flpp">${[0,1].map(v=>`<button class="flpv ${my[t]===v?'sel':''}" data-flt="${esc(t)}" data-flv="${v}" aria-pressed="${my[t]===v}">${esc(Q.o[v])}</button>`).join('')}</span></div>`).join('');
+   const rows=T.map((t,i)=>`<div class="flrw ga" ${dl(i,.25)} data-rxp="${esc(t)}"><span class="flwho">${DT(t)}<b>${esc(t)}</b></span><span class="flpp">${[0,1].map(v=>`<button class="flpv ${my[t]===v?'sel':''}" data-flt="${esc(t)}" data-flv="${v}" aria-pressed="${my[t]===v}">${/\s/.test(Q.o[v])?esc(Q.o[v]):`<span class="flnw">${esc(Q.o[v])}</span>`}</button>`).join('')}</span></div>`).join('');
    const ok=c!=null&&T.every(t=>my[t]!=null);
    return{html:`<div class="card c flcard">${head}${ab('',c,'data-flc')}${c!=null?`<p class="gsub flme ga">${GT('flMe')}</p>`:''}
     <p class="gq2 ga" ${dl(2)}>🔮 ${GT(two?'flP2':'flP')}</p>${rows}<p class="gsub">${GT('flPD')}</p>${xRdy('flok',!ok)}</div>`,
@@ -5638,7 +5638,7 @@ if(typeof document!='undefined'){const c=document.createElement('style');c.id='f
 .flme{margin:4px 0 0;color:var(--fl);font-weight:700}
 .flrw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;margin:6px 0;border-radius:14px;background:var(--paper2);text-align:start}
 .flwho{display:flex;align-items:center;gap:6px;min-width:0}.flwho b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
-.flpp{display:flex;gap:6px;flex:1 1 170px;justify-content:flex-end}
+.flpp{display:flex;gap:6px;flex:1 1 170px;justify-content:flex-end}.flpv:has(.flnw){min-width:min-content}.flnw{white-space:nowrap}
 .flpv{flex:1 1 0;min-width:0;padding:7px 8px;border-radius:12px;font:700 13px/1.2 Nunito,Rubik,sans-serif;white-space:normal;overflow-wrap:anywhere}
 .flpv.sel,.epps.sel{border-color:var(--fl);background:color-mix(in srgb,var(--fl) 14%,var(--paper))}
 .flrd{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flrd p{margin:2px 0;width:100%}
