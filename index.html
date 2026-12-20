@@ -50,11 +50,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sacramento&text=by&display=swap">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="icons.js?v=2"></script>
-<script src="worlds.js?v=3"></script>
+<script src="icons.js?v=3"></script>
+<script src="worlds.js?v=4"></script>
 <script src="i18n.js?v=20261216"></script>
 <script src="decks.js?v=5"></script>
-<script src="games.js?v=56"></script><!-- @games -->
+<script src="games.js?v=57"></script><!-- @games -->
 <script src="games-pools.js?v=8"></script><!-- @games -->
 <script src="games-dmr.js?v=3"></script><!-- @games : Les Deux Mers -->
 <script src="games-drv.js?v=10"></script><!-- @games : La Dérive -->
@@ -1188,7 +1188,7 @@ html[data-theme=dark]{color-scheme:dark}
 /* @css-qa */
 /* champs qui grandissent avec le texte : jamais de 2e barre de défilement dans la page */
 textarea{field-sizing:content;overflow:hidden;resize:none}
-.hostico{display:inline-flex;vertical-align:-2px}.hostico svg{display:block;width:18px;height:18px;filter:drop-shadow(0 1px 0 #0002)}
+.hostico{display:inline-flex;vertical-align:-5px;margin:-4px 0}.hostico svg{display:block;width:24px;height:24px}
 .players .chip.pc{border-inline-start:5px solid var(--pc)}
 .lmkw{display:inline-block;margin-inline-start:4px;padding:1px 8px;border-radius:99px;background:#fff1db;font-size:12px;font-weight:700;color:var(--acc-d)}
 [data-theme=dark] .lmkw{background:#ffffff14}
@@ -1286,7 +1286,7 @@ html:not([data-theme=dark]) .banner .mut{display:inline-block;max-width:100%;pad
 @keyframes chbt{0%{transform:translate(-50%,4px) scale(.5);opacity:0}25%{opacity:1}100%{transform:translate(-80%,-22px) scale(1.1);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ch-typ .bb i,.ch-tab.typ::before,.ch-tab.typ::after{animation-duration:4s}}
 </style>
-<link rel="stylesheet" href="ui.css?v=3">
+<link rel="stylesheet" href="ui.css?v=4">
 </head>
 <body>
 <main id="app"></main>
@@ -2849,7 +2849,7 @@ const B=n=>`<b style="color:${INK(n)}">${esc(n)}</b>`;
 const BW=n=>`<b style="color:${INK(n)};font-weight:500">${esc(n)}</b>`;
 const NS=n=>`<span style="color:${INK(n)}">${esc(n)}</span>`;
 /* symbole de l'hôte : le phare (guide l'expédition dans la brume) */
-const LIGHT='<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M9.6 4.1 15.2 2.6v3z M6.4 4.1.8 2.6v3z" fill="#ffd56b" opacity=".6"/><path d="M6.1 14 7 5.2h2L9.9 14z" fill="#fff6e8" stroke="#b8502c" stroke-width=".9" stroke-linejoin="round"/><path d="M6.75 8.6h2.5M6.45 11.4h3.1" stroke="#e2603e" stroke-width="1.4"/><rect x="6.5" y="3" width="3" height="2.3" rx=".6" fill="#ffd56b" stroke="#b8502c" stroke-width=".8"/><path d="M6.2 3.1 8 1.3l1.8 1.8z" fill="#b8502c"/><path d="M4.4 14.6h7.2" stroke="#b8502c" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const LIGHT='<i class="ltx">🗼</i>';
 const AVA=(n,c)=>`<span class="dot dav" style="--pc:${c}">${WORLD.avatar(n,c)}</span>`;
 const DOT=n=>AVA(n,col(n));
 

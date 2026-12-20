@@ -303,7 +303,7 @@ function gRollShow(){const r=st.groll;if(!r||!Array.isArray(r.L)||GV.roll==r.n)r
  if(typeof document=='undefined')return;const old=document.getElementById('grollx');old&&old.remove();
  const N=r.L.length,ci=Math.max(0,r.L.indexOf(r.c)),nm=k=>k=='exp'?GT('exp'):GT('n_'+k),ic=k=>k=='exp'?'⛵':GAMES[k].icon,PL=st.gplay||{};
  const o=document.createElement('div');o.id='grollx';o.className='grollx';o.setAttribute('role','dialog');o.setAttribute('aria-live','polite');
- o.innerHTML=`<div class="grw0"><div class="grring" style="--n:${N}"><div class="grbeam"></div>${r.L.map((k,i)=>`<span class="grisl" style="--a:${i*360/N}deg"><b>${ic(k)}</b></span>`).join('')}<div class="grtower">🗼</div></div>
+ o.innerHTML=`<div class="grw0"><div class="grring" style="--n:${N}"><div class="grbeam"></div>${r.L.map((k,i)=>`<span class="grisl" style="--a:${i*360/N}deg"><b>${ic(k)}</b></span>`).join('')}<div class="grtower"><svg viewBox="-4 -22 172 258" aria-hidden="true">${W.ICO.raw('_phare')}</svg></div></div>
   <p class="grres"><span class="mut">${GT('rollT')}</span><b></b></p></div>`;
  document.body.appendChild(o);const beam=o.querySelector('.grbeam'),isl=[...o.querySelectorAll('.grisl')],res=o.querySelector('.grres b');
  const fin=360*4+ci*360/N,D=RM()?0:4200,t0=performance.now();let last=-1;
@@ -1703,14 +1703,14 @@ div.gtile{cursor:default}
 .grollx.out{animation:grOut .38s ease both}
 @keyframes grIn{from{opacity:0}}@keyframes grOut{to{opacity:0}}
 .grw0{display:grid;justify-items:center;gap:22px;padding:16px}
-.grring{--R:min(38vw,150px);position:relative;width:calc(var(--R)*2 + 64px);height:calc(var(--R)*2 + 64px);border-radius:50%;background:radial-gradient(circle,#123a5a 0 34%,#0d2c47 35% 100%);box-shadow:inset 0 0 0 2px #2c5c80,0 0 60px #1d6fa533}
+.grring{--R:min(38vw,190px);--s:min(52px,calc(6.1*var(--R)/var(--n)));position:relative;width:calc(var(--R)*2 + 64px);height:calc(var(--R)*2 + 64px);border-radius:50%;background:radial-gradient(circle,#123a5a 0 34%,#0d2c47 35% 100%);box-shadow:inset 0 0 0 2px #2c5c80,0 0 60px #1d6fa533}
 .grbeam{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from -16deg,#ffe9a8d9 0deg,#ffe9a833 32deg,transparent 33deg);transform-origin:50% 50%;will-change:transform;filter:blur(1px)}
-.grisl{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;transform:rotate(var(--a)) translateY(calc(var(--R)*-1)) rotate(calc(var(--a)*-1))}
-.grisl b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font-size:24px;background:#1a4565;box-shadow:0 0 0 2px #2f6488;transition:transform .18s,background .18s,box-shadow .18s;filter:saturate(.7) brightness(.85)}
+.grisl{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);transform:rotate(var(--a)) translateY(calc(var(--R)*-1)) rotate(calc(var(--a)*-1))}
+.grisl b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font-size:calc(var(--s)*.54);background:#1a4565;box-shadow:0 0 0 2px #2f6488;transition:transform .18s,background .18s,box-shadow .18s;filter:saturate(.7) brightness(.85)}
 .grisl.on b{background:#f6d77e;box-shadow:0 0 0 3px #fff4cf,0 0 22px #ffd96b;transform:scale(1.14);filter:none}
 .grisl.win b{animation:grWin .9s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes grWin{0%{transform:scale(1.14)}40%{transform:scale(1.55)}100%{transform:scale(1.35)}}
-.grtower{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);font-size:44px;filter:drop-shadow(0 0 14px #ffd96b88)}
+.grtower{position:absolute;left:50%;top:50%;width:92px;height:138px;transform:translate(-50%,-25%)}.grtower svg{width:100%;height:100%;overflow:visible}
 .grres{margin:0;display:grid;justify-items:center;gap:4px;color:#fff3df;min-height:56px;text-align:center}
 .grres .mut{color:#b9d3e6;font-size:14px;opacity:0;transition:opacity .3s}.grres b{font:800 26px Nunito,sans-serif;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
 .grollx.fin .grres .mut,.grollx.fin .grres b{opacity:1;transform:none}

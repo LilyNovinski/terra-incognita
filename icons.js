@@ -1,25 +1,28 @@
 /* Terra Incognita : tous les pictogrammes du jeu, dessinés à la main (vectoriel). Généré par .sim/mk_icons.js */
-(()=>{/* moteur : lignes « clé formes » → <symbol>. Lettres de couleur, contour commun, dégradé haut→bas. */
-const IC_PAL={r:['#ff6a5c','#dd3038'],R:['#c8383f','#8f1f2b'],o:['#ffa347','#f4731c'],y:['#ffdf5e','#ffb81f'],u:['#ffc845','#e8960f'],g:['#5fd787','#27a35a'],G:['#2fa468','#15704a'],e:['#c9ec6c','#8fc93a'],t:['#45d4cf','#159a9c'],b:['#5aa8ff','#2a73e0'],B:['#4767c9','#263f94'],i:['#d3f1ff','#8fd0f5'],v:['#a97fff','#7443da'],V:['#7650d0','#482a94'],m:['#ff7aad','#e23c7f'],p:['#ffd0dd','#ff9dba'],n:['#bd7b4b','#8d5330'],N:['#7f4e31','#56311d'],a:['#f4d3a0','#dba868'],c:['#fff8e6','#fbe3bb'],w:['#ffffff','#e4ebf5'],l:['#dfe6f0','#b3bfd2'],d:['#a0aec4','#71809b'],D:['#556483','#333e58'],s:['#ffe3cc','#fbc4a0'],k:['#2b2140','#2b2140']};
-const IC_INK='#2b2140';
-function icBuild(src){const M={};src.split('\n').forEach(l=>{l=l.trim();if(!l)return;const i=l.indexOf(' ');M[l.slice(0,i)]=l.slice(i+1);});
- const 
- one=(s,out,col0)=>{s=s.trim();if(!s)return'';const sp=s.lastIndexOf(' ');let g=s,c='';
-  const last=s.slice(sp+1);if(sp>0&&/^[a-zA-Z.](\/[\d.]+){0,2}$/.test(last)){g=s.slice(0,sp);c=last}
-  if(g[0]=='@'){const a=g.slice(1).split(','),id=a[0];if(M[id]==null)throw Error('macro '+id);const [,x=0,y=0,k=1,r=0]=a.map((q,j)=>j?+q:q);const body=list(M[id],out,c||col0);return a.length>1?`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''}${k!=1?` scale(${k})`:''}">${body}</g>`:body}
-  const [cc,w,da]=(c||col0||'k').split('/'),line=g[0]=='l',det=cc=='k'||cc=='h'||cc=='x';
-  if(cc=='.'){const W=w||0;return out?'':shape(g,line||W>0?`fill="none" stroke="currentColor" stroke-width="${W||4.4}"`:'fill="currentColor"')}
-  if(out){if(det&&cc!='k')return'';if(line)return det?'':shape(g,`fill="none" stroke-width="${(+w||3)+3.6}"`);return shape(g,`stroke-width="3.6"`)}
-  if(cc=='h')return shape(g,'fill="#fff" fill-opacity=".55"');if(cc=='x')return shape(g,'fill="#2b2140" fill-opacity=".2"');
-  if(line)return shape(g,`fill="none" stroke="${IC_PAL[cc][1]}" stroke-width="${w||3}"${da?` stroke-dasharray="${da}"`:''}`);
-  return shape(g,cc=='k'?`fill="${IC_INK}"`:`fill="url(#ig${cc})"`)},
+(()=>{/* moteur : lignes « clé formes » → <symbol>. Style du logo : pas de contour noir, volume par dégradés (boules, cylindres « | », lumière en haut à gauche), liseré fin de la même teinte. */
+const IC_PAL={r:['#ff6a5c','#d92a3a'],R:['#c8383f','#861a2a'],o:['#ffa347','#ee6512'],y:['#ffdf5e','#ffae17'],u:['#ffc845','#dd8409'],g:['#5fd787','#1f9a55'],G:['#2fa468','#0f6344'],e:['#c9ec6c','#7dbb2c'],t:['#45d4cf','#0f8f95'],b:['#5aa8ff','#2166d4'],B:['#4767c9','#213786'],i:['#d3f1ff','#84c8ef'],v:['#a97fff','#6737cf'],V:['#7650d0','#3f2388'],m:['#ff7aad','#d93175'],p:['#ffd0dd','#ff94b4'],n:['#bd7b4b','#834a29'],N:['#7f4e31','#4c2917'],a:['#f4d3a0','#d59f5c'],c:['#fff8e6','#f6dcab'],w:['#ffffff','#d9e2f1'],l:['#dfe6f0','#a5b3ca'],d:['#a0aec4','#66768f'],D:['#556483','#2c3650'],s:['#ffe3cc','#f7b995'],k:['#3d2f5e','#1e1633']};
+const icMx=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')},
+ IC_TON=Object.fromEntries(Object.entries(IC_PAL).map(([k,c])=>[k,icMx(c[1],'#2a1c50',k=='w'||k=='c'||k=='l'||k=='i'||k=='s'?.34:.3)]));
+function icBuild(src){const M={};src.split('\n').forEach(l=>{l=l.trim();if(!l)return;const i=l.indexOf(' ');M[l.slice(0,i)]=l.slice(i+1)});let sw=1.1;
+ const one=(s,col0)=>{s=s.trim();if(!s)return'';const sp=s.lastIndexOf(' ');let g=s,c='';
+  const last=s.slice(sp+1);if(sp>0&&/^[a-zA-Z.]\|?(\/[\d.,]+){0,2}$/.test(last)){g=s.slice(0,sp);c=last}
+  if(g[0]=='@'){const a=g.slice(1).split(','),id=a[0];if(M[id]==null)throw Error('macro '+id);const [,x=0,y=0,k=1,r=0]=a.map((q,j)=>j?+q:q);const body=list(M[id],c||col0);return a.length>1?`<g transform="translate(${x} ${y})${r?` rotate(${r})`:''}${k!=1?` scale(${k})`:''}">${body}</g>`:body}
+  const [c1,w,da]=(c||col0||'k').split('/'),cc=c1[0],cyl=c1[1]=='|',line=g[0]=='l';
+  if(cc=='.'){const W=w||0;return shape(g,line||W>0?`fill="none" stroke="currentColor" stroke-width="${W||4.4}"`:'fill="currentColor"')}
+  if(cc=='h')return shape(g,line?`fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="${w||3}"`:'fill="#fff" fill-opacity=".5"');if(cc=='x')return shape(g,'fill="#2b2140" fill-opacity=".2"');
+  if(line){const W=+w||3,D=da?` stroke-dasharray="${da}"`:'';if(!W&&w!=null)return'';return(cc=='k'||da?'':shape(g,`fill="none" stroke="${IC_TON[cc]}" stroke-opacity=".5" stroke-width="${W+sw*1.5}"`))+shape(g,`fill="none" stroke="${cc=='k'?'#2b2140':icMx(IC_PAL[cc][0],IC_PAL[cc][1],.55)}" stroke-width="${W}"${D}`)}
+  if(cc=='j'||cc=='J'||cc=='q')return shape(g,`fill="url(#if${cc})"`);/* lumière : faisceau gauche, droit, halo */
+  const ball=g[0]=='c'&&+g.split(',')[2]>=4.5;
+  return shape(g,`fill="url(#i${cyl?'h':ball?'r':'g'}${cc})"`+(cc=='k'?'':` stroke="${IC_TON[cc]}" stroke-width="${sw}"`))},
  shape=(g,at)=>{const t=g[0],a=g.slice(1).split(',');if(t=='c')return`<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" ${at}/>`;
   if(t=='e')return`<ellipse cx="${a[0]}" cy="${a[1]}" rx="${a[2]}" ry="${a[3]}"${a[4]?` transform="rotate(${a[4]} ${a[0]} ${a[1]})"`:''} ${at}/>`;
   if(t=='r')return`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="${a[4]||0}"${a[5]?` transform="rotate(${a[5]} ${+a[0]+a[2]/2} ${+a[1]+a[3]/2})"`:''} ${at}/>`;
   if(t=='p'||t=='l')return`<path d="${g.slice(1)}" ${at}/>`;throw Error('forme '+g)},
- list=(s,out,c0)=>s.split(';').map(x=>one(x,out,c0)).join('');
- const this_={raw:k=>{if(!(k in M)){console.warn('dessin absent',k);return''}return this_.svg(k)},has:k=>k[0]!='_'&&k in M,keys:()=>Object.keys(M).filter(k=>k[0]!='_'),svg:k=>{const o=list(M[k],true,''),f=list(M[k],false,'');return (o?`<g class="ol" stroke-linejoin="round" stroke-linecap="round">${o}</g>`:'')+`<g stroke-linejoin="round" stroke-linecap="round">${f}</g>`}};return this_}
-const icDefs=()=>Object.entries(IC_PAL).map(([k,[a,b]])=>`<linearGradient id="ig${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('');
+ list=(s,c0)=>s.split(';').map(x=>one(x,c0)).join('');
+ const me={raw:k=>{if(!(k in M)){console.warn('dessin absent',k);return''}return me.svg(k)},has:k=>k[0]!='_'&&k in M,keys:()=>Object.keys(M).filter(k=>k[0]!='_'),svg:k=>{sw=k[0]=='_'?1.5:.75;return`<g stroke-linejoin="round" stroke-linecap="round">${list(M[k],'')}</g>`}};return me}
+const icDefs=()=>icLum+Object.entries(IC_PAL).map(([k,[a,b]])=>{const L=icMx(a,'#ffffff',k=='k'?.08:.32),S=(o,c)=>`<stop offset="${o}" stop-color="${c}"/>`;
+ return`<linearGradient id="ig${k}" x1=".2" y1="0" x2=".62" y2="1">${S(0,L)+S(.34,a)+S(1,b)}</linearGradient><radialGradient id="ir${k}" cx=".36" cy=".27" r=".78">${S(0,L)+S(.42,a)+S(1,b)}</radialGradient><linearGradient id="ih${k}">${S(0,icMx(a,b,.35))+S(.26,L)+S(.5,a)+S(1,icMx(b,'#2a1c50',.12))}</linearGradient>`}).join('');
+const icLum=[['j',1,0],['J',0,1]].map(([k,a,b])=>`<linearGradient id="if${k}"><stop stop-color="#ffe99a" stop-opacity="${b*.9}"/><stop offset="1" stop-color="#ffe99a" stop-opacity="${a*.9}"/></linearGradient>`).join('')+'<radialGradient id="ifq"><stop offset=".2" stop-color="#fff3b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffdf7a" stop-opacity="0"/></radialGradient>';
 
 const IC=icBuild(`_F c24,24,19 y;e24,14,13,6 h
 _E c17,21,2.7 k;c31,21,2.7 k
@@ -595,7 +598,7 @@ _WN r0,0,6,6,1 y
 🏨 r7,4,34,41,2 b;lM19 9V18M26 9V18M19 13.5H26 w/2.6;r12,23,6,6,1 y;r21,23,6,6,1 y;r30,23,6,6,1 y;r12,32,6,6,1 i;r30,32,6,6,1 i;r20,34,8,11,1 N
 🏩 r7,4,34,41,2 m;@_HT,16,6,.34 r;r12,24,6,6,1 y;r30,24,6,6,1 y;r20,32,8,13,1 N
 🏫 pM3 45V24H15V16L24 8L33 16V24H45V45Z o;c24,21,4 w;lM24 19V21H26 k/1.6;lM24 8V1 n/2.4;pM24 1L32 3.4L24 6Z r;r20,33,8,12,1 N;r7,29,6,6,1 i;r35,29,6,6,1 i
-🗼 pM10 45Q12 38 24 38Q36 38 38 45Z d;pM15 41L18 16H30L33 41Z w;pM17.6 19.4H30.4L31.4 27H16.6Z r;pM15.9 33H32.1L33 41H15Z r;r14,13,20,4,1.6 D;r18.4,5.6,11.2,8,1 y;pM15.6 7Q24 -3 32.4 7Z r;lM2 5L12 9M46 5L36 9M2 14L11 13M46 14L37 13 u/2.6
+🗼 pM21 11L-2 1.500V20.500Z j;pM27 11L50 1.500V20.500Z J;c24,11,12 q;pM4 47Q6 40 13 40Q17 36 24 36.400Q32 35.600 35.600 39.800Q42.400 40 44 47Z d;pM8 44Q11 41 15 42.200L12.500 45Q9.500 45.400 8 44Z l;pM16.300 42.200L19.400 17H28.600L31.700 42.200Q24 45 16.300 42.200Z w|;pM18.900 21.500Q24 23.200 29.100 21.500L29.800 27Q24 28.900 18.200 27Z r|;pM17.700 31.500Q24 33.500 30.300 31.500L31 37Q24 39.200 17 37Z r|;pM22 43.600V40.600Q24 38.400 26 40.600V43.600Z N;r20,7,8,8.400,.8 y;c24,11,2.600 w;lM18.200 15V12.300M29.800 15V12.300M21.700 15V12.300M26.300 15V12.300M17.600 12.300H30.400 D/.8;r16.600,14.600,14.800,3,1.500 D|;pM18.400 7.600Q19.200 1.400 24 1.200Q28.800 1.400 29.600 7.600Q24 9 18.400 7.600Z r|;c24,.6,1.500 u
 🗽 pM14 46V34H34V46Z d;pM17 34L19 18H30L32 34Z t;c25,12,5.4 t;lM18 8L21 8M20 4L22.6 6M25 2V5M30 4L27.6 6M32 8L29 8 t/2.4;lM19 22L12 12V8 t/4;pM12 0Q16 5 12 9Q8 5 12 0Z o
 🗿 pM13 6Q24 1 34 6L36 16L39 24L36 28L35 40L28 46H16L12 36Z d;pM13 14H35V19H27V30H21V19H13Z D;lM18 36H31 D/3.4
 🎡 lM24 24L14 46M24 24L34 46 d/4;c24,22,17 w/0;lM24 5A17 17 0 1 1 23.9 5M24 5V39M7 22H41M12 10L36 34M36 10L12 34 b/2.6;c24,5,4.4 r;c41,22,4.4 y;c7,22,4.4 g;c24,39,4.4 v;c36,10,4.4 o;c12,10,4.4 m;c12,34,4.4 t;c36,34,4.4 r;c24,22,3.4 y
@@ -795,7 +798,7 @@ _LEAF pM0 0Q2 -10 13 -9Q12 2 0 0Z
 🔢 r3,3,42,42,11 b;lM13 14L17 12V23M26 14Q28 11 32 13Q35 17 27 23H35M13 29H20L15 33Q21 33 20 37Q17 41 12 38M33 41V29L26 37H36 w/3
 🔊 pM4 17H13L25 6V42L13 31H4Z .;lM32 16Q36 24 32 32M38 9Q46 24 38 39 ./4.6
 🔇 pM4 17H13L25 6V42L13 31H4Z .;lM32 17L44 31M44 17L32 31 ./4.8
-_phare pM6 232Q18 188 66 184Q132 176 154 232Z d;pM58 192L66 62H98L106 192Z w;pM64.4 88H99.6L101.6 116H62.6Z r;pM60.8 144H103.2L105 172H59Z r;r54,54,56,11,4 D;r64,28,36,27,3 y;lM76 28V54M88 28V54 D/3;pM57 30Q82 0 107 30Z r;c82,7,4.4 D;pM74 192V168Q82 158 90 168V192Z N;c82,131,6.4 i;lM26 222Q34 206 52 204M112 206Q126 208 132 222 l/3
+_phare pM2 232Q6 200 36 196Q56 178 84 182Q116 176 130 196Q156 200 162 232Z d;pM16 216Q22 202 40 204L48 214Q34 224 16 216Z l;pM116 212Q130 204 144 216L136 226Q122 226 116 212Z D;pM34 197Q56 178 84 182Q116 176 132 197Q110 206 84 201Q56 207 34 197Z g;lM82 198Q96 208 80 218Q70 224 76 232 a/7;pM55 192L65 64H99L109 192Q82 203 55 192Z w|;pM63.400 84Q82 91 100.600 84L102.400 108Q82 116 61.600 108Z r|;pM59.700 132Q82 141 104.300 132L106.300 158Q82 168 57.700 158Z r|;pM73 197V180Q82 169 91 180V197Q82 200 73 197Z n;c87,189,1.600 y;pM77 127V118Q82 112 87 118V127Q82 129 77 127Z B;pM77.500 79V73Q82 68 86.500 73V79Q82 81 77.500 79Z B;c82,39,44 q;r66,25,32,27,3 y;c82,39,8 w;lM74 27V51M90 27V51 D/2;pM64 68L59 56H105L100 68Q82 73 64 68Z D|;lM57 51V37M107 51V37M69 51V37M95 51V37M55 37H109 D/2.400;r53,50,58,9,4.500 D|;pM57 28Q61 4 82 2Q103 4 107 28Q82 35 57 28Z r|;pM66 24Q69 11 80 7Q73 14 73 25Z h;lM82 -4V-16 D/2.400;c82,-2,5 u
 _radeau pM4 150H246L234 190H16Z n;lM10 163H240M14 177H236 N/3;r30,142,14,54,5 a;r206,142,14,54,5 a;lM122 14V150 N/8;pM130 24Q212 52 208 130H130Z w;pM130 62Q190 66 206 98L208 130H130V98Q170 98 206 98Q190 66 130 62Z r;pM122 4L88 14L122 26Z y;lM118 34L36 144 a/3;r52,112,36,34,4 a;lM52 129H88M70 112V146 n/3
 _bouteille pM92 4H128V34L132 44H88L92 34Z n;pM86 42H134Q134 66 142 78Q172 96 172 130V262Q172 282 152 282H68Q48 282 48 262V130Q48 96 78 78Q86 66 86 42Z t;pM58 132Q58 106 82 92Q94 82 98 62H122Q126 82 138 92Q162 106 162 130V260Q162 272 150 272H70Q58 272 58 260Z i;pM74 132L136 112L152 226L90 246Z c;pM74 132Q66 138 72 146Q80 148 82 140ZM152 226Q160 218 154 212Q146 210 146 218Z a;lM92 152L130 140M95 170L133 158M98 188L126 179 n/4;c124,206,10 r;lM66 140V250 h/7
 _vague pM0 214Q8 98 110 44Q214 2 290 60Q330 96 306 130Q300 96 262 88Q206 82 204 136Q206 190 290 206H340V250H0Z b;pM0 250Q20 130 118 82Q94 150 150 200Q190 226 340 214V250Z B;lM40 196Q60 120 130 86M76 214Q84 160 126 122 i/6;pM290 60Q330 96 306 130Q302 112 290 102Q288 122 270 124Q272 106 258 98Q248 116 230 112Q236 96 224 92Q212 108 202 122Q206 84 236 72Q226 64 214 68Q222 46 250 46Q276 42 290 60Z w;c322,74,7 w;c336,104,5 w;c312,42,5 w;c204,44,6 w
@@ -835,7 +838,7 @@ _bateaupapier pM10 78H196L162 138H44Z w;pM103 4L60 78H146Z w;pM103 4L103 78H146Z
 _entrepot pM0 52H90V130H0Z o;pM45 12L98 52H-8Z N;r30,82,30,48,2 n;lM30 82L60 130M60 82L30 130 N/3;r34,56,22,14,2 i;pM96 36H176V130H96Z c;pM96 36L112 10H160L176 36Z R;r108,50,18,18,2 i;r144,50,18,18,2 i;r118,88,36,42,2 n
 _grue lM20 170V10M60 170V10 u/7;lM20 160L60 130L20 100L60 70L20 40L60 14 u/4;lM-30 14H150 u/8;pM40 -14L150 12H-30Z u/0;lM40 -14L148 12M40 -14L-28 12M40 -14V14 u/4;lM124 14V66 d/4;r100,66,48,32,3 r;lM112 66V98M124 66V98M136 66V98 R/3;r-34,14,24,20,3 d
 _panneau lM60 24V170 n/13;pM-2 24H92L118 46L92 68H-2Z y;pM122 78H28L2 100L28 122H122Z t;lM16 46H74 n/6;lM48 100H106 B/6
-_lustre lM90 -30V20 u/6;pM20 54Q90 108 160 54 m/0;lM20 50Q30 94 90 96Q150 94 160 50M52 50Q58 78 90 78Q122 78 128 50M90 20V100 u/7;r12,30,16,22,3 w;r44,30,16,22,3 w;r82,14,16,22,3 w;r120,30,16,22,3 w;r152,30,16,22,3 w;pM20 8Q30 20 20 30Q10 20 20 8ZM52 8Q62 20 52 30Q42 20 52 8ZM90 -8Q100 4 90 14Q80 4 90 -8ZM128 8Q138 20 128 30Q118 20 128 8ZM160 8Q170 20 160 30Q150 20 160 8Z y;pM90 100L100 114L90 128L80 114ZM48 92L54 102L48 112L42 102ZM132 92L138 102L132 112L126 102Z i
+_lustre lM90 -30V20 u/6;lM20 50Q30 94 90 96Q150 94 160 50M52 50Q58 78 90 78Q122 78 128 50M90 20V100 u/7;r12,30,16,22,3 w;r44,30,16,22,3 w;r82,14,16,22,3 w;r120,30,16,22,3 w;r152,30,16,22,3 w;pM20 8Q30 20 20 30Q10 20 20 8ZM52 8Q62 20 52 30Q42 20 52 8ZM90 -8Q100 4 90 14Q80 4 90 -8ZM128 8Q138 20 128 30Q118 20 128 8ZM160 8Q170 20 160 30Q150 20 160 8Z y;pM90 100L100 114L90 128L80 114ZM48 92L54 102L48 112L42 102ZM132 92L138 102L132 112L126 102Z i
 _apnee pM194 136L246 118L250 152L200 162Z t;pM146 188L152 240L184 228L168 180Z t;pM24 12Q44 -4 58 12Q66 30 50 40Q30 42 22 30Z s;pM22 14Q30 -8 54 2Q68 14 60 30Q50 8 22 14Z N;r20,16,28,14,6 b;pM46 34Q96 40 118 78Q124 92 110 96Q70 92 40 56Z D;pM112 78Q150 92 172 122L160 130Q126 112 104 96Z s;pM160 118L206 138L198 162L154 134Z t;pM106 92Q130 120 142 152L130 156Q104 128 98 96Z s;pM140 142L168 182L148 194L126 156Z t;lM44 44Q18 62 -14 64 s/12;lM52 50Q28 78 0 88 s/12
 _arbre pM60 250Q72 180 62 120H100Q92 180 108 250Z N;pM80 0Q146 4 142 56Q176 80 148 118Q112 148 80 130Q44 148 12 118Q-14 80 20 56Q14 4 80 0Z G
 _mainG pM0 60H70L100 34Q120 26 122 42L112 58H168Q184 60 182 72Q184 80 176 84Q180 94 168 100Q170 110 158 114Q156 124 144 124H70Q50 126 34 116H0Z s;lM176 84H146M168 100H144M158 114H142 o/3;r-20,52,26,74,5 b
@@ -873,7 +876,7 @@ function walk(n){if(n.nodeType==3)return fix(n);if(n.nodeType!=1||SKIP[n.nodeNam
  const L=[],tw=document.createTreeWalker(n,5,{acceptNode:x=>x.nodeType==1&&SKIP[x.nodeName]?2:1});let x;while((x=tw.nextNode()))x.nodeType==3?T.test(x.nodeValue)&&L.push(x):attr(x);L.forEach(fix)}
 /* image pour les jeux dessinés sur canvas */
 const imgs={};function img(t){const k=find(t);if(!k)return null;if(imgs[k])return imgs[k];const i=new Image();
- i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="${NS}" width="162" height="162" viewBox="-3 -3 54 54" color="#fff"><style>.ol{fill:${IC_INK};stroke:${IC_INK}}</style><defs>${icDefs()}</defs>${IC.svg(k)}</svg>`);return imgs[k]=i}
+ i.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="${NS}" width="162" height="162" viewBox="-3 -3 54 54" color="#fff"><defs>${icDefs()}</defs>${IC.svg(k)}</svg>`);return imgs[k]=i}
 /* texte + pictogrammes sur canvas : même alignement et même taille que fillText ; renvoie faux tant qu'un dessin n'est pas chargé */
 function ct(x,s,X,Y){const L=[];let i=0;for(const m of String(s).matchAll(RE)){const g=img(m[0]);if(!g)continue;if(m.index>i)L.push(s.slice(i,m.index));L.push(g);i=m.index+m[0].length}if(i<s.length)L.push(s.slice(i));
  const z=(parseFloat((x.font.match(/([\d.]+)px/)||[])[1])||16)*1.16,w=L.map(p=>p.src?z:x.measureText(p).width),W=w.reduce((a,b)=>a+b,0),al=x.textAlign,rtl=x.direction=='rtl',mid=x.textBaseline=='middle';let p0=al=='center'?X-W/2:al=='right'||al==(rtl?'start':'end')?X-W:X,ok=true;
